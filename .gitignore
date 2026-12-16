@@ -1,6 +1,7 @@
 # Repositorios analisados (somente leitura aqui; nao versionar neste repo)
 /audience-management-api/
 /audience-management-web/
+/audience-management-app/
 
 # dev/audience-management-api: versionar somente docker-compose.yaml, update.ps1 e restore_database.ps1
 /dev/audience-management-api/*
