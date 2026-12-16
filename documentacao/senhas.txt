@@ -1,0 +1,30 @@
+#### ARQUIVO .env
+
+NODE_ENV='development'
+DB_HOST=localhost
+DB_PORT=25432
+DB_USERNAME=audience-staging-user
+DB_PASSWORD=SUA_SENHA
+DB_DATABASE=SEU_BANCO
+DB_SSL=false
+
+JWT_SECRET=c5b1508af6e3fbf66f2b6a67a598ef9c
+AUTH_PASSWORD_EXPIRATION_DAYS=180
+AUTH_PASSWORD_RESET_EXPIRIES_MINUTES=60
+
+DO_SPACES_ENDPOINT=https://nyc3.digitaloceanspaces.com
+DO_SPACES_KEY=DO801TVTGFHWKKZGHE7K
+DO_SPACES_SECRET=lWyJxr++k3dm9+68ebE39DDtUSkoblcMG0mu2SX01sY
+DO_SPACES_BUCKET=audience-management-staging-bucket
+DO_SPACES_REGION=nyc3
+
+FRONTEND_URL=SUA_URL_LOCAL_FRONT
+
+---
+
+#### Acesso à plataforma
+User: usuario@exemplo.com
+Senha: kH7G973k
+
+No seu banco local, edite o campo *usuario.password* do usuário com email _usuario@exemplo.com_ e insira esses dados:
+$2b$10$nLDOGtBMiUIXFboPWFm7.eI2c88d0v.zr46qpbFkOg/fMmL3DY.T6
