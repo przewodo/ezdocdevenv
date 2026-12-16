@@ -1,0 +1,155 @@
+﻿<#
+.SYNOPSIS
+    Sync audience-management-api source into dev\audience-management-api\data and rebuild/update the Docker containers.
+
+.DESCRIPTION
+    Steps:
+      1. Mirrors the API repository into .\data (per top-level item).
+         - Files/folders in .\data that do NOT exist in the repository are preserved
+           (e.g. uploads, local .env files, etc.).
+         - Inside mirrored folders, removed source files are removed from .\data
+           (mirror), except protected names: node_modules, dist, .git, logs, uploads, storage, ...
+         - Build artifacts (node_modules, dist) are not copied: the Dockerfile builds them.
+      2. Runs "docker compose up -d --build" in the script directory
+         (rebuilds the API image and recreates postgres + api).
+
+.PARAMETER RepoPath
+    Path to the audience-management-api repository. Default: <script dir>\..\..\audience-management-api
+
+.PARAMETER SkipDocker
+    Only sync the files; do not run docker compose.
+
+.EXAMPLE
+    .\update.ps1
+#>
+[CmdletBinding()]
+param(
+    [string]$RepoPath = (Join-Path $PSScriptRoot '..\..\audience-management-api'),
+    [switch]$SkipDocker
+)
+
+$ErrorActionPreference = 'Stop'
+
+$scriptDir = $PSScriptRoot
+$dataDir   = Join-Path $scriptDir 'data'
+
+# Names never copied from the repo and never deleted inside mirrored folders.
+$protectedDirNames = @(
+    'node_modules', 'dist', '.git', '.turbo', '.vercel', 'out', 'coverage', 'build',
+    'logs', 'uploads', 'storage', 'pgdata'
+)
+$protectedFilePatterns = @('.DS_Store', 'Thumbs.db', '*.log')
+
+# Remembers which top-level items were synced from the repo on the previous run,
+# so items deleted from the repository can be removed from .\data too.
+$manifestPath = Join-Path $scriptDir '.update-manifest.json'
+
+function Write-Step([string]$message) {
+    Write-Host "[update-api] $message" -ForegroundColor Cyan
+}
+
+function Resolve-WorkDirectory([string]$path, [string]$label) {
+    if (-not (Test-Path -LiteralPath $path)) {
+        throw "$label not found: $path"
+    }
+    return (Resolve-Path -LiteralPath $path).Path
+}
+
+$repoDir = Resolve-WorkDirectory $RepoPath 'Repository path'
+
+$pkgJson = Join-Path $repoDir 'package.json'
+$dockerFile = Join-Path $repoDir 'Dockerfile'
+if (-not (Test-Path -LiteralPath $pkgJson)) { throw "package.json not found in ${repoDir}" }
+if (-not (Test-Path -LiteralPath $dockerFile)) { throw "Dockerfile not found in ${repoDir}" }
+
+if (-not (Test-Path -LiteralPath $dataDir)) {
+    New-Item -ItemType Directory -Path $dataDir | Out-Null
+}
+
+$previousTopLevel = @()
+if (Test-Path -LiteralPath $manifestPath) {
+    try {
+        $previousTopLevel = @(Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json)
+    }
+    catch {
+        $previousTopLevel = @()
+    }
+}
+
+Write-Step "Mirroring $repoDir -> $dataDir"
+
+$robocopy = Get-Command robocopy.exe -ErrorAction SilentlyContinue
+if (-not $robocopy) { throw 'robocopy.exe not found (Windows is required).' }
+
+$copied = 0
+$mirroredDirs = 0
+$currentNames = @()
+foreach ($item in Get-ChildItem -LiteralPath $repoDir -Force) {
+    if ($protectedDirNames -contains $item.Name) { continue }
+
+    $currentNames += $item.Name
+    $destination = Join-Path $dataDir $item.Name
+
+    if ($item.PSIsContainer) {
+        $rcArgs = @(
+            $item.FullName, $destination,
+            '/MIR',
+            '/XD'
+        ) + $protectedDirNames + @(
+            '/XF'
+        ) + $protectedFilePatterns + @(
+            '/NFL', '/NDL', '/NJH', '/NJS', '/NP', '/R:2', '/W:1'
+        )
+        & robocopy.exe @rcArgs | Out-Null
+        $rc = $LASTEXITCODE
+        # robocopy exit codes 0-7 = success (bit mask), >= 8 = error
+        if ($rc -ge 8) {
+            throw "robocopy failed for '$($item.Name)' (exit code $rc)"
+        }
+        $mirroredDirs++
+        Write-Step "  dir  $($item.Name) -> data\$($item.Name)"
+    }
+    else {
+        Copy-Item -LiteralPath $item.FullName -Destination $destination -Force
+        $copied++
+    }
+}
+
+# Remove top-level items that were synced previously but no longer exist in the repo
+# (never touches items that were not copied from the repo, e.g. uploads, .env, etc.).
+foreach ($name in $previousTopLevel) {
+    if ($currentNames -contains $name) { continue }
+    if ($protectedDirNames -contains $name) { continue }
+    $stale = Join-Path $dataDir $name
+    if (Test-Path -LiteralPath $stale) {
+        Remove-Item -LiteralPath $stale -Recurse -Force
+        Write-Step "  removed stale data\$name (no longer in repo)"
+    }
+}
+
+$currentNames | ConvertTo-Json | Set-Content -LiteralPath $manifestPath -Encoding UTF8
+
+$fileCount = (Get-ChildItem -LiteralPath $dataDir -Recurse -File -Force | Measure-Object).Count
+Write-Step "Sync done: $mirroredDirs folders mirrored, $copied top-level files copied, $fileCount files in data."
+
+if ($SkipDocker) {
+    Write-Step 'SkipDocker set - not running docker compose.'
+    exit 0
+}
+
+$docker = Get-Command docker -ErrorAction SilentlyContinue
+if (-not $docker) { throw 'docker command not found in PATH.' }
+
+Push-Location -LiteralPath $scriptDir
+try {
+    Write-Step 'Running: docker compose up -d --build'
+    & docker compose up -d --build
+    if ($LASTEXITCODE -ne 0) {
+        throw "docker compose up -d --build failed (exit code $LASTEXITCODE)"
+    }
+
+    Write-Step 'Done. API: http://localhost:5000  (Swagger: http://localhost:5000/swagger)'
+}
+finally {
+    Pop-Location
+}

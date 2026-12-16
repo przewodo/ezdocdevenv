@@ -1,0 +1,85 @@
+# EzDoc — audience-management-web (ambiente de desenvolvimento)
+#
+# Suba a API primeiro (dev/audience-management-api) — ela cria a rede "ezdoc-net".
+# Depois, aqui:
+#   cd dev/audience-management-web
+#   docker compose up -d --build
+#
+# Acesso:
+#   - Local:      http://localhost:28080
+#   - Rede local: http://<IP-DA-MAQUINA>:28080   (o gateway já escuta em 0.0.0.0)
+#
+# O código-fonte NÃO é lido dos repositórios: o build usa ./data
+# (os scripts PowerShell de deploy copiam o repositório para essa pasta).
+#
+# Como o browser conversa com a API:
+#   O build do Next.js é feito com API_BASE_URL=/api-proxy e NEXT_PUBLIC_API_BASE_URL=/api-proxy
+#   (URL relativa). O gateway nginx entrega o web em "/" e encaminha "/api-proxy/*" para
+#   http://audience-api:5000/* (mesma origem -> funciona de qualquer IP da rede local).
+
+name: ezdoc
+
+services:
+  web:
+    build:
+      context: ./data
+      dockerfile: Dockerfile
+      args:
+        API_BASE_URL: /api-proxy
+        NEXT_PUBLIC_API_BASE_URL: /api-proxy
+        CACHE_BUST: ezdoc-dev
+    container_name: audience-web
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+    expose:
+      - "3000"
+    networks:
+      - ezdoc-net
+
+  gateway:
+    image: nginx:1.27-alpine
+    container_name: audience-gateway
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "28080:80"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat > /etc/nginx/conf.d/default.conf <<'EOF'
+        server {
+          listen 80;
+          server_name _;
+          client_max_body_size 100m;
+
+          location /api-proxy/ {
+            proxy_pass http://audience-api:5000/;
+            proxy_http_version 1.1;
+            proxy_set_header Host $$host;
+            proxy_set_header X-Real-IP $$remote_addr;
+            proxy_set_header X-Forwarded-For $$proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $$scheme;
+            proxy_read_timeout 300s;
+          }
+
+          location / {
+            proxy_pass http://audience-web:3000;
+            proxy_http_version 1.1;
+            proxy_set_header Host $$host;
+            proxy_set_header X-Real-IP $$remote_addr;
+            proxy_set_header X-Forwarded-For $$proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $$scheme;
+          }
+        }
+        EOF
+        exec nginx -g 'daemon off;'
+    networks:
+      - ezdoc-net
+
+networks:
+  ezdoc-net:
+    external: true
+    name: ezdoc-net

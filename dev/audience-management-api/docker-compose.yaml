@@ -1,0 +1,86 @@
+# EzDoc — audience-management-api (ambiente de desenvolvimento)
+#
+# Suba com:
+#   cd dev/audience-management-api
+#   docker compose up -d --build
+#
+# Serviços:
+#   - postgres (postgres:16-alpine) -> localhost:5432  (root / root123 / banco: audience)
+#   - api      (NestJS, build de ./data) -> localhost:5000  (Swagger em /swagger)
+#
+# O código-fonte NÃO é lido dos repositórios: o build usa ./data
+# (os scripts PowerShell de deploy copiam o repositório para essa pasta).
+#
+# O banco começa vazio — nenhuma inicialização é feita aqui (o dump oficial será importado depois).
+# Os dados do Postgres ficam em ./data/pgdata (bind mount; preservado pelo update.ps1).
+#
+# Cria a rede "ezdoc-net", usada também pelo compose do web.
+
+name: ezdoc
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: audience-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root123
+      POSTGRES_DB: audience
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data/pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root -d audience"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks:
+      - ezdoc-net
+
+  api:
+    build:
+      context: ./data
+      dockerfile: Dockerfile
+    container_name: audience-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USERNAME: root
+      DB_PASSWORD: root123
+      DB_DATABASE: audience
+      DB_SSL: "false"
+      JWT_SECRET: ezdoc-dev-jwt-secret
+      AUTH_PASSWORD_EXPIRATION_DAYS: "3650"
+      AUTH_PASSWORD_RESET_EXPIRIES_MINUTES: "60"
+      FRONTEND_URL: http://localhost:28080
+      EXTERNAL_ANEXO_TOKEN: ezdoc-dev-external-anexo-token
+      SENDPULSE_API_KEY: ezdoc-dev-sendpulse-key
+      SENDPULSE_API_BASE_URL: https://api.sendpulse.com
+      SENDPULSE_API_FROM_EMAIL: dev@ezdoc.local
+      SENDPULSE_API_FROM_NAME: EZDOC DEV
+      SENDPULSE_BOT_ID: ezdoc-dev-bot
+      SENDPULSE_CHECKIN_BOT_ID: ezdoc-dev-checkin-bot
+      SENDPULSE_CHECKIN_FLOW_ID: ezdoc-dev-checkin-flow
+      SENDPULSE_EMAIL_RATE_LIMIT: "10"
+      SENDPULSE_DISCORD_NOTIFICATION_CHANNEL: ""
+      SENDPULSE_DISCORD_NOTIFICATION_ERROR_CHANNEL: ""
+      DO_SPACES_ENDPOINT: http://localhost:9000
+      DO_SPACES_REGION: us-east-1
+      DO_SPACES_BUCKET: ezdoc-dev-bucket
+      DO_SPACES_KEY: ezdoc-dev-key
+      DO_SPACES_SECRET: ezdoc-dev-secret
+    ports:
+      - "5000:5000"
+    networks:
+      - ezdoc-net
+
+networks:
+  ezdoc-net:
+    name: ezdoc-net
