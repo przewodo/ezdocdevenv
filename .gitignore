@@ -3,13 +3,19 @@
 /audience-management-web/
 /audience-management-app/
 
-# dev/audience-management-api: versionar somente docker-compose.yaml, update.ps1 e restore_database.ps1
+# dev/audience-management-api: versionar somente docker-compose.yaml, update.ps1, restore_database.ps1 e verify_restore.*
 /dev/audience-management-api/*
 !/dev/audience-management-api/docker-compose.yaml
 !/dev/audience-management-api/update.ps1
 !/dev/audience-management-api/restore_database.ps1
+!/dev/audience-management-api/verify_restore.ps1
+!/dev/audience-management-api/verify_restore.sql
 
 # dev/audience-management-web: versionar somente docker-compose.yaml e update.ps1
 /dev/audience-management-web/*
 !/dev/audience-management-web/docker-compose.yaml
 !/dev/audience-management-web/update.ps1
+
+# Local database dumps (large files, keep out of git)
+/dump-*.dump
+/dump-*.dump.zip
