@@ -28,7 +28,9 @@ services:
       POSTGRES_PASSWORD: root123
       POSTGRES_DB: audience
     ports:
-      - "5432:5432"
+      # Exposed only on loopback + LAN IP (192.168.0.3), not on any other host interface
+      - "127.0.0.1:5432:5432"
+      - "192.168.0.3:5432:5432"
     volumes:
       - ./data/pgdata:/var/lib/postgresql/data
     healthcheck:
