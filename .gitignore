@@ -19,3 +19,8 @@
 # Local database dumps (large files, keep out of git)
 /dump-*.dump
 /dump-*.dump.zip
+
+# Scratch workspace and the annex extracted from the plan (regenerated, not versioned)
+/tmp/
+/documentacao/EZDOC_Telas/
+/documentacao/EZDOC_Implementacao/
