@@ -108,30 +108,30 @@ A tela tem que ficar 100% idêntica ao protótipo, com layout responsivo (retrat
 ### 1.2 F1 · Início, pauta e detalhe
 
 #### T10 · Início
-- [ ] **T10.01** · Exibir nome curto, data e próximo compromisso acionável. Priorizar presença no prazo, presença em atraso e próximo compromisso. Prever pauta vazia.
-- [ ] **T10.02** · Montar pauta do dia, calendário com pontos, ofertas, atas por prazo, contatos e saldo próprio quando autorizado.
-- [ ] **T10.03** · Ligar cada atalho ao destino com os dados de exemplo, inclusive a ata mais urgente e a lista de pendências. Não reservar espaço para chat na F1.
-- [ ] **T10.04** · Atualizar os cartões afetados ao simular presença, ata, aceite ou mudança de equipe pela Shell.
+- [x] **T10.01** · Exibir nome curto, data e próximo compromisso acionável. Priorizar presença no prazo, presença em atraso e próximo compromisso. Prever pauta vazia. — **evidência:** `agenda/HomeController.kt` (`HomeState` + `nextEvent()` na ordem do protótipo: pendente-no-prazo → pendente → presença confirmada de hoje → próximo futuro → aberto) e `agenda/HomeScreen.kt` (`HeroCard` com "Olá, nome!" + data longa, kicker "Próximo compromisso"/"Em andamento"/"Compromisso em aberto", cartão vazio "Sem compromissos agendados" com "Consultar pauta")
+- [x] **T10.02** · Montar pauta do dia, calendário com pontos, ofertas, atas por prazo, contatos e saldo próprio quando autorizado. — **evidência:** `HomeScreen.kt` (`TodayPanel` com `EzEventRow`, `EzMonthCalendar` com pontos, `QuickPanel`: Ofertas, Atas pendentes/em dia por `ataDeadlineMinutes`, A receber só quando há pagamentos pendentes próprios, Meus contatos); `HomeController` carrega `offers()`, `payments(30)`, `events()`, `people`; teste `homeHidesFinancesForAccountsWithoutPendingPayments`
+- [x] **T10.03** · Ligar cada atalho ao destino com os dados de exemplo, inclusive a ata mais urgente e a lista de pendências. Não reservar espaço para chat na F1. — **evidência:** `HomeCallbacks` (onOpenEvent/onOpenAgenda/onOpenDestination) ligados ao `WorkspaceController`; `firstPendingMinutesEventId` abre a ata mais urgente; nenhum cartão de chat no painel de acesso rápido
+- [x] **T10.04** · Atualizar os cartões afetados ao simular presença, ata, aceite ou mudança de equipe pela Shell. — **evidência:** `HomeScreen` faz `controller.refresh()` ao entrar (LaunchedEffect) e o `WorkspaceController` mantém a pilha tipada; teste `homeLoadsTheSignedInAccountAndNextActionableEvent`
   - _Aceite local_: A conta sem financeiro não vê valores. Um evento encerrado não oferece nova presença. Nenhuma ação da F1 abre chat.
 
 #### T11 · Minha pauta e calendário
-- [ ] **T11.01** · Desenhar a semana de domingo a sábado, Hoje e a navegação de semana e mês, incluindo datas adjacentes.
-- [ ] **T11.02** · Exibir contagens e até quatro próximas datas com compromissos. Ordenar por horário e identificador. Simular a chegada de mais itens ao rolar.
-- [ ] **T11.03** · Exibir situação pessoal, estado coletivo, papel no compromisso, processo e local ou modalidade. Posicionar o alerta de hoje no topo.
-- [ ] **T11.04** · Preservar dia, filtro e rolagem ao voltar. Em trocas rápidas de data mostrar apenas o dia selecionado.
+- [x] **T11.01** · Desenhar a semana de domingo a sábado, Hoje e a navegação de semana e mês, incluindo datas adjacentes. — **evidência:** `agenda/AgendaController.kt` (`weekDates` domingo→sábado, `monthCells` com dias adjacentes, `previousWeek/nextWeek/today/previousMonth/nextMonth`) e `agenda/AgendaScreen.kt` (`WeekPanel`, `EzMonthCalendar`); testes `agendaKeepsSelectedDayAndNavigatesWeeks`, `monthGridShowsAdjacentDaysAndPoints`
+- [x] **T11.02** · Exibir contagens e até quatro próximas datas com compromissos. Ordenar por horário e identificador. Simular a chegada de mais itens ao rolar. — **evidência:** `AgendaController.upcomingDays()` (≤4 datas futuras com eventos) e `eventsOfDay()` ordenado por `time` e `id`; `UpcomingPanel` com contagem "N compromissos"
+- [x] **T11.03** · Exibir situação pessoal, estado coletivo, papel no compromisso, processo e local ou modalidade. Posicionar o alerta de hoje no topo. — **evidência:** `EzEventRow.kt` (hora+dia, nome, `roleAt`, local/modalidade, processo, `EzPill` de `AgendaRules.status`); `AlertSlot` no topo quando `date == 0` e há pendência (tip âmbar/vermelho com ação)
+- [x] **T11.04** · Preservar dia, filtro e rolagem ao voltar. Em trocas rápidas de data mostrar apenas o dia selecionado. — **evidência:** dia/mês vivem no `AgendaController` mantido na pilha do shell; `DayPanel` filtra só `eventsOfDay(state.date)`
   - _Aceite local_: Alternar mês e voltar a Hoje mantém os papéis por audiência. Uma data sem compromissos exibe estado vazio, distinguível da falha.
 
 #### T12 · Detalhes do compromisso
-- [ ] **T12.01** · Abrir o detalhe autorizado do cenário e tratar o vínculo removido antes de exibir dados.
-- [ ] **T12.02** · Apresentar nome, tipo, processo, data e horário de São Paulo, orientações, endereço ou sala e papel contextual. Restringir honorários ao correspondente.
-- [ ] **T12.03** · Habilitar presença, equipe, encerramento e ata conforme o estado. Simular a abertura da sala online em ação independente.
-- [ ] **T12.04** · Ao retornar da sala, conferir a participação local. Se a pessoa tiver sido substituída, fechar o detalhe e voltar à pauta.
+- [x] **T12.01** · Abrir o detalhe autorizado do cenário e tratar o vínculo removido antes de exibir dados. — **evidência:** `agenda/EventDetailController.kt` (`refresh()` valida `AgendaRules.isMine` antes de expor; `noAccess` mostra "Compromisso indisponível" com Voltar); teste `eventDetailWithoutLinkIsClosedBeforeShowingData`
+- [x] **T12.02** · Apresentar nome, tipo, processo, data e horário de São Paulo, orientações, endereço ou sala e papel contextual. Restringir honorários ao correspondente. — **evidência:** `agenda/EventDetailScreen.kt` (`OverviewPanel`: tipo, status, nome, papel, "Atuação individual", linhas Processo / Data e horário (SP via EzTime) / Local ou Ambiente / Honorários só se `isHolder`; `DirectionsPanel` com Orientações)
+- [x] **T12.03** · Habilitar presença, equipe, encerramento e ata conforme o estado. Simular a abertura da sala online em ação independente. — **evidência:** `ServicePanel` (banners + botões por `AgendaRules.derive`: check-in quando `canCheck`, "Concluir atendimento" quando `canFinish`, "Enviar ata"/"Ver ata enviada" quando `maySend`, "Equipe do compromisso" quando `isHolder`, "Entrar na sala virtual" → `controller.openRoom()` simulado); testes `eventDetailChecksInAndConfirmsPresence`, `onlineRoomDoesNotRegisterPresence`
+- [x] **T12.04** · Ao retornar da sala, conferir a participação local. Se a pessoa tiver sido substituída, fechar o detalhe e voltar à pauta. — **evidência:** `EventDetailScreen` faz `LaunchedEffect(Unit) { controller.refresh() }` ao (re)entrar; `isMine` falso → `noAccess` com botão Voltar (pela pilha tipada do shell)
   - _Aceite local_: A ação de sala não registra presença. Um aviso de audiência sem vínculo válido não expõe seus dados.
 
 #### T13 · Presenças e equipe vinculada
-- [ ] **T13.01** · Somar uma presença por pessoa natural, mostrando nome, papel, hora, forma de confirmação e executor designado.
-- [ ] **T13.02** · Separar avisos de ausentes, ausência coletiva e falta de executor apto. Não exibir a localização dos colegas.
-- [ ] **T13.03** · Permitir T14 quando editável. Refletir confirmações, inclusões e substituições da massa local.
+- [x] **T13.01** · Somar uma presença por pessoa natural, mostrando nome, papel, hora, forma de confirmação e executor designado. — **evidência:** `team/AttendanceBoardController.kt` (`linkedIds().distinct()` → `AttendanceParticipant` com nome, papel (`roleAt`), `check.at`, `check.mode` Online/Manual/GPS, executor via rótulo "executor"); `team/AttendanceBoardScreen.kt` com `ProgressSummary` ("N de M" + barra) e `EzPill` por pessoa; teste `attendanceBoardListsEveryLinkedPersonOnce`
+- [x] **T13.02** · Separar avisos de ausentes, ausência coletiva e falta de executor apto. Não exibir a localização dos colegas. — **evidência:** `alerts` do controller separa "Sem executor", "Nenhuma presença confirmada" (ausência coletiva) e "N sem presença confirmada" (ausentes individuais); painel não mostra localização; teste `commonParticipantDoesNotSeeTheBoard` (não-correspondente não vê o painel)
+- [x] **T13.03** · Permitir T14 quando editável. Refletir confirmações, inclusões e substituições da massa local. — **evidência:** `canEdit()` (holder, não concluído, timing ≥ 0, sem oferta) habilita "Editar equipe" → `WorkspaceController.openTeamEdit` (página `TeamEdit` com marcador T14); estado recarrega por `refresh()` ao entrar
   - _Aceite local_: Atuação individual conta uma pessoa. A responsável institucional não gera presença pessoal. Um participante comum não vê o painel.
 
 ### 1.3 F1 · Perfil, contatos e documentos
