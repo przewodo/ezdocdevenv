@@ -702,25 +702,27 @@ Iniciar somente depois de Q15. Repetir o ciclo de interface e aceite da fase com
 
 ### 2.1 Preparação para a primeira tela
 
+> **17/12/2026 — configuração local desabilitada (Rocco):** B01, B02, B03, B04 e UI-00 ficam **riscadas** (desabilitadas) só para registrar que existiram um dia — o ambiente já está montado e o host é online (`https://dev.sevenpercent.com.br/audiencias`).
+
 Na [seção 11](#anexo), executar a extração padrão e abrir `EZDOC_Telas/referencia/EZDOC_App_Unificado_v4.html` para comparação. Em `EZDOC_Telas`, executar `python recursos/extrair_v4.py --conferir`. Conservar os arquivos originais. Construir desde a primeira tela no código Kotlin do produto, com os mesmos componentes que serão distribuídos.
 
 As tarefas abaixo preparam a apresentação. B02, B03 e B04 podem avançar juntas. Usar apenas os arquivos estáticos da aplicação Web ao navegar. Não é necessário obter credenciais, configurar o ambiente da empresa ou aguardar outro time.
 
 <a id="B01"></a>
 
-- [ ] **B01** · F1 · Arquitetura · Criar repositório, Gradle Wrapper, catálogo de versões e módulos comuns de apresentação e domínio. Incluir uma raiz Compose mínima para teste. **Aceite** · Checkout limpo compila módulos comuns sem configuração privada.
+- [ ] **B01** · ~~F1 · Arquitetura · Criar repositório, Gradle Wrapper, catálogo de versões e módulos comuns de apresentação e domínio. Incluir uma raiz Compose mínima para teste. **Aceite** · Checkout limpo compila módulos comuns sem configuração privada.~~ — **desabilitado (17/12/2026):** ambiente já montado e host online em https://dev.sevenpercent.com.br/audiencias — riscado só para registrar que existiu.
 
 <a id="B02"></a>
 
-- [ ] **B02** · F1 · Android · Configurar aplicativo, assinatura de teste e perfis de compilação. **Aceite** · Emulador e telefone carregam a Shell vazia. **Depende de** · B01.
+- [ ] **B02** · ~~F1 · Android · Configurar aplicativo, assinatura de teste e perfis de compilação. **Aceite** · Emulador e telefone carregam a Shell vazia. **Depende de** · B01.~~ — **desabilitado (17/12/2026):** ambiente já montado e host online em https://dev.sevenpercent.com.br/audiencias — riscado só para registrar que existiu.
 
 <a id="B03"></a>
 
-- [ ] **B03** · F1 · iOS · Integrar framework Kotlin com Xcode, host, assinaturas e capacidades de teste. **Aceite** · Simulador e aparelho abrem a Shell vazia no iPhone e iPad. **Depende de** · B01.
+- [ ] **B03** · ~~F1 · iOS · Integrar framework Kotlin com Xcode, host, assinaturas e capacidades de teste. **Aceite** · Simulador e aparelho abrem a Shell vazia no iPhone e iPad. **Depende de** · B01.~~ — **desabilitado (17/12/2026):** ambiente já montado e host online em https://dev.sevenpercent.com.br/audiencias — riscado só para registrar que existiu.
 
 <a id="B04"></a>
 
-- [ ] **B04** · F1 · Web · Configurar Compose Multiplatform com Kotlin/Wasm, alvo wasmJs, host estático local, histórico e prévia de impressão. **Aceite** · O navegador carrega o módulo .wasm da compilação local. Recarregar em um destino interno volta pela Shell. **Depende de** · B01.
+- [ ] **B04** · ~~F1 · Web · Configurar Compose Multiplatform com Kotlin/Wasm, alvo wasmJs, host estático local, histórico e prévia de impressão. **Aceite** · O navegador carrega o módulo .wasm da compilação local. Recarregar em um destino interno volta pela Shell. **Depende de** · B01.~~ — **desabilitado (17/12/2026):** ambiente já montado e host online em https://dev.sevenpercent.com.br/audiencias — riscado só para registrar que existiu.
 
 <a id="B20"></a>
 
@@ -760,7 +762,7 @@ As tarefas abaixo preparam a apresentação. B02, B03 e B04 podem avançar junta
 
 <a id="UI-00"></a>
 
-- [ ] **UI-00** · Montar a compilação local das três plataformas com objetos fictícios, relógio controlável e seleção de cenário pelo ambiente de teste. **Aceite** · Abrir a Shell, alternar tema e injetar espera, sucesso e falha sem conexão de negócio. Reiniciar o cenário restaura os dados iniciais. **Depende de** · B01, B02, B03, B04, B20, B06, B08, B09, B10, B11, B12, B13, B14.
+- [ ] **UI-00** · ~~Montar a compilação local das três plataformas com objetos fictícios, relógio controlável e seleção de cenário pelo ambiente de teste. **Aceite** · Abrir a Shell, alternar tema e injetar espera, sucesso e falha sem conexão de negócio. Reiniciar o cenário restaura os dados iniciais. **Depende de** · B01, B02, B03, B04, B20, B06, B08, B09, B10, B11, B12, B13, B14.~~ — **desabilitado (17/12/2026):** ambiente já montado e host online em https://dev.sevenpercent.com.br/audiencias — riscado só para registrar que existiu.
 
 ### 2.2 Onde criar cada parte
 

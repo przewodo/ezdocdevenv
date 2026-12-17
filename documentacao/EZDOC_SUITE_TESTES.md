@@ -1,16 +1,15 @@
 # EZ-Doc · Suíte de testes — execução
 
-- **Execução:** 17/12/2026 12:44 · run `2026-12-17T13-15`
-- **Build instalado:** tablet: APK 17/12 11:40 · celular: APK 17/12 11:18
+- **Execução:** 17/12/2026 13:43 · run `2026-12-17T13-15`
 - **Regras:** ler todos os `.md` de `documentacao/` + `EZDOC_Implementacao` + `EZDOC_Telas`; cobrir os dois layouts (retrato e paisagem); sempre rolar as telas; testar código (unit + contrato + auditorias); divergências aceitas registradas com justificativa; `[x]` no tracking só com a suíte 100%.
-- **Catálogo de casos:** `audience-management-app/test-suite/cases/` (1.1, 1.2, 1.3)
+- **Catálogo de casos:** `audience-management-app/test-suite/cases/` (1.1, 1.2, 1.3, 1.4, 1.5)
 
 ## Resumo
 
 | Camada | Status | Detalhe |
 |---|---|---|
 | Auditorias estáticas | PASS | 0 achado(s) |
-| Testes unitários (inventário) | PASS | 93 casos em 12 arquivos; controllers sem teste: 0 |
+| Testes unitários (inventário) | PASS | 115 casos em 14 arquivos; controllers sem teste: 0 |
 | Contrato & recursos oficiais | PASS | 30 rotas EzRoutes; 51 métodos EzDocApi; 0 achado(s) |
 | Dispositivo celular (portrait) | PASS | 26/26 asserções em Physical size: 1440x3200 |
 | Dispositivo tablet (landscape) | FAIL | 43/44 asserções em Physical size: 1600x2560 |
@@ -32,13 +31,15 @@ Sem achados: código comum multiplataforma (sem `String.format`, `java.*`, `@Jvm
 | `FirstPasswordControllerTest.kt` | 4 |
 | `LoginControllerTest.kt` | 11 |
 | `MockEzDocApiTest.kt` | 8 |
+| `OffersFinanceNotificationsTest.kt` | 11 |
+| `OperationsControllersTest.kt` | 11 |
 | `ProfileContactsControllersTest.kt` | 20 |
 | `RecoveryControllerTest.kt` | 4 |
 | `ResetPasswordControllerTest.kt` | 2 |
 | `VersionGateControllerTest.kt` | 6 |
 | `WorkspaceControllerTest.kt` | 5 |
 
-Cobertura por tarefa: T01 OK, T02 OK, T03 OK, T04 OK, T05 OK, T06 OK, T07 OK, T08 OK, T09 OK, T10 OK, T11 OK, T12 OK, T13 OK, T20 OK, T21 OK, T22 OK, T23 OK, T24 OK, T25 OK, T26 OK
+Cobertura por tarefa: T01 OK, T02 OK, T03 OK, T04 OK, T05 OK, T06 OK, T07 OK, T08 OK, T09 OK, T10 OK, T11 OK, T12 OK, T13 OK, T20 OK, T21 OK, T22 OK, T23 OK, T24 OK, T25 OK, T26 OK, T14 OK, T15 OK, T16 OK, T17 OK, T18 OK, T19 OK, T35 OK, T27 OK, T28 OK, T29 OK, T30 OK, T31 OK, T32 OK, T33 OK, T34 OK
 
 ### Contrato & recursos — PASS
 
@@ -142,6 +143,8 @@ Evidências: `tablet-home.png`, `tablet-home-scroll.png`, `tablet-menu.png`, `ta
 | 1.1 | PASS | FAIL | PASS | FAIL |
 | 1.2 | PASS | PASS | PASS | PASS |
 | 1.3 | PASS | PASS | PASS | PASS |
+| 1.4 | PASS | PASS | PASS | PASS |
+| 1.5 | PASS | PASS | PASS | PASS |
 
 ## Divergências aceitas
 
@@ -154,6 +157,10 @@ Evidências: `tablet-home.png`, `tablet-home-scroll.png`, `tablet-menu.png`, `ta
 | D-04 | Sessões e dispositivos | Não existe no protótipo | Tela própria em lista com pill "Este aparelho" e Encerrar | T21 (extensão proposta) | T21 |
 | D-05 | Hero do Início | min-height 260 px; conteúdo pode exceder | heightIn(min) para nunca cortar o botão | Evita corte de texto em telas menores | T10 |
 | D-06 | Linha da pauta | Hora 15 px com padding 17 | Coluna de hora dimensionada pelo conteúdo (HH:MM nunca quebra) | Legibilidade em qualquer escala de fonte | T11 |
+| D-07 | Check-in (T16) | Mapa, GPS, raio de 300 m e justificativa geográfica | Confirmação sem localização (só data/hora de chegada) | F1 sem localização (T16.01) | T16 |
+| D-08 | Chat (F1) | Área de atendimento por conversa | Item do menu mantém o destino com marcador "Atendimento por chat (F2)" | F1 não abre chat (T10.03/T31.03/T33) | T10 |
+| D-09 | Comprovante (T31) | Protótipo V4 tem "Imprimir comprovante" + prévia de impressão | **Regra do Rocco (17/12/2026): nunca "Imprimir" no sistema.** Botão "Compartilhar comprovante" abre a folha de compartilhamento do sistema (Android `ACTION_SEND` chooser, iOS `UIActivityViewController`, Web Share API com clipboard de fallback; Desktop copia para a área de transferência por não ter folha nativa) | Permitir escolher onde e em qual app compartilhar, em todas as plataformas | T31 |
+| D-10 | Notificações (T34) | Tela de bloqueio ilustrativa do sistema | Simulação de toque em notificação com título discreto passando por T01/T02, autenticação e destino | Sem tela de bloqueio falsa (T34.04) | T34 |
 
 
 ## Defeitos
@@ -167,6 +174,15 @@ Evidências: `tablet-home.png`, `tablet-home-scroll.png`, `tablet-menu.png`, `ta
 | B-04 | T25 | Ficha sem documentos ocupava só meia largura; terceiro sem documentos ficava com coluna direita vazia | Tablet 17/12 11:52 | Corrigido no código (grid `.ppl-record` do V4) — aguarda rebuild |
 | B-05 | T24 | Cadastro novo exibia "Especialidade: Cível" (default do modelo) | Tablet 17/12 11:52 | Corrigido no código (`specialty = ""` em `createPerson`) — aguarda rebuild |
 | B-06 | T13 | Tela Participantes diferente do `designacao` (título "Presenças" com contador/barra) | Tablet 17/12 11:20 | Corrigido no código (layout `designacao`) — aguarda rebuild |
+
+| B-07 | Ofertas | O contador regressivo do cartão de oferta ficava congelado na lista (ex.: 29:19) enquanto a tela estava aberta | O `OfferCard` recebia parâmetros estáveis (oferta + instância do relógio) e o Compose pulava a recomposição; o valor do relógio só era lido dentro do próprio cartão | `OfferCard` agora recebe `nowMillis` (estado que tica a cada 1 s em `OffersScreen`) e usa `OfferRules.viewAt/remainingSecondsAt`; o cartão recomputa prazo/aviso a cada segundo e some ao expirar | Corrigido no código — aguardando rebuild |
+
+| B-08 | Equipe (T15) | Diálogo de revisão repetia a linha do correspondente ("Mariana Costa · correspondente" duas vezes) | `TeamEditorController.submit` prefixava o correspondente além da lista que já o inclui | Resumo passa a ser montado apenas de `TeamRules.members`, sem prefixo duplicado e sem sufixo "executor" no correspondente | Corrigido no código — aguardando rebuild |
+| B-09 | Equipe (T14) | Regra exigia preposto em audiência | `TeamRules.teamError` portava a exigência de advogado + preposto | Regra do Rocco (17/12/2026): a equipe precisa ter **ou advogado ou preposto** (nunca os dois obrigatórios); o correspondente pode ser o advogado (atuação individual), mas **nunca preposto**; toda função presente precisa do seu executor (1 integrante = executor automático). `TeamRules.teamError/nextTeam/pendingNotes`, `TeamEditorScreen` e testes atualizados | Corrigido no código — aguardando rebuild |
+
+| B-10 | Shell (T09) | Aviso de topo (pill) ficava na tela indefinidamente até a próxima navegação | `WorkspaceScreen` desenhava `state.notice` sem temporizador | `LaunchedEffect(notice?.id)` com `delay(3500)` + `controller.dismissNotice()` (toast do V4 some sozinho) | Corrigido no código — aguardando rebuild |
+| B-11 | Ata (T18) | Após escolher o arquivo a tela mostrava "Enviando arquivo · 0%", "Retomar envio" e o arquivo duplicado antes de confirmar o envio | `TransferController.pick` levava o estágio para TRANSFERRING já na seleção e a tela desenhava `EzFileRow` + `TransferStatusBlock` juntos | Seleção agora só guarda o arquivo (`transfer.clear()` após validar); `TransferStatusBlock` aparece apenas durante o envio real (re-pick + start no "Confirmar envio"); `EzFileRow` some durante o envio; falha limpa a transferência para permitir novo envio | Corrigido no código — aguardando rebuild |
+
 
 
 ## Pendências
