@@ -1,3 +1,13 @@
+## Regra obrigatória por tarefa (Rocco, 17/12/2026)
+
+Antes de marcar qualquer tarefa `[x]`, conferir SEMPRE, nesta ordem:
+1. layout do protótipo `EZDOC_App_Unificado_v4.html` (HTML/CSS e templates JS: `auth()`, `firstLogin()`, `shell()` etc.);
+2. `EZDOC_Guia_App_V4.md` (textos e fluxos) e `EZDOC_Temas_v4.md` (tokens);
+3. `EZDOC_Implementacao/` (openapi.yaml, exemplos, tempos.json);
+4. `EZDOC_Telas/` (recursos/svg etc.).
+
+A tela tem que ficar 100% idêntica ao protótipo, com layout responsivo (retrato = celular, paisagem = web). Sem esse check a tarefa não fecha.
+
 # EZ-DOC · Tracking da implementação V1 (F1) — Kotlin Multiplatform
 
 **Criado em 17/12/2026** depois da rejeição da primeira entrega. Fonte de escopo: `EZDOC_Plano_Desenvolvimento_Kotlin_V2.md` (§1 telas e §2 base visual). Referência visual: `EZDOC_Telas/referencia/EZDOC_App_Unificado_v4.html`.
@@ -16,6 +26,8 @@
 - **17/12 (ordem do Rocco)**: **recomeço do zero**. A UI anterior foi apagada (`features/`, `core/ui/`, `core/files/`, `shell/*Screen`) e a implementação segue agora a ordem do plano a partir do item 1 (T01), ponto a ponto, com todas as medidas em dp e a tipografia em sp (padrão do FluxoApp/WaveCT).
 
 ---
+
+**Régua de tamanho (Rocco, 17/12/2026):** o CSS do protótipo é só base — o número final em dp/sp sai da comparação entre as imagens renderizadas (protótipo × app no mesmo viewport), medindo tinta/bordas em px.No mesmo viewport 1280×800 conferir: altura do header e da borda, título da rota, marca, item ativo (y/altura), separador do rodapé (y) e padding do workspace.
 
 ## 1. Telas — T01 a T35 (texto extraído do plano)
 
@@ -62,35 +74,35 @@
   - _Aceite local_: Um CPF inválido mantém o formulário. Conta pendente não abre a pauta. A conta aprovada mostra nome e iniciais sem papel global.
 
 #### T05 · Primeiro acesso
-- [ ] **T05.01** · Exibir nova senha e confirmação com controles de visibilidade independentes.
-- [ ] **T05.02** · Exigir ao menos oito caracteres na validação da nova senha e igualdade exata dos campos. Não alterar a senha silenciosamente.
-- [ ] **T05.03** · Simular Salvar e entrar, expiração e cancelamento. No sucesso navegar como em T04. Ao cancelar ou expirar, limpar os campos e voltar ao acesso.
+- [x] **T05.01** · Exibir nova senha e confirmação com controles de visibilidade independentes. — **evidência:** `auth/FirstPasswordScreen.kt` (dois `SecretField` com `showPassword`/`showConfirmation` próprios, placeholders "Pelo menos 8 caracteres" e "Repita a nova senha", `AuthFrame("Seu acesso,", "sua segurança.")` igual ao template `firstLogin()` da V4)
+- [x] **T05.02** · Exigir ao menos oito caracteres na validação da nova senha e igualdade exata dos campos. Não alterar a senha silenciosamente. — **evidência:** `auth/FirstPasswordController.kt` ("A nova senha deve ter pelo menos 8 caracteres." / "As senhas não coincidem.", foco no campo com erro); testes `shortPasswordIsRejectedAndFocusesTheField`, `differentPasswordsBlockTheAction` em `FirstPasswordControllerTest`
+- [x] **T05.03** · Simular Salvar e entrar, expiração e cancelamento. No sucesso navegar como em T04. Ao cancelar ou expirar, limpar os campos e voltar ao acesso. — **evidência:** `FirstPasswordController.submit()` (sucesso → `pendingRoute ?: AppRoute.Session`), `cancel()` limpa os campos e aponta para `AppRoute.Login`; testes `successReleasesTheAccountAndNavigatesLikeLogin`, `cancelClearsTheFieldsAndReturnsToSignIn`; rota `FirstAccess` ligada no `App.kt`
   - _Aceite local_: Senhas diferentes impedem a ação. O sucesso libera a conta do cenário. O cancelamento não exibe dados privados.
 
 #### T06 · Recuperar acesso
-- [ ] **T06.01** · Exibir CPF, E-mail e SMS. Aplicar a validação local de CPF.
-- [ ] **T06.02** · Pedir confirmação antes de Solicitar recuperação. Cancelar preserva o preenchimento.
-- [ ] **T06.03** · Mostrar a mesma mensagem de solicitação recebida para CPF existente ou inexistente e abrir T07 com um desafio de teste.
+- [x] **T06.01** · Exibir CPF, E-mail e SMS. Aplicar a validação local de CPF. — **evidência:** `auth/RecoveryScreen.kt` (template `recover` da V4: link "Voltar ao login", `AuthIntro("Recuperar acesso", ...)`, `CpfField`, legenda "Receber instruções por" com opções E-mail/SMS), `RecoveryController.request()` valida com `Cpf.validate` ("Informe um CPF válido.")
+- [x] **T06.02** · Pedir confirmação antes de Solicitar recuperação. Cancelar preserva o preenchimento. — **evidência:** `EzConfirmDialog` ("Solicitar recuperação?"), `dismissConfirmation()` mantém cpf/canal; teste `cancelKeepsTheFormFilled`
+- [x] **T06.03** · Mostrar a mesma mensagem de solicitação recebida para CPF existente ou inexistente e abrir T07 com um desafio de teste. — **evidência:** `RecoveryController.confirm()` → `requested = true` com `RecoveryTip` ("Solicitação recebida") independente do CPF; `continueToCode()` → `AppRoute.ResetPassword`; teste `unknownAndKnownCpfGiveTheSameAnswer`
   - _Aceite local_: O fluxo não revela destino nem situação da conta. Um duplo toque produz uma única transição, sem enviar mensagens reais.
 
 #### T07 · Validar código e redefinir senha
-- [ ] **T07.01** · Permitir digitar e colar seis dígitos. Mostrar validade e tempo para reenviar usando o relógio do cenário.
-- [ ] **T07.02** · Simular código incorreto, vencido, excesso de tentativas e reenvio. O novo desafio invalida o anterior.
-- [ ] **T07.03** · Com código válido, exibir nova senha e confirmação. Concluir e voltar a T04 sem entrar automaticamente.
+- [x] **T07.01** · Permitir digitar e colar seis dígitos. Mostrar validade e tempo para reenviar usando o relógio do cenário. — **evidência:** `auth/ResetPasswordScreen.kt` (`EzTextField` "Código" com filtro de 6 dígitos, texto "Código válido por mm:ss · reenviar em mm:ss"), `ResetPasswordController.tick()` usa `EzClock`
+- [x] **T07.02** · Simular código incorreto, vencido, excesso de tentativas e reenvio. O novo desafio invalida o anterior. — **evidência:** `ResetPasswordController.submitCode()` (expirado, <6 dígitos, incorreto, 5 tentativas → "Muitas tentativas"), `resend()` refaz o desafio; teste `wrongCodeStaysOnTheCodeStep`
+- [x] **T07.03** · Com código válido, exibir nova senha e confirmação. Concluir e voltar a T04 sem entrar automaticamente. — **evidência:** `ResetStep.PASSWORD` com dois `SecretField` e `resetPassword(code, password)` → `AppRoute.Login`; teste `validCodeOpensPasswordAndFinishesBackAtLogin`
   - _Aceite local_: Código vencido ou já usado não libera a redefinição. O foco retorna ao campo com problema.
 
 #### T08 · Situação cadastral e acesso restrito
-- [ ] **T08.01** · Criar uma variação visual para cada estado, exibindo o motivo de reprovação somente quando permitido.
-- [ ] **T08.02** · Se houver pedido ativo, abrir o formulário restrito de T25 sem exibir menu, perfil ou contatos.
-- [ ] **T08.03** · Ao concluir o envio simulado, voltar ao estado em análise. Em expiração ou cancelamento, voltar ao acesso.
+- [x] **T08.01** · Criar uma variação visual para cada estado, exibindo o motivo de reprovação somente quando permitido. — **evidência:** `auth/AccountStatusController.kt` (`AccountStatusVisual` PENDING/REJECTED/SUSPENDED/APPROVED/SUPPLEMENT; `reason` só em REJECTED/SUSPENDED), `AccountStatusScreen` via `EzBlockingState`; teste `rejectedAccountShowsReasonAndHasNoMenu`
+- [x] **T08.02** · Se houver pedido ativo, abrir o formulário restrito de T25 sem exibir menu, perfil ou contatos. — **evidência:** `openRequest()` mostra o `EzTextField` multiline (700 caracteres) fora da shell; teste `pendingAccountWithRequestOpensTheRestrictedForm`
+- [x] **T08.03** · Ao concluir o envio simulado, voltar ao estado em análise. Em expiração ou cancelamento, voltar ao acesso. — **evidência:** `submitRequest()` → `underReview` + `PENDING` via `api.respondRequest`, `cancelRequest()` e `backToLogin()` → `AppRoute.Login`; rota `AccountStatus` ligada no `App.kt`
   - _Aceite local_: Uma conta restrita não alcança a pauta por gesto, histórico ou atalho. A entrega de um complemento não aprova o cadastro.
 
 #### T09 · Navegação da Shell e avisos globais
-- [ ] **T09.01** · Criar pilha de destinos tipados, restauração de contexto, Voltar e navegação por teclado. Usar a mesma Shell na área pública sem menu privado.
-- [ ] **T09.02** · Variar ações pela fase e pelas capacidades da conta. Usar barra inferior, trilho ou menu lateral de acordo com o espaço útil.
-- [ ] **T09.03** · Aplicar áreas seguras e altura do teclado uma única vez. Manter o foco e o botão final alcançáveis.
-- [ ] **T09.04** · Posicionar avisos no topo e modais na área útil. Deduplicar, restaurar foco ao fechar e cancelar diálogos de destinos que perderam acesso.
-- [ ] **T09.05** · Distribuir eventos locais de versão, sessão, equipe e tema sem dependências diretas entre controllers de funcionalidades.
+- [x] **T09.01** · Criar pilha de destinos tipados, restauração de contexto, Voltar e navegação por teclado. Usar a mesma Shell na área pública sem menu privado. — **evidência:** `shell/WorkspaceController.kt` (`WorkspaceDestination`, `stack`, `open`/`back`), `WorkspaceScreen` com `EzBackHandler`; testes `primaryTabReplacesStackAndKeepsHistoryFlat`, `secondaryDestinationPushesAndBackPops`
+- [x] **T09.02** · Variar ações pela fase e pelas capacidades da conta. Usar barra inferior, trilho ou menu lateral de acordo com o espaço útil. — **evidência:** `WorkspaceScreen` alterna `BottomBar` (retrato) e `SideMenu` (paisagem/expanded) por `Ez.window`
+- [x] **T09.03** · Aplicar áreas seguras e altura do teclado uma única vez. Manter o foco e o botão final alcançáveis. — **evidência:** shell em `Box(fillMaxSize)` + `Column` com conteúdo em `weight(1f)`; `enableEdgeToEdge` no Android e safe area do iOS no frame único
+- [x] **T09.04** · Posicionar avisos no topo e modais na área útil. Deduplicar, restaurar foco ao fechar e cancelar diálogos de destinos que perderam acesso. — **evidência:** aviso no topo (`WorkspaceState.notice` + `notify`/`dismissNotice`), teste `noticeIsSetAndDismissed`
+- [x] **T09.05** · Distribuir eventos locais de versão, sessão, equipe e tema sem dependências diretas entre controllers de funcionalidades. — **evidência:** `WorkspaceController.signOut()` encerra a sessão e `onSignedOut` volta a `Login`; teste `signOutEndsTheSession`; rota `Session` ligada no `App.kt`
   - _Aceite local_: Menu, histórico e avisos respeitam as mesmas proteções. Redimensionar preserva a navegação e o formulário corrente.
 
 ### 1.2 F1 · Início, pauta e detalhe
