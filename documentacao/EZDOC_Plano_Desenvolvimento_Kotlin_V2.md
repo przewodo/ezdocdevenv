@@ -166,7 +166,7 @@ Abrir a Shell com um destino pendente e entrar por uma conta aprovada, uma pende
 **Componentes** · AuthFrame, CpfField, ChoiceGroup, ConfirmDialog  
 **Depende de** · [UI-00](#UI-00) · [T04](#T04)
 
-- [ ] **T06.01** · Exibir CPF, E-mail e SMS. Aplicar a validação local de CPF.
+- [ ] **T06.01** · Exibir CPF, E-mail e WhatsApp. Aplicar a validação local de CPF.
 - [ ] **T06.02** · Pedir confirmação antes de Solicitar recuperação. Cancelar preserva o preenchimento.
 - [ ] **T06.03** · Mostrar a mesma mensagem de solicitação recebida para CPF existente ou inexistente e abrir T07 com um desafio de teste.
 
@@ -702,7 +702,7 @@ Iniciar somente depois de Q15. Repetir o ciclo de interface e aceite da fase com
 
 ### 2.1 Preparação para a primeira tela
 
-> **17/12/2026 — configuração local desabilitada (Rocco):** B01, B02, B03, B04 e UI-00 ficam **riscadas** (desabilitadas) só para registrar que existiram um dia — o ambiente já está montado e o host é online (`https://dev.sevenpercent.com.br/audiencias`).
+> **18/12/2026 — Base visual implementada (Rocco):** B01, B02, B03, B04 e UI-00 foram destravadas e implementadas/conferidas junto com B06, B08–B14 e B20 (ver `EZDOC_TRACKING_V1.md` §2 e `EZDOC_REGRAS_PROJETO.md` R-06). A nota de 17/12 (R-04) permanece apenas como registro histórico.
 
 Na [seção 11](#anexo), executar a extração padrão e abrir `EZDOC_Telas/referencia/EZDOC_App_Unificado_v4.html` para comparação. Em `EZDOC_Telas`, executar `python recursos/extrair_v4.py --conferir`. Conservar os arquivos originais. Construir desde a primeira tela no código Kotlin do produto, com os mesmos componentes que serão distribuídos.
 
@@ -710,19 +710,23 @@ As tarefas abaixo preparam a apresentação. B02, B03 e B04 podem avançar junta
 
 <a id="B01"></a>
 
-- [ ] **B01** · ~~F1 · Arquitetura · Criar repositório, Gradle Wrapper, catálogo de versões e módulos comuns de apresentação e domínio. Incluir uma raiz Compose mínima para teste. **Aceite** · Checkout limpo compila módulos comuns sem configuração privada.~~ — **desabilitado (17/12/2026):** ambiente já montado e host online em https://dev.sevenpercent.com.br/audiencias — riscado só para registrar que existiu.
+- [ ] **B01** · F1 · Arquitetura · Criar repositório, Gradle Wrapper, catálogo de versões e módulos comuns de apresentação e domínio. Incluir uma raiz Compose mínima para teste. **Aceite** · Checkout limpo compila módulos comuns sem configuração privada.
+
 
 <a id="B02"></a>
 
-- [ ] **B02** · ~~F1 · Android · Configurar aplicativo, assinatura de teste e perfis de compilação. **Aceite** · Emulador e telefone carregam a Shell vazia. **Depende de** · B01.~~ — **desabilitado (17/12/2026):** ambiente já montado e host online em https://dev.sevenpercent.com.br/audiencias — riscado só para registrar que existiu.
+- [ ] **B02** · F1 · Android · Configurar aplicativo, assinatura de teste e perfis de compilação. **Aceite** · Emulador e telefone carregam a Shell vazia. **Depende de** · B01.
+
 
 <a id="B03"></a>
 
-- [ ] **B03** · ~~F1 · iOS · Integrar framework Kotlin com Xcode, host, assinaturas e capacidades de teste. **Aceite** · Simulador e aparelho abrem a Shell vazia no iPhone e iPad. **Depende de** · B01.~~ — **desabilitado (17/12/2026):** ambiente já montado e host online em https://dev.sevenpercent.com.br/audiencias — riscado só para registrar que existiu.
+- [ ] **B03** · F1 · iOS · Integrar framework Kotlin com Xcode, host, assinaturas e capacidades de teste. **Aceite** · Simulador e aparelho abrem a Shell vazia no iPhone e iPad. **Depende de** · B01.
+
 
 <a id="B04"></a>
 
-- [ ] **B04** · ~~F1 · Web · Configurar Compose Multiplatform com Kotlin/Wasm, alvo wasmJs, host estático local, histórico e prévia de impressão. **Aceite** · O navegador carrega o módulo .wasm da compilação local. Recarregar em um destino interno volta pela Shell. **Depende de** · B01.~~ — **desabilitado (17/12/2026):** ambiente já montado e host online em https://dev.sevenpercent.com.br/audiencias — riscado só para registrar que existiu.
+- [ ] **B04** · F1 · Web · Configurar Compose Multiplatform com Kotlin/Wasm, alvo wasmJs, host estático local, histórico e prévia de impressão. **Aceite** · O navegador carrega o módulo .wasm da compilação local. Recarregar em um destino interno volta pela Shell. **Depende de** · B01.
+
 
 <a id="B20"></a>
 
@@ -762,7 +766,8 @@ As tarefas abaixo preparam a apresentação. B02, B03 e B04 podem avançar junta
 
 <a id="UI-00"></a>
 
-- [ ] **UI-00** · ~~Montar a compilação local das três plataformas com objetos fictícios, relógio controlável e seleção de cenário pelo ambiente de teste. **Aceite** · Abrir a Shell, alternar tema e injetar espera, sucesso e falha sem conexão de negócio. Reiniciar o cenário restaura os dados iniciais. **Depende de** · B01, B02, B03, B04, B20, B06, B08, B09, B10, B11, B12, B13, B14.~~ — **desabilitado (17/12/2026):** ambiente já montado e host online em https://dev.sevenpercent.com.br/audiencias — riscado só para registrar que existiu.
+- [ ] **UI-00** · Montar a compilação local das três plataformas com objetos fictícios, relógio controlável e seleção de cenário pelo ambiente de teste. **Aceite** · Abrir a Shell, alternar tema e injetar espera, sucesso e falha sem conexão de negócio. Reiniciar o cenário restaura os dados iniciais. **Depende de** · B01, B02, B03, B04, B20, B06, B08, B09, B10, B11, B12, B13, B14.
+
 
 ### 2.2 Onde criar cada parte
 
@@ -1393,7 +1398,7 @@ As respostas de sucesso usam o status indicado na rota e devolvem `X-Request-Id`
 | `Preferences` | `agenda:bool` `offers:bool` `registration:bool` `messages?:bool` `revision:pos` `installationEnabled:bool` | messages ativo só na F2. installationEnabled reflete a inscrição consultada. FINANCE vai à central sem push por padrão. Ocultar uma notificação externa não altera o registro da central. |
 | `Problem` | `type:str` `title:str` `status:pos` `code:str` `traceId:id` `detail?:str` `errors?:[FieldIssue]` `currentRevision?:pos` `retryAfterSeconds?:num` | application/problem+json. Código estável, título localizável e rastreio seguro. Nunca enviar pilha de execução ou segredo. |
 | `ReadThrough` | `messageId:id` | — |
-| `Recover` | `cpf:cpf` `via:EMAIL / SMS` | — |
+| `Recover` | `cpf:cpf` `via:EMAIL / WHATSAPP` | — |
 | `RecoveryAck` | `challengeId:id` `expiresAt:at` `resendAt:at` | Envelope indistinguível, inclusive para CPF inexistente. Não revelar telefone ou e-mail. |
 | `Renew` | `refreshToken:secret` `installationId:id` | Apresentar somente após liberação da credencial local nas plataformas nativas. Nunca enviar dados biométricos. |
 | `ResetProof` | `resetToken:secret` `expiresAt:at` | Uso único e exclusivo para redefinir a senha. |

@@ -61,3 +61,65 @@ marcadas como desabilitadas, apenas para registrar que existiram um dia.
   e Shift+Enter quebra linha no teclado físico. Envio usa chave de idempotência (reenvio não
   duplica). Leitura avança até a última mensagem visível e nunca retrocede; rolagem automática só
   quando a pessoa está no fim. Dúvida de pagamento (comprovante) abre rascunho revisável sem envio.
+
+## R-06 · Base visual (B01–B14, B20, UI-00) destravada e implementada (18/12/2026)
+
+Por pedido explícito do Rocco em 18/12/2026, a **Base visual** deixou de ficar desabilitada: B01, B02,
+B03, B04, B20, B06, B08, B09, B10, B11, B12, B13, B14 e UI-00 foram implementadas/conferidas e
+destravadas no plano e no tracking (a R-04 permanece apenas como registro histórico da decisão de
+17/12). Foram entregues: catálogo de componentes (`EzCatalogScreen`, aberto só pelo ambiente local
+`catalog`), `FeatureController`/`ShellPort`/`AppEvent` com regra de auditoria contra Controller entre
+features, hosts de aviso/modal da Shell, insets numa única origem (`EzWindow` + `imePadding` + CSS
+safe areas), orientação por plataforma, geração auditada de `AppTimings`/`EzColors`, 49 SVGs V4 com
+hash e licença da fonte, e seleção de cenário por ambiente (`ezdoc_scenario` no Android,
+`?scenario=` na Web, `EZDOC_SCENARIO` no Desktop/iOS). Suíte: `scripts/base_visual_check.py`,
+`BaseVisualTest` (7 testes) e casos `1.7`; rodada device `base_visual`/`catalog_visual` pendente do
+rebuild do APK/web.
+
+## R-07 · Seções 2.2 a 2.7 implementadas (18/12/2026)
+
+Por pedido do Rocco, as seções **2.2 a 2.7** do plano foram implementadas por completo:
+`ShellController` + `ShellScaffold` (2.2), publicação de `AppEvent` pelos controllers via
+`ShellPort` e `core/testing/TestFixtures` (2.3), catálogo completo de componentes com os que
+faltavam (`EzAsyncContent`, `EzChoiceGroup`, `EzStatusFilter`, `EzInfoCard`, `EzStatusPill`,
+`EzReceiptCard`, `EzBanner`, `EzTopToast`, `EzMonthGrid`, `EzWeekStrip`, `EzDeadline`, campos com
+limite/IME, diálogo com resumo/perigo/loading, botão destrutivo — 2.4), layout responsivo por largura
+útil com trilho 600–839, trava vertical de telefone em contêiner centralizado, alvos de 48dp,
+semântica/live regions e altura expansível para fonte ampliada (2.5), catálogo canônico
+`theme.json` + `ThemePreference` + cmap da fonte + auditoria R-01 (2.6) e matriz de interações
+externas simuladas sem pedidos no primeiro acesso (2.7). Suíte: `ArchitectureLayoutTest`,
+`base_visual_check.py` ampliado e casos `1.8`; rodada device/web aguarda rebuild.
+
+## R-09 · Recuperação de acesso por WhatsApp, sem SMS (Rocco, 17/12/2026)
+
+Não existe nenhum fluxo por SMS no sistema. A recuperação de acesso (T06/T07) tem dois canais:
+**E-mail** e **WhatsApp** (enum `RecoveryChannel.EMAIL`/`WHATSAPP`; wire `EMAIL`/`WHATSAPP` no
+`Recover`; ícone `whatsapp`; orientação "Confira as mensagens enviadas pelo WhatsApp para o número
+cadastrado."). Textos, mock, testes, `device_suite.py`, OpenAPI (`Recover.via`) e plano foram
+atualizados. O protótipo congelado (`EZDOC_App_Unificado_v4.html`) ainda cita SMS — divergência
+intencional registrada em `divergences.md` D-19. Não reintroduzir SMS.
+
+## R-10 · Anexo e câmera do chat reais no aparelho (Rocco, 18/12/2026)
+
+Os botões de **anexar (clipe)** e **câmera** do chat (T38) devem ser 100% funcionais pegando o
+arquivo real do aparelho (não usar a lista fictícia `fakeFileChoices` no chat). O arquivo escolhido
+ou a foto capturada **sempre vai como anexo na mensagem do chat** (nome, tamanho e MIME reais no
+`sendChatMessage`). Implementação: `core/platform/AttachmentPicker.kt` (expect), Android real com
+`ActivityResultContracts.OpenDocument` (SAF) + `TakePicturePreview` + permissão `CAMERA` concedida
+somente ao tocar a câmera + `EzAndroidAttachmentPicker.register/detach` no `MainActivity`; Desktop
+com `FileDialog`; iOS/Web ainda respondem "indisponível" (ponte nativa pendente). Testes unitários
+cobrem o mapeamento `Picked/Cancelled/PermissionDenied/Unavailable/Failed`; roteiro
+`chat_conversation` valida arquivo real (`ezdoc_anexo_teste.pdf` em Downloads) e foto real.
+
+## R-11 · Seleção de arquivo e câmera sempre reais no aparelho (Rocco, 18/12/2026)
+
+Em **qualquer local do aplicativo** que peça para selecionar um arquivo ou tirar foto
+(complementação de cadastro T08/T25, envio de ata T18, transferência T26, chat T38, etc.),
+o botão deve abrir o **seletor de arquivos real do aparelho** ou a **câmera real** — nunca uma
+lista fictícia de arquivos (`fakeFileChoices`) nem foto simulada. O arquivo/foto escolhido é
+anexado com nome/tamanho/MIME reais e a validação de formato/tamanho/arquivo vazio continua a
+mesma. Implementação: `ezPlatformAttachmentPicker()` (`core/platform/AttachmentPicker.kt`) usada
+em `RequestForm` (T08/T25), `SubmitMinutesScreen` (T18), `TransferScreen` (T26) e
+`ConversationScreen` (T38); controllers recebem `EzAttachmentResult` via
+`onAttachmentResult`. Android: SAF `OpenDocument` + `TakePicturePreview` + permissão CAMERA no
+toque. Desktop: `FileDialog`. iOS/Web ainda fallback indisponível (ponte nativa pendente).
