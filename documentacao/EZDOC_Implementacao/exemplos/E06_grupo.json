@@ -1,0 +1,89 @@
+{
+  "operationId": "E06",
+  "scenario": "Composição de audiência · grupo",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED",
+    "actorId": 23,
+    "kind": "HEARING"
+  },
+  "request": {
+    "method": "PUT",
+    "url": "URLROOT/v1/events/13/team",
+    "headers": {
+      "X-Request-Id": "ffa70f0b-ee37-56ea-9280-4e437cf17ca0",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "7c3bc63a-02ea-5ef6-973a-ab4d0b6bd1a2",
+      "If-Match": "\"2\"",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "mode": "TEAM",
+      "lawyerIds": [
+        29
+      ],
+      "representativeIds": [
+        38
+      ],
+      "leadLawyerId": 29,
+      "leadRepresentativeId": 38
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "ffa70f0b-ee37-56ea-9280-4e437cf17ca0",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "revision": 3,
+      "mode": "TEAM",
+      "owner": {
+        "id": 23,
+        "name": "Pessoa de Teste"
+      },
+      "participants": [
+        {
+          "person": {
+            "id": 23,
+            "name": "Pessoa de Teste"
+          },
+          "roles": [
+            "CORRESPONDENT"
+          ],
+          "executor": false,
+          "eligible": true
+        },
+        {
+          "person": {
+            "id": 29,
+            "name": "Pessoa A"
+          },
+          "roles": [
+            "LAWYER"
+          ],
+          "executor": true,
+          "eligible": true
+        },
+        {
+          "person": {
+            "id": 38,
+            "name": "Pessoa B"
+          },
+          "roles": [
+            "REPRESENTATIVE"
+          ],
+          "executor": true,
+          "eligible": true
+        }
+      ],
+      "editable": true,
+      "institutional": false
+    }
+  }
+}

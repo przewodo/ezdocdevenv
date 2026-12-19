@@ -1,0 +1,37 @@
+{
+  "operationId": "A01",
+  "scenario": "Resultado do login · PENDING",
+  "phase": 1,
+  "context": {
+    "access": "PUBLIC"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/auth/login",
+    "headers": {
+      "X-Request-Id": "e145d40d-6965-5821-bb17-71424354068a",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "e841a40a-ffcf-5c9b-95d6-d70934859bba",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "cpf": "10000001414",
+      "password": "<SENHA-DE-TESTE>",
+      "installationId": "5b660f20-08a1-58c4-b77e-aab0182e86ba"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "e145d40d-6965-5821-bb17-71424354068a",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "outcome": "PENDING"
+    }
+  }
+}

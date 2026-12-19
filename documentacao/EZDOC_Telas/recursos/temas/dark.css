@@ -1,0 +1,160 @@
+/* A impressão mantém a paleta clara sem mudar a preferência da tela. */
+@media screen {
+  :root[data-theme="dark"], [data-preview="dark"] {
+    color-scheme: dark;
+
+    /* Texto e superfícies */
+    --bg: #0e1120;
+    --surface: #191e31;
+    --surface-raised: #20263c;
+    --navigation: #15192b;
+    --auth-surface: #131729;
+    --ink: #f3f4ff;
+    --muted: #b5bdd4;
+    --border: #343b54;
+    --nav-text: #b9c2db;
+    --chevron: #a3adc7;
+    --browser-bar: #15192b;
+
+    /* Identidade e ações */
+    --brand: #b6acff;
+    --accent: #c1b9ff;
+    --accent-soft: #332e59;
+    --primary: #b6acff;
+    --on-primary: #1c1547;
+    --primary-hover: #cec7ff;
+    --hover: #302e51;
+    --hover-border: #968ae5;
+    --avatar-text: #d5d0ff;
+    --avatar-bg: #393363;
+
+    /* Formulários, calendário e arquivos */
+    --input-surface: #12172a;
+    --input-border: #4c5572;
+    --placeholder: #9ba5c2;
+    --focus: #c6bdff;
+    --focus-halo: #b0a5ff2b;
+    --error-halo: #f568851e;
+    --switch-off: #66718d;
+    --switch-thumb: #ffffff;
+    --other-month: #939db9;
+    --drop-border: #7e76b9;
+    --drop-bg: #211f3d;
+    --file-border: #766da8;
+    --file-bg: #211f3d;
+
+    /* Estados e mensagens */
+    --neutral-bg: #2c334a;
+    --neutral-text: #c5cce0;
+    --warning-bg: #47331f;
+    --warning-text: #ffcb80;
+    --success-bg: #153c36;
+    --success-text: #72e2c0;
+    --danger-bg: #482635;
+    --danger-text: #ff9baa;
+    --destructive: #ff9baa;
+    --on-destructive: #41101e;
+    --alert-bg: #462536;
+    --unread: #ff897e;
+    --whatsapp-bg: #143c35;
+    --toast-border: #347467;
+    --toast-bg: #163e37;
+    --toast-text: #9af1d6;
+
+    /* Acesso e destaque da próxima audiência */
+    --art-rgb: 58 50 147;
+    --art-filter: brightness(.72) saturate(.94);
+    --art-tint: #261e645e;
+    --art-text: #ffffff;
+    --art-subtitle: #d9d6ff;
+    --art-kicker: #e4dfff;
+    --art-action: #f1efff;
+    --art-action-text: #34258c;
+    --art-action-hover: #d8d3ff;
+    --art-control: #130d4c8c;
+    --art-control-hover: #130d4cc7;
+    --art-control-border: #ffffff59;
+
+    /* Equipe e contatos */
+    --mode-track: #101527;
+    --mode-selected: #2e3650;
+    --linked-bg: #2d294b;
+    --linked-border: #756ab0;
+    --hint-bg: #40311f;
+    --hint-text: #ffce86;
+
+    /* Financeiro e atendimento */
+    --summary-bg: #483da3;
+    --summary-ink: #ffffff;
+    --summary-tile: #ffffff22;
+    --chat-log: #13182a;
+    --chat-received: #282f48;
+    --chat-sent: #5145b4;
+    --chat-sent-text: #ffffff;
+
+    /* Notificação na tela de bloqueio */
+    --push-start: #151239;
+    --push-middle: #393372;
+    --push-end: #653b5d;
+    --push-card: #191d31f5;
+
+    /* Sombras e sobreposições */
+    --backdrop: #040610af;
+    --panel-shadow: #03040a22;
+    --button-shadow: #07051933;
+    --hover-shadow: #02030a40;
+    --nav-shadow: #02030a38;
+    --mode-shadow: #02030a52;
+    --dialog-shadow: #01020aad;
+    --toast-shadow: #00030a66;
+    --push-shadow: #02021055;
+
+    /* Mapa da audiência e diagrama de localização */
+    --map-base: #1b2337;
+    --map-legend-venue: #ac9dff;
+    --map-legend-user: #67bdff;
+    --map-legend-outside: #ff859e;
+    --map-road: #364259;
+    --map-road-name: #d2dbea;
+    --map-block: #1d263b;
+    --map-block-edge: #2d3951;
+    --map-building: #29354a;
+    --map-building-edge: #2c3a51;
+    --map-park: #153d3b;
+    --map-park-edge: #29534d;
+    --map-park-trail: #467069;
+    --map-park-water: #237882;
+    --map-park-grove: #205448;
+    --map-park-tree: #2a6757;
+    --map-tree: #42775f;
+    --map-avenue: #715d3d;
+    --map-avenue-edge: #977942;
+    --map-avenue-center: #bba075;
+    --map-avenue-crossing: #9b815d;
+    --map-avenue-name: #fff0c5;
+    --map-avenue-name-halo: #584526;
+    --map-area: #9682ff;
+    --map-area-edge: #ad9eff;
+    --map-venue: #7360ed;
+    --map-venue-shade: #080c1c;
+    --map-venue-name: #c9bdff;
+    --map-radius-name: #d4cdff;
+    --map-radius-edge: #8777e7;
+    --map-shadow: #04091a88;
+    --map-user: #67bdff;
+    --map-user-name: #8ad2ff;
+    --map-outside: #ff859e;
+    --map-outside-name: #ff99ae;
+    --map-grid: #171f33;
+    --map-grid-line: #283651;
+    --map-grid-circle: #3e4d6b;
+    --map-grid-area: #373467;
+    --map-grid-area-edge: #ae9dff;
+    --map-grid-label: #c1cfe6;
+    --map-label-surface: #191d35;
+    --map-user-halo: #12192c;
+    --map-venue-icon: #ffffff;
+    --map-venue-edge: #ece8ff;
+    --map-user-edge: #0f1629;
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "operationId": "C03",
+  "scenario": "Fase 2 · mensagem de texto",
+  "phase": 2,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/chat/threads/22/messages",
+    "headers": {
+      "X-Request-Id": "32f9b825-b868-53ae-af43-8de837356d58",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "e794525e-f8b3-5159-b8ae-02a059f5a44c",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "text": "Preciso de uma orientação."
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "32f9b825-b868-53ae-af43-8de837356d58",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "id": 18,
+      "threadId": 22,
+      "author": "SELF",
+      "sentAt": "2027-02-16T10:00:00-03:00",
+      "text": "Preciso de uma orientação.",
+      "state": "SENT"
+    }
+  }
+}

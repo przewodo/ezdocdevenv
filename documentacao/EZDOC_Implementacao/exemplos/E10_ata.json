@@ -1,0 +1,50 @@
+{
+  "operationId": "E10",
+  "scenario": "Primeira ata aceita para toda a equipe",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/events/13/minutes",
+    "headers": {
+      "X-Request-Id": "cd769cb2-fd00-5702-b302-ea1bb1ffb7f3",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "e1903481-d1a4-5138-8854-81cc5c2947fc",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "uploadId": 30
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "cd769cb2-fd00-5702-b302-ea1bb1ffb7f3",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "id": 10,
+      "eventId": 13,
+      "sentAt": "2027-02-16T09:43:00-03:00",
+      "author": {
+        "id": 23,
+        "name": "Pessoa de Teste"
+      },
+      "file": {
+        "id": 9,
+        "filename": "exemplo.pdf",
+        "mime": "application/pdf",
+        "bytes": 20971520,
+        "sha256": "9b54c4bd9040deca12838226f871b6518ad50d70f6187bdd61f9ede4fc54e6fb",
+        "uploadedAt": "2027-02-16T09:42:00-03:00"
+      }
+    }
+  }
+}

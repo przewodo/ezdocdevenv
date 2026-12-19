@@ -1,0 +1,38 @@
+{
+  "operationId": "E11",
+  "scenario": "Conferência sem presença no prazo",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/events/13/coverage-alerts",
+    "headers": {
+      "X-Request-Id": "1887ea1a-9b65-56f4-8706-655a8f93618e",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "200d94f1-2329-58e5-91c6-e32f20c7f550",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "scheduleRevision": 3
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "1887ea1a-9b65-56f4-8706-655a8f93618e",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "state": "CREATED",
+      "checkedAt": "2027-02-16T13:00:00-03:00",
+      "incidentId": 14
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "operationId": "E06",
+  "scenario": "Composição de audiência · individual",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED",
+    "actorId": 23,
+    "kind": "HEARING"
+  },
+  "request": {
+    "method": "PUT",
+    "url": "URLROOT/v1/events/19/team",
+    "headers": {
+      "X-Request-Id": "404ad6e0-23c8-5e0b-87d0-b31bde5b7563",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "808a5bca-2314-5165-b4b4-8570baf40e2f",
+      "If-Match": "\"2\"",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "mode": "SOLO",
+      "lawyerIds": [
+        23
+      ],
+      "representativeIds": [],
+      "leadLawyerId": 23
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "404ad6e0-23c8-5e0b-87d0-b31bde5b7563",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "revision": 3,
+      "mode": "SOLO",
+      "owner": {
+        "id": 23,
+        "name": "Pessoa de Teste"
+      },
+      "participants": [
+        {
+          "person": {
+            "id": 23,
+            "name": "Pessoa de Teste"
+          },
+          "roles": [
+            "CORRESPONDENT",
+            "LAWYER"
+          ],
+          "executor": true,
+          "eligible": true
+        }
+      ],
+      "editable": true,
+      "institutional": false
+    }
+  }
+}

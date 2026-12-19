@@ -1,0 +1,45 @@
+{
+  "operationId": "U01",
+  "scenario": "Reserva de documento XLS autorizada pelo backend",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/uploads",
+    "headers": {
+      "X-Request-Id": "5c87a430-57e7-5488-b41c-852071bb0ed3",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "469128c6-6419-526b-b71d-d4ce8066dad5",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "purpose": "MINUTES",
+      "targetId": 13,
+      "filename": "anexo.xls",
+      "mime": "application/vnd.ms-excel",
+      "bytes": 20971520
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "5c87a430-57e7-5488-b41c-852071bb0ed3",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "id": 24,
+      "state": "OPEN",
+      "bytes": 20971520,
+      "nextOffset": 0,
+      "chunkBytes": 1048576,
+      "expiresAt": "2027-02-16T15:00:00-03:00"
+    }
+  }
+}

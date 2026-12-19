@@ -1,0 +1,49 @@
+{
+  "operationId": "O04",
+  "scenario": "Aceitar oferta com a equipe na mesma transação",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED",
+    "actorId": 23,
+    "kind": "HEARING"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/offers/32/accept",
+    "headers": {
+      "X-Request-Id": "d84901c9-128f-50ec-b033-d95a3b6159cf",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "b4b2d3bf-4df0-5a76-a83c-0d807b8965b1",
+      "If-Match": "\"1\"",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "mode": "TEAM",
+      "lawyerIds": [
+        29
+      ],
+      "representativeIds": [
+        38
+      ],
+      "leadLawyerId": 29,
+      "leadRepresentativeId": 38
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "d84901c9-128f-50ec-b033-d95a3b6159cf",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "offerId": 32,
+      "eventId": 13,
+      "acceptedAt": "2027-02-16T07:02:00-03:00"
+    }
+  }
+}

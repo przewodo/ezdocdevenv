@@ -1,0 +1,44 @@
+{
+  "operationId": "U03",
+  "scenario": "Análise concluída antes da vinculação",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "GET",
+    "url": "URLROOT/v1/uploads/30",
+    "headers": {
+      "X-Request-Id": "56d66731-49c7-56e5-aa23-563fd0872d47",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Authorization": "Bearer <AUTHORIZED>"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "56d66731-49c7-56e5-aa23-563fd0872d47",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "id": 30,
+      "state": "READY",
+      "bytes": 20971520,
+      "nextOffset": 20971520,
+      "chunkBytes": 1048576,
+      "expiresAt": "2027-02-16T15:00:00-03:00",
+      "file": {
+        "id": 9,
+        "filename": "exemplo.pdf",
+        "mime": "application/pdf",
+        "bytes": 20971520,
+        "sha256": "9b54c4bd9040deca12838226f871b6518ad50d70f6187bdd61f9ede4fc54e6fb",
+        "uploadedAt": "2027-02-16T09:42:00-03:00"
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "operationId": "V01",
+  "scenario": "Mesmo nome de versão, mas build diferente. Preservar a sessão e bloquear.",
+  "phase": 1,
+  "context": {
+    "access": "PUBLIC",
+    "installed": {
+      "platform": "ANDROID",
+      "channel": "TEST",
+      "version": "1.0.0",
+      "build": 100
+    },
+    "expectedGate": "BLOCK"
+  },
+  "request": {
+    "method": "GET",
+    "url": "URLROOT/v1/app/version?platform=ANDROID&channel=TEST",
+    "headers": {
+      "X-Request-Id": "3f4acfcf-e10a-5799-ae0a-996bad410e83"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "3f4acfcf-e10a-5799-ae0a-996bad410e83",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "platform": "ANDROID",
+      "channel": "TEST",
+      "version": "1.0.0",
+      "build": 101,
+      "revision": 1,
+      "updateUrl": "https://ezdoc.invalid/app/android",
+      "serverTime": "2027-02-16T07:00:00-03:00",
+      "message": "Confira a versão do aplicativo.",
+      "timingPolicyId": "ezdoc-tempos-001"
+    }
+  }
+}

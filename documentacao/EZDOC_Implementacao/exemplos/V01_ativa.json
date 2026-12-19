@@ -1,0 +1,41 @@
+{
+  "operationId": "V01",
+  "scenario": "Versão e build coincidem",
+  "phase": 1,
+  "context": {
+    "access": "PUBLIC",
+    "installed": {
+      "platform": "ANDROID",
+      "channel": "TEST",
+      "version": "1.0.0",
+      "build": 100
+    },
+    "expectedGate": "ALLOW"
+  },
+  "request": {
+    "method": "GET",
+    "url": "URLROOT/v1/app/version?platform=ANDROID&channel=TEST",
+    "headers": {
+      "X-Request-Id": "6a65a648-2c6f-5422-a8b0-ccee52afdf89"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "6a65a648-2c6f-5422-a8b0-ccee52afdf89",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "platform": "ANDROID",
+      "channel": "TEST",
+      "version": "1.0.0",
+      "build": 100,
+      "revision": 1,
+      "updateUrl": "https://ezdoc.invalid/app/android",
+      "serverTime": "2027-02-16T07:00:00-03:00",
+      "message": "Confira a versão do aplicativo.",
+      "timingPolicyId": "ezdoc-tempos-001"
+    }
+  }
+}

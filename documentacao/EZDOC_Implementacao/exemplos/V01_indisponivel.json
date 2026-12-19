@@ -1,0 +1,31 @@
+{
+  "operationId": "V01",
+  "scenario": "Bloquear temporariamente e permitir nova tentativa",
+  "phase": 1,
+  "context": {
+    "access": "PUBLIC",
+    "expectedGate": "BLOCK"
+  },
+  "request": {
+    "method": "GET",
+    "url": "URLROOT/v1/app/version?platform=ANDROID&channel=TEST",
+    "headers": {
+      "X-Request-Id": "bf50bb13-cd88-53b0-803c-c1f4055a68f2"
+    }
+  },
+  "response": {
+    "status": 503,
+    "headers": {
+      "Content-Type": "application/problem+json",
+      "X-Request-Id": "bf50bb13-cd88-53b0-803c-c1f4055a68f2",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "type": "https://ezdoc.invalid/problems/VERSION_UNAVAILABLE",
+      "title": "A validação está indisponível.",
+      "status": 503,
+      "code": "VERSION_UNAVAILABLE",
+      "traceId": "bf50bb13-cd88-53b0-803c-c1f4055a68f2"
+    }
+  }
+}

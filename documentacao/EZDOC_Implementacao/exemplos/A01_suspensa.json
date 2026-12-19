@@ -1,0 +1,37 @@
+{
+  "operationId": "A01",
+  "scenario": "Resultado do login · SUSPENDED",
+  "phase": 1,
+  "context": {
+    "access": "PUBLIC"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/auth/login",
+    "headers": {
+      "X-Request-Id": "2d88e95d-c35a-5fd0-8531-0d284d1f6fc2",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "2a158501-a8f0-526e-a613-b7de224fa112",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "cpf": "10000000957",
+      "password": "<SENHA-DE-TESTE>",
+      "installationId": "5b660f20-08a1-58c4-b77e-aab0182e86ba"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "2d88e95d-c35a-5fd0-8531-0d284d1f6fc2",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "outcome": "SUSPENDED"
+    }
+  }
+}

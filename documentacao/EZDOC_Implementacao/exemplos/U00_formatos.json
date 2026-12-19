@@ -1,0 +1,99 @@
+{
+  "operationId": "U00",
+  "scenario": "Política para uma ata. Formatos de escritório, documentos e fotos sem teto local.",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "GET",
+    "url": "URLROOT/v1/files/policy?purpose=MINUTES&targetId=13",
+    "headers": {
+      "X-Request-Id": "3f5d7189-c569-59a9-ad4d-90ad6216a735",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Authorization": "Bearer <AUTHORIZED>"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "3f5d7189-c569-59a9-ad4d-90ad6216a735",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "purpose": "MINUTES",
+      "revision": 4,
+      "multiple": false,
+      "formats": [
+        {
+          "extensions": [
+            "pdf"
+          ],
+          "mimeTypes": [
+            "application/pdf"
+          ],
+          "camera": false
+        },
+        {
+          "extensions": [
+            "jpg",
+            "jpeg"
+          ],
+          "mimeTypes": [
+            "image/jpeg"
+          ],
+          "camera": true
+        },
+        {
+          "extensions": [
+            "png"
+          ],
+          "mimeTypes": [
+            "image/png"
+          ],
+          "camera": true
+        },
+        {
+          "extensions": [
+            "doc"
+          ],
+          "mimeTypes": [
+            "application/msword"
+          ],
+          "camera": false
+        },
+        {
+          "extensions": [
+            "docx"
+          ],
+          "mimeTypes": [
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          ],
+          "camera": false
+        },
+        {
+          "extensions": [
+            "xls"
+          ],
+          "mimeTypes": [
+            "application/vnd.ms-excel"
+          ],
+          "camera": false
+        },
+        {
+          "extensions": [
+            "xlsx"
+          ],
+          "mimeTypes": [
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          ],
+          "camera": false
+        }
+      ]
+    }
+  }
+}

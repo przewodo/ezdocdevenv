@@ -1,0 +1,44 @@
+{
+  "operationId": "P08",
+  "scenario": "Responder somente à exigência autorizada",
+  "phase": 1,
+  "context": {
+    "access": "SUPPLEMENT",
+    "personId": 35,
+    "requestId": 2,
+    "kind": "DOCUMENT"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/people/35/requests/2/responses",
+    "headers": {
+      "X-Request-Id": "fdd2b722-3c54-56c3-bbf2-f4e3afbb6610",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "2ccb37b1-32c6-58ba-8b3c-ab8a9b75d28e",
+      "If-Match": "\"3\"",
+      "Authorization": "Bearer <SUPPLEMENT>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "uploadIds": [
+        8
+      ]
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "fdd2b722-3c54-56c3-bbf2-f4e3afbb6610",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "requestId": 2,
+      "status": "IN_REVIEW",
+      "receivedAt": "2027-02-16T07:07:00-03:00"
+    }
+  }
+}

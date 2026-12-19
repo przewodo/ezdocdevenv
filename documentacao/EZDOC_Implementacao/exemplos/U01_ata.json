@@ -1,0 +1,45 @@
+{
+  "operationId": "U01",
+  "scenario": "Reserva de 20 MiB permitida neste cenário pelo servidor",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/uploads",
+    "headers": {
+      "X-Request-Id": "84c84c25-42df-55df-be28-c4db4ab43489",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "9955fa8a-2654-5ad6-85c8-4dbfb44c93a6",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "purpose": "MINUTES",
+      "targetId": 13,
+      "filename": "exemplo.pdf",
+      "mime": "application/pdf",
+      "bytes": 20971520
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "84c84c25-42df-55df-be28-c4db4ab43489",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "id": 30,
+      "state": "OPEN",
+      "bytes": 20971520,
+      "nextOffset": 0,
+      "chunkBytes": 1048576,
+      "expiresAt": "2027-02-16T15:00:00-03:00"
+    }
+  }
+}

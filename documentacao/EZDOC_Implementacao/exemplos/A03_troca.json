@@ -1,0 +1,41 @@
+{
+  "operationId": "A03",
+  "scenario": "Primeiro acesso com autorização restrita",
+  "phase": 1,
+  "context": {
+    "access": "FIRST_ACCESS"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/auth/first-password",
+    "headers": {
+      "X-Request-Id": "c8d5abfb-8ce6-5782-88a3-3a233a340a6f",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "af42ae6a-ede3-5d74-a5cc-134c4859f6ce",
+      "Authorization": "Bearer <FIRST_ACCESS>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "newPassword": "<NOVA-SENHA-DE-TESTE>"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "c8d5abfb-8ce6-5782-88a3-3a233a340a6f",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "sessionId": 37,
+      "accountId": 17,
+      "accessToken": "<ACESSO>",
+      "expiresAt": "2027-02-16T07:30:00-03:00",
+      "refreshToken": "<RENOVACAO>",
+      "refreshExpiresAt": "2027-02-16T22:00:00-03:00"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "operationId": "P08",
+  "scenario": "Criador ainda vinculado responde com texto a outro pedido",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED",
+    "kind": "INFO"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/people/26/requests/5/responses",
+    "headers": {
+      "X-Request-Id": "57a822a5-f8b9-501f-927a-2a860587d711",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "605fdcfa-4e68-5fc6-a964-fc45b5b18bad",
+      "If-Match": "\"1\"",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "text": "Informação fictícia solicitada."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "57a822a5-f8b9-501f-927a-2a860587d711",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "requestId": 5,
+      "status": "IN_REVIEW",
+      "receivedAt": "2027-02-16T07:07:00-03:00"
+    }
+  }
+}

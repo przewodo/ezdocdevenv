@@ -1,0 +1,158 @@
+/* Base do aplicativo e da impressão. A miniatura usa esta mesma paleta. */
+:root, [data-preview="light"] {
+  color-scheme: light;
+
+  /* Texto e superfícies */
+  --bg: #f6f7fc;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --navigation: #ffffff;
+  --auth-surface: #ffffff;
+  --ink: #1c1d3b;
+  --muted: #656b83;
+  --border: #e4e5f0;
+  --nav-text: #5d637a;
+  --chevron: #999fb2;
+  --browser-bar: #5144d6;
+
+  /* Identidade e ações */
+  --brand: #5144d6;
+  --accent: #493cc8;
+  --accent-soft: #efedff;
+  --primary: #5144d6;
+  --on-primary: #ffffff;
+  --primary-hover: #4034bd;
+  --hover: #f1f0ff;
+  --hover-border: #948aee;
+  --avatar-text: #4436bd;
+  --avatar-bg: #e5e1ff;
+
+  /* Formulários, calendário e arquivos */
+  --input-surface: #ffffff;
+  --input-border: #d8dbe8;
+  --placeholder: #82869b;
+  --focus: #8a7dff;
+  --focus-halo: #5144d617;
+  --error-halo: #bc35450c;
+  --switch-off: #b7bccb;
+  --switch-thumb: #ffffff;
+  --other-month: #9ca0b4;
+  --drop-border: #b6b2e7;
+  --drop-bg: #f8f8ff;
+  --file-border: #c4beee;
+  --file-bg: #f8f7ff;
+
+  /* Estados e mensagens */
+  --neutral-bg: #f0f1f7;
+  --neutral-text: #5c647f;
+  --warning-bg: #fff3e0;
+  --warning-text: #93560a;
+  --success-bg: #e2f7ef;
+  --success-text: #087c62;
+  --danger-bg: #fff0f2;
+  --danger-text: #b2344a;
+  --destructive: #b4364e;
+  --on-destructive: #ffffff;
+  --alert-bg: #ffedf1;
+  --unread: #f16a5b;
+  --whatsapp-bg: #e3f7f0;
+  --toast-border: #b8e8d7;
+  --toast-bg: #e7f9f2;
+  --toast-text: #087157;
+
+  /* Acesso e destaque da próxima audiência */
+  --art-rgb: 81 68 214;
+  --art-filter: none;
+  --art-tint: #4739c353;
+  --art-text: #ffffff;
+  --art-subtitle: #d6d3ff;
+  --art-kicker: #ebeaff;
+  --art-action: #ffffff;
+  --art-action-text: #493cc8;
+  --art-action-hover: #f1f0ff;
+  --art-control: #21158255;
+  --art-control-hover: #21158299;
+  --art-control-border: #ffffff66;
+
+  /* Equipe e contatos */
+  --mode-track: #eaeafa;
+  --mode-selected: #ffffff;
+  --linked-bg: #f5f4ff;
+  --linked-border: #ccc6ff;
+  --hint-bg: #fff5e7;
+  --hint-text: #825211;
+
+  /* Financeiro e atendimento */
+  --summary-bg: #5144d6;
+  --summary-ink: #ffffff;
+  --summary-tile: #ffffff25;
+  --chat-log: #fcfcff;
+  --chat-received: #efeff8;
+  --chat-sent: #5144d6;
+  --chat-sent-text: #ffffff;
+
+  /* Notificação na tela de bloqueio */
+  --push-start: #4037ba;
+  --push-middle: #b7adfb;
+  --push-end: #ffddc2;
+  --push-card: #fffffff0;
+
+  /* Sombras e sobreposições */
+  --backdrop: #11113370;
+  --panel-shadow: #25286303;
+  --button-shadow: #3c2abc14;
+  --hover-shadow: #473bbd0e;
+  --nav-shadow: #1d1f5406;
+  --mode-shadow: #23235415;
+  --dialog-shadow: #1310394d;
+  --toast-shadow: #2d335c1c;
+  --push-shadow: #35236822;
+
+  /* Mapa da audiência e diagrama de localização */
+  --map-base: #edf1f5;
+  --map-legend-venue: #5144d6;
+  --map-legend-user: #2375e5;
+  --map-legend-outside: #dc4767;
+  --map-road: #fff;
+  --map-road-name: #848c9d;
+  --map-block: #f0f2f4;
+  --map-block-edge: #d9dee6;
+  --map-building: #e1e4e9;
+  --map-building-edge: #dce0e6;
+  --map-park: #d3edda;
+  --map-park-edge: #bfdfcb;
+  --map-park-trail: #f7f9ed;
+  --map-park-water: #a9dedb;
+  --map-park-grove: #b3dcbf;
+  --map-park-tree: #a2d3b2;
+  --map-tree: #b5debc;
+  --map-avenue: #fff1c9;
+  --map-avenue-edge: #e8d7aa;
+  --map-avenue-center: #fffdf6;
+  --map-avenue-crossing: #fffbef;
+  --map-avenue-name: #8c7753;
+  --map-avenue-name-halo: #fff2ce;
+  --map-area: #6351f2;
+  --map-area-edge: #7262ee;
+  --map-venue: #5946e8;
+  --map-venue-shade: #312862;
+  --map-venue-name: #4430c3;
+  --map-radius-name: #5142c9;
+  --map-radius-edge: #b6acf9;
+  --map-shadow: #24284830;
+  --map-user: #1978fa;
+  --map-user-name: #1453bc;
+  --map-outside: #e43f65;
+  --map-outside-name: #b42348;
+  --map-grid: #f2f5fc;
+  --map-grid-line: #dde4ef;
+  --map-grid-circle: #cbd3e4;
+  --map-grid-area: #e2deff;
+  --map-grid-area-edge: #6757ef;
+  --map-grid-label: #4d5674;
+  --map-label-surface: #fff;
+  --map-user-halo: #fff;
+  --map-venue-icon: #fff;
+  --map-venue-edge: #fff;
+  --map-user-edge: #fff;
+}

@@ -1,0 +1,38 @@
+{
+  "operationId": "A01",
+  "scenario": "Resultado do login · REJECTED",
+  "phase": 1,
+  "context": {
+    "access": "PUBLIC"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/auth/login",
+    "headers": {
+      "X-Request-Id": "b3d64b50-0150-5b74-a469-1f3d5e9c9b62",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "bf976588-735f-5b45-af64-17174f83e1a3",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "cpf": "10000000876",
+      "password": "<SENHA-DE-TESTE>",
+      "installationId": "5b660f20-08a1-58c4-b77e-aab0182e86ba"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "b3d64b50-0150-5b74-a469-1f3d5e9c9b62",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "outcome": "REJECTED",
+      "reason": "Cadastro exige revisão."
+    }
+  }
+}

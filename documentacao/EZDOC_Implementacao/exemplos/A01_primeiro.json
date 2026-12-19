@@ -1,0 +1,39 @@
+{
+  "operationId": "A01",
+  "scenario": "Resultado do login · FIRST_ACCESS",
+  "phase": 1,
+  "context": {
+    "access": "PUBLIC"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/auth/login",
+    "headers": {
+      "X-Request-Id": "5f25e98b-f352-5a5f-b931-b06eb47ed70c",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "597d2c1a-44a2-5db0-8348-d4e1e6161566",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "cpf": "10000001503",
+      "password": "<SENHA-DE-TESTE>",
+      "installationId": "5b660f20-08a1-58c4-b77e-aab0182e86ba"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "5f25e98b-f352-5a5f-b931-b06eb47ed70c",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "outcome": "FIRST_ACCESS",
+      "restrictedToken": "<PRIMEIRO-ACESSO>",
+      "expiresAt": "2027-02-16T07:10:00-03:00"
+    }
+  }
+}

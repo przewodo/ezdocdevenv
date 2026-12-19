@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="560" viewBox="0 0 840 560" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="court-sky" x1="420" y1="0" x2="420" y2="450" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5144d6"/>
+      <stop offset=".16" stop-color="#5144d6"/>
+      <stop offset=".48" stop-color="#7d6ed9"/>
+      <stop offset=".78" stop-color="#b29bdc"/>
+      <stop offset="1" stop-color="#d3b9d7"/>
+    </linearGradient>
+    <linearGradient id="court-sun" x1="270" y1="142" x2="270" y2="357" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe1c6"/>
+      <stop offset="1" stop-color="#f1bdba"/>
+    </linearGradient>
+    <radialGradient id="court-haze" cx="0" cy="0" r="1" gradientTransform="translate(280 283) scale(260 155)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f5d0ca" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#f5d0ca" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="court-roof" x1="443" y1="163" x2="620" y2="287" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9782bc"/>
+      <stop offset=".5" stop-color="#7462a3"/>
+      <stop offset="1" stop-color="#514783"/>
+    </linearGradient>
+    <linearGradient id="court-pediment" x1="283" y1="206" x2="528" y2="294" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#edd0d5"/>
+      <stop offset=".5" stop-color="#d5bad5"/>
+      <stop offset="1" stop-color="#b29bc9"/>
+    </linearGradient>
+    <linearGradient id="court-tympanum" x1="293" y1="222" x2="466" y2="288" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c5a5c1"/>
+      <stop offset="1" stop-color="#9d83b8"/>
+    </linearGradient>
+    <linearGradient id="court-column" x1="-8" y1="60" x2="8" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f0d5db"/>
+      <stop offset=".3" stop-color="#e6cfe0"/>
+      <stop offset=".66" stop-color="#c5b4d9"/>
+      <stop offset="1" stop-color="#9c8cbe"/>
+    </linearGradient>
+    <linearGradient id="court-front" x1="253" y1="308" x2="533" y2="448" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a18bbb"/>
+      <stop offset=".4" stop-color="#8273aa"/>
+      <stop offset="1" stop-color="#675991"/>
+    </linearGradient>
+    <linearGradient id="court-side" x1="545" y1="343" x2="654" y2="354" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#655994"/>
+      <stop offset="1" stop-color="#4c457e"/>
+    </linearGradient>
+    <linearGradient id="court-ground" x1="420" y1="425" x2="420" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#55488d"/>
+      <stop offset="1" stop-color="#25274f"/>
+    </linearGradient>
+    <clipPath id="court-roof-clip"><path d="m385 174 108-50 173 123-105 52Z"/></clipPath>
+    <g id="court-col">
+      <path d="M-14 0 14 2v4l-28-2Z" fill="#e2cadd"/>
+      <path d="M-11 5 11 6.5v5l-22-1.5Z" fill="#b5a2c9"/>
+      <path d="M-7 11 7 12l1 98-16-1Z" fill="url(#court-column)"/>
+      <path d="m-4 14-.5 92M0 14v92m4-91 .5 92" stroke="#78699f" stroke-opacity=".32" stroke-width="1"/>
+      <path d="m-6 14-.5 92" stroke="#f5e0e2" stroke-opacity=".68"/>
+      <path d="m-10 109 20 1.5v4l-20-1.5Z" fill="#d7c3dc"/>
+      <path d="m-13 113 26 2v5l-26-2Z" fill="#b4a0c7"/>
+      <path d="m-15 117 30 2v5l-30-2Z" fill="#ddc7dc"/>
+      <path d="m-15 122 30 2" stroke="#8674a7" stroke-width="1.5"/>
+      <path d="M-7 9c-1-3-5-5-7-2-2 2 0 5 2 5m19-2c2-3 5-4 7-1 1 2-1 4-3 3" stroke="#e9d2df" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="court-lamp">
+      <path d="M0 0v66m-5 0H5M-7 70H7" stroke="#38355f" stroke-width="3" stroke-linecap="round"/>
+      <path d="m-7-18 14 1-2 18-10-1Z" fill="#37345f"/>
+      <path d="m-4-14 8 .5-1 11-6-.5Z" fill="#e3b6be"/>
+      <path d="m-9-19 18 1-9-8Z" fill="#38355f"/>
+    </g>
+  </defs>
+
+  <!-- A continuous sky lets the illustration blend into the hero above it. -->
+  <path fill="url(#court-sky)" d="M0 0h840v560H0z"/>
+  <ellipse cx="280" cy="283" rx="260" ry="155" fill="url(#court-haze)"/>
+  <circle cx="270" cy="250" r="109" fill="url(#court-sun)"/>
+  <path d="M174 301c31 14 63 22 102 22 35 0 63-5 88-16a109 109 0 0 1-190-6Z" fill="#e9b2bd" opacity=".25"/>
+
+  <!-- Distant ridges and a fine-grained, Brazilian hillside skyline. -->
+  <path d="M0 336c42-15 58-45 102-42 40 3 49 23 79 17 42-8 56-47 98-40 40 7 64 46 104 39 45-8 64-42 110-35 29 5 45 32 79 24 35-8 49-39 88-36 36 2 64 42 94 34 38-10 54-33 86-20v181H0Z" fill="#9682cb" opacity=".7"/>
+  <path d="M0 359c57-20 87-43 129-33 44 12 74-8 112-10 57-3 82 30 134 19 45-9 63-27 108-14 43 13 73 1 110-11 42-14 69 14 107 8 47-7 89-21 140-8v151H0Z" fill="#a38dcb"/>
+  <path d="M0 369v-26h23v-13h17v20h18v-42h21v58h15v-18h19v-30h20v13h16v-29h23v55h17v-31h26v18h14v-45h22v48h18v-25h17v43h20v-52h25v-20h12v72h19v-34h18v16h21v-54h21v70h20v-28h19v-22h25v45h16v-65h23v-9h14v75h24v-33h21v-17h15v54h18v-24h25v-35h23v49h21v-63h27v47h20v-21h22v29h20v-56h23v72h21v-24h20v-20h27v69H0Z" fill="#8f7abf"/>
+  <path d="M29 350h8m69-14h8m56-20h8m50 18h10m69-4h8m87-15h9m66 17h9m51-30h8m62 24h9m73-31h10m47 40h8m43-24h9" stroke="#d5b2d0" stroke-width="3" opacity=".58"/>
+  <path d="M0 395v-31h26v-37h31v58h15v-25h31v-47h26v22h17v57h17v-37h23v-24h31v73h20v-39h32v29h15v-56h39v69h23v-30h26v51h179v-44h21v-24h26v54h14v-70h33v-15h23v91h18v-52h34v-28h22v62h17v-26h37v59h20v-41h24v-41h29v91H0Z" fill="#7968af"/>
+  <g stroke="#aa8fc5" stroke-width="2" opacity=".66">
+    <path d="M36 344h11m-11 9h11m-11 9h11m-11 9h11M110 330h10m-10 10h10m-10 10h10m-10 10h10m-10 10h10M190 348h15m-15 11h15m-15 11h15m-15 11h15M635 333h14m-14 10h14m-14 10h14m-14 10h14M697 351h13m-13 11h13m-13 11h13m-13 11h13M800 345h14m-14 11h14m-14 11h14m-14 11h14"/>
+  </g>
+  <path d="M0 416c75-28 151-20 224-6 77 15 140-10 218-3 83 7 160 18 237-1 64-15 113-4 161 8v146H0Z" fill="url(#court-ground)"/>
+  <path d="M0 434c92-21 162-9 224 6M654 429c77-16 133-11 186-6" stroke="#a18bc1" stroke-width="1.5" opacity=".35"/>
+
+  <!-- Middle-distance foliage stays low so the courthouse silhouette is clear. -->
+  <path d="M145 414c-7-10-4-23 7-27-8-13-1-29 13-31-1-16 11-27 24-20 13-8 28 2 27 17 15 3 20 15 14 28 13 11 6 31-10 33Z" fill="#665ba0"/>
+  <path d="M190 370v75m0-42-19-17m19 6 17-20" stroke="#504985" stroke-width="4" stroke-linecap="round"/>
+  <path d="M666 407c-12-13-10-27 2-35-4-17 7-29 22-25 8-12 26-7 28 7 17 1 24 16 16 29 8 13 0 28-15 28Z" fill="#62589c"/>
+  <path d="m696 372 1 70m0-36 16-20m-16 10-13-12" stroke="#46427a" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Rear roof and the receding, shadowed right facade. -->
+  <path d="m385 174 108-50 173 123-105 52Z" fill="url(#court-roof)"/>
+  <g clip-path="url(#court-roof-clip)" stroke="#493d7d" stroke-opacity=".3" stroke-width="1.5">
+    <path d="m405 189 111-51m-89 67 112-52m-91 68 113-53m-91 68 114-53m-92 69 114-54m-92 69 113-53m-92 68 114-54M407 163l178 126M431 152l178 126M455 141l178 126M479 130l178 126"/>
+  </g>
+  <path d="m385 174 108-50 173 123" stroke="#a891c1" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m539 320 114-52v134l-114 50Z" fill="url(#court-side)"/>
+  <path d="m543 337 108-50m-108 69 108-50m-108 69 108-50m-108 69 108-50m-108 69 108-50" stroke="#a18abb" stroke-opacity=".13"/>
+  <path d="m562 340 16-7v72l-16 7Zm35-16 16-7v72l-16 7Zm35-17 14-6v73l-14 6Z" fill="#373761"/>
+  <path d="m565 341 10-5v31l-10 5Zm35-17 10-5v31l-10 5Zm35-17 8-4v32l-8 4Z" fill="#77709d"/>
+  <path d="m563 377 14-6m21-11 14-6m21-11 12-6" stroke="#ae91b8" stroke-width="2"/>
+  <path d="M569 340v67m35-83v67m35-84v67" stroke="#4c447a" stroke-width="2"/>
+  <path d="m549 326 5-2v116l-5 2Zm37-17 5-2v117l-5 2Zm38-18 5-2v118l-5 2Zm24-11 5-2v119l-5 2Z" fill="#8270aa" opacity=".75"/>
+  <path d="m542 441 113-51v10l-113 51Z" fill="#9380b1"/>
+
+  <!-- The portico: shaded masonry, tall openings and six fluted stone columns. -->
+  <path d="m237 301 307 23v124l-307-23Z" fill="url(#court-front)"/>
+  <path d="m239 320 304 23m-304-6 304 23m-304-5 304 23m-304-5 304 23m-304-5 304 23m-304-5 304 23" stroke="#d6b8d0" stroke-width="1" stroke-opacity=".12"/>
+  <path d="m275 356 18 1.4v67l-18-1.4Zm53 4 18 1.4v67l-18-1.4Zm110 8 18 1.4v67l-18-1.4Zm52 4 18 1.4v67l-18-1.4Z" fill="#514572"/>
+  <path d="M275 357c0-15 18-14 18 1m35 3c0-15 18-14 18 1m92 7c0-15 18-14 18 1m34 3c0-15 18-14 18 1" fill="#514572"/>
+  <path d="m279 358 10 .8v47l-10-.8Zm53 4 10 .8v47l-10-.8Zm110 8 10 .8v47l-10-.8Zm52 4 10 .8v47l-10-.8Z" fill="#b59bbf" opacity=".66"/>
+  <path d="M284 359v46m53-42v46m110-38v46m52-42v46" stroke="#675780" stroke-width="2"/>
+  <path d="m279 381 10 .8m43 3.2 10 .8m100 7.2 10 .8m42 3.2 10 .8" stroke="#e2bdd0" stroke-width="1.3" opacity=".72"/>
+  <path d="M369 436v-67c0-16 10-29 24-28 15 1 24 16 24 32v67Z" fill="#bea4c7"/>
+  <path d="M375 437v-66c0-13 7-23 18-22 11 1 18 12 18 26v65Z" fill="#343358"/>
+  <path d="M379 376c0-12 4-20 14-19 10 1 14 11 14 23Z" fill="#b89ab9" opacity=".78"/>
+  <path d="M393 351v85m-15-59 30 2m-27 7v42m24-40v42m-24-22 24 2" stroke="#79618c" stroke-width="1.4"/>
+  <path d="m389 405 1 .1m7 .5 1 .1" stroke="#ddbdca" stroke-width="3" stroke-linecap="round"/>
+  <path d="m242 304 303 23v15l-303-23Z" fill="#554779" opacity=".43"/>
+  <use href="#court-col" transform="translate(254 302)"/>
+  <use href="#court-col" transform="translate(308 306)"/>
+  <use href="#court-col" transform="translate(362 310)"/>
+  <use href="#court-col" transform="translate(416 314)"/>
+  <use href="#court-col" transform="translate(470 318)"/>
+  <use href="#court-col" transform="translate(524 322)"/>
+
+  <!-- Layered entablature and the stone triangular pediment. -->
+  <path d="m550 308 116-53v15l-116 54Z" fill="#574b87"/>
+  <path d="m558 296 110-51v11l-110 52Z" fill="#8c7aaf"/>
+  <path d="m558 296 110-51" stroke="#bba1c5" stroke-width="3"/>
+  <path d="m220 282 331 25v18l-331-25Z" fill="#b59bc5"/>
+  <path d="m220 296 331 25v6l-331-25Z" fill="#d2bad5"/>
+  <path d="m220 302 331 25" stroke="#7e679f" stroke-width="2"/>
+  <g fill="#e4c9d8">
+    <path d="m229 286 7 .5v8l-7-.5Zm18 1.4 7 .5v8l-7-.5Zm18 1.3 7 .5v8l-7-.5Zm18 1.4 7 .5v8l-7-.5Zm18 1.3 7 .5v8l-7-.5Zm18 1.4 7 .5v8l-7-.5Zm18 1.3 7 .5v8l-7-.5Zm18 1.4 7 .5v8l-7-.5Zm18 1.4 7 .5v8l-7-.5Zm18 1.3 7 .5v8l-7-.5Zm18 1.4 7 .5v8l-7-.5Zm18 1.3 7 .5v8l-7-.5Zm18 1.4 7 .5v8l-7-.5Zm18 1.3 7 .5v8l-7-.5Zm18 1.4 7 .5v8l-7-.5Zm18 1.4 7 .5v8l-7-.5Zm18 1.3 7 .5v8l-7-.5Z"/>
+  </g>
+  <path d="m209 271 176-100 179 128-2 9-353-27Z" fill="url(#court-pediment)"/>
+  <path d="m247 267 138-78 136 98Z" fill="url(#court-tympanum)"/>
+  <path d="m247 267 138-78 136 98Z" stroke="#ecd0d8" stroke-width="3"/>
+  <path d="m259 265 126-70 124 88Z" stroke="#9c7fb1" stroke-width="1.5"/>
+  <path d="m206 271 179-103 182 131" stroke="#eed4de" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="m209 280 353 27" stroke="#9f88b6" stroke-width="2"/>
+  <path d="m206 271 356 28" stroke="#ead0df" stroke-width="4"/>
+  <ellipse cx="385" cy="249" rx="17" ry="19" transform="rotate(-7 385 249)" fill="#c0a0c0" stroke="#e1bfd0" stroke-width="2.5"/>
+  <ellipse cx="385" cy="249" rx="11" ry="13" transform="rotate(-7 385 249)" stroke="#9d7eac" stroke-width="1.5"/>
+  <path d="m385 238 2 8 6 4-6 2-2 8-2-9-6-3 6-2Z" fill="#e2bfd0"/>
+  <path d="M360 261c-9-3-15-12-14-20m0 4-7-3m9 9-8 1m12 5-7 3m12 1-4 5m57-1c9-2 15-9 15-17m0 3 7-2m-10 8 8 2m-13 3 7 4m-12 0 4 5" stroke="#d7b4cb" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Wide, dark stairs ground the building and carry its perspective forward. -->
+  <path d="m232 420 316 24 111-49 7 6-114 51-331-26Z" fill="#a28bb9"/>
+  <path d="m221 426 331 26v7l-331-26Z" fill="#5c4e86"/>
+  <path d="m552 452 114-51v7l-114 51Z" fill="#45406f"/>
+  <path d="m221 433 331 26 114-51 9 6-119 53-348-27Z" fill="#8c79aa"/>
+  <path d="m208 440 348 27v7l-348-27Z" fill="#514578"/>
+  <path d="m556 467 119-53v7l-119 53Z" fill="#3b3965"/>
+  <path d="m208 447 348 27 119-53 10 6-125 56-366-29Z" fill="#7c6a9e"/>
+  <path d="m194 454 366 29v7l-366-29Z" fill="#49416f"/>
+  <path d="m560 483 125-56v7l-125 56Z" fill="#34345e"/>
+  <path d="m194 461 366 29 125-56 10 6-131 59-383-31Z" fill="#6e5e92"/>
+  <path d="m181 468 383 31v7l-383-31Z" fill="#423b68"/>
+  <path d="m564 499 131-59v7l-131 59Z" fill="#2f3057"/>
+  <path d="m181 475 383 31 131-59 9 6-136 62-401-33Z" fill="#615486"/>
+  <path d="m167 482 401 33v7l-401-33Z" fill="#393660"/>
+  <path d="m568 515 136-62v7l-136 62Z" fill="#292d52"/>
+  <path d="m167 489 401 33 136-62 10 7-142 64-419-35Z" fill="#554b7c"/>
+  <path d="m153 496 419 35v8l-419-35Z" fill="#323156"/>
+  <path d="m572 531 142-64v8l-142 64Z" fill="#25294b"/>
+  <g stroke="#c5a7ca" stroke-opacity=".33" stroke-width="1">
+    <path d="m221 426 331 26m-344-12 348 27m-362-13 366 29m-379-15 383 31m-397-17 401 33m-415-19 419 35"/>
+  </g>
+  <path d="m161 512 412 34 144-65" stroke="#1f2445" stroke-width="2" opacity=".45"/>
+  <path d="m132 560 107-48m97 48 44-35m186 35-18-22m211 22-90-46M0 541c180-18 265 16 408 12 169-5 268-27 432-15" stroke="#8170a3" stroke-opacity=".18" stroke-width="1.5"/>
+  <use href="#court-lamp" transform="translate(208 398) scale(.77)"/>
+  <use href="#court-lamp" transform="translate(689 383) scale(.7)"/>
+
+  <!-- Sculpted trees and a few fine stems frame, rather than conceal, the portico. -->
+  <path d="M58 491c-28-10-39-34-24-55-25-16-25-43-3-58-15-22-7-50 18-55-2-27 23-47 47-33 23-12 47 4 47 29 24 1 39 25 27 46 22 15 20 43-3 56 11 24-2 48-27 50-7 25-56 38-82 20Z" fill="#353367"/>
+  <path d="M39 375c-13-19-4-44 17-48-1-22 19-37 39-26 20-9 36 5 36 24 23 0 34 20 26 37-17-7-35-7-46 6-24-14-49-9-72 7Z" fill="#514584"/>
+  <path d="M36 412c22-15 44-12 57 0 13-19 35-21 57-10-5 18-23 30-41 28-20 10-51 4-73-18Z" fill="#423b74"/>
+  <path d="M95 367c-7 47-3 107 5 170m-5-79-35-42m34 14 36-51m-37 29-30-37m33 19 16-41" stroke="#25294f" stroke-width="7" stroke-linecap="round"/>
+  <path d="m94 424 2 65m-1-72-17-22" stroke="#726095" stroke-width="1.5" stroke-linecap="round" opacity=".72"/>
+  <path d="M708 474c-21-14-22-41-3-54-13-20-6-42 17-48-6-23 11-43 33-38 15-17 42-10 47 13 24 0 39 24 27 44 22 16 20 43-2 56 8 28-15 47-40 39-20 23-59 15-79-12Z" fill="#303160"/>
+  <path d="M719 412c-11-15-5-33 15-38-4-18 9-31 25-27 14-14 32-6 36 11 20 1 31 17 24 34-20-6-34-1-43 11-18-10-40-7-57 9Z" fill="#49417a"/>
+  <path d="M757 388c9 42 7 88-4 150m8-74 35-39m-34 8-29-30m28 1 17-35" stroke="#22274b" stroke-width="7" stroke-linecap="round"/>
+  <path d="m761 431-3 72" stroke="#69598e" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
+  <path d="M0 489c28-12 55-1 65 17 14-13 37-12 51 3 28-16 56-1 63 22 21-7 44 5 48 29H0Z" fill="#22284d"/>
+  <path d="M840 486c-22-13-45-6-57 13-20-13-43-7-55 13-23-7-43 6-47 26-19-3-34 6-43 22h202Z" fill="#20264a"/>
+  <g fill="#3d3868">
+    <path d="M34 546c-24-11-26-30-25-42 16 8 26 19 25 42Zm1 1c-2-26 11-42 25-48 0 20-7 38-25 48Zm14 4c4-22 21-31 36-32-5 18-17 29-36 32Z"/>
+    <path d="M797 547c-4-25 8-42 22-49 2 20-5 37-22 49Zm-1 1c-26-8-36-23-36-39 21 5 32 17 36 39Zm-20 9c-21-1-34-12-39-24 17-3 33 5 39 24Z"/>
+  </g>
+  <g stroke="#655489" stroke-width="1.5" stroke-linecap="round" opacity=".7">
+    <path d="m124 546-6-31m5 18-14-11m15 19 12-18M705 548l5-26m-3 16 13-10m-12 6-10-9"/>
+  </g>
+
+  <!-- Small, quiet marks in the open sky. -->
+  <g stroke="#dac8e4" stroke-width="2" stroke-linecap="round" opacity=".72">
+    <path d="M517 137c6-4 12-3 16 2 3-6 8-9 14-8M561 110c4-3 8-2 11 1 3-4 7-5 11-4M168 164c4-3 8-2 11 1 3-4 7-6 12-4"/>
+  </g>
+</svg>

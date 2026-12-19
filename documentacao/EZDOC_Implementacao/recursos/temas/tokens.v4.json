@@ -1,0 +1,538 @@
+{
+  "bg": {
+    "light": "#f6f7fc",
+    "dark": "#0e1120"
+  },
+  "surface": {
+    "light": "#ffffff",
+    "dark": "#191e31"
+  },
+  "surface-raised": {
+    "light": "#ffffff",
+    "dark": "#20263c"
+  },
+  "navigation": {
+    "light": "#ffffff",
+    "dark": "#15192b"
+  },
+  "auth-surface": {
+    "light": "#ffffff",
+    "dark": "#131729"
+  },
+  "ink": {
+    "light": "#1c1d3b",
+    "dark": "#f3f4ff"
+  },
+  "muted": {
+    "light": "#656b83",
+    "dark": "#b5bdd4"
+  },
+  "border": {
+    "light": "#e4e5f0",
+    "dark": "#343b54"
+  },
+  "nav-text": {
+    "light": "#5d637a",
+    "dark": "#b9c2db"
+  },
+  "chevron": {
+    "light": "#999fb2",
+    "dark": "#a3adc7"
+  },
+  "browser-bar": {
+    "light": "#5144d6",
+    "dark": "#15192b"
+  },
+  "brand": {
+    "light": "#5144d6",
+    "dark": "#b6acff"
+  },
+  "accent": {
+    "light": "#493cc8",
+    "dark": "#c1b9ff"
+  },
+  "accent-soft": {
+    "light": "#efedff",
+    "dark": "#332e59"
+  },
+  "primary": {
+    "light": "#5144d6",
+    "dark": "#b6acff"
+  },
+  "on-primary": {
+    "light": "#ffffff",
+    "dark": "#1c1547"
+  },
+  "primary-hover": {
+    "light": "#4034bd",
+    "dark": "#cec7ff"
+  },
+  "hover": {
+    "light": "#f1f0ff",
+    "dark": "#302e51"
+  },
+  "hover-border": {
+    "light": "#948aee",
+    "dark": "#968ae5"
+  },
+  "avatar-text": {
+    "light": "#4436bd",
+    "dark": "#d5d0ff"
+  },
+  "avatar-bg": {
+    "light": "#e5e1ff",
+    "dark": "#393363"
+  },
+  "input-surface": {
+    "light": "#ffffff",
+    "dark": "#12172a"
+  },
+  "input-border": {
+    "light": "#d8dbe8",
+    "dark": "#4c5572"
+  },
+  "placeholder": {
+    "light": "#82869b",
+    "dark": "#9ba5c2"
+  },
+  "focus": {
+    "light": "#8a7dff",
+    "dark": "#c6bdff"
+  },
+  "focus-halo": {
+    "light": "#5144d617",
+    "dark": "#b0a5ff2b"
+  },
+  "error-halo": {
+    "light": "#bc35450c",
+    "dark": "#f568851e"
+  },
+  "switch-off": {
+    "light": "#b7bccb",
+    "dark": "#66718d"
+  },
+  "switch-thumb": {
+    "light": "#ffffff",
+    "dark": "#ffffff"
+  },
+  "other-month": {
+    "light": "#9ca0b4",
+    "dark": "#939db9"
+  },
+  "drop-border": {
+    "light": "#b6b2e7",
+    "dark": "#7e76b9"
+  },
+  "drop-bg": {
+    "light": "#f8f8ff",
+    "dark": "#211f3d"
+  },
+  "file-border": {
+    "light": "#c4beee",
+    "dark": "#766da8"
+  },
+  "file-bg": {
+    "light": "#f8f7ff",
+    "dark": "#211f3d"
+  },
+  "neutral-bg": {
+    "light": "#f0f1f7",
+    "dark": "#2c334a"
+  },
+  "neutral-text": {
+    "light": "#5c647f",
+    "dark": "#c5cce0"
+  },
+  "warning-bg": {
+    "light": "#fff3e0",
+    "dark": "#47331f"
+  },
+  "warning-text": {
+    "light": "#93560a",
+    "dark": "#ffcb80"
+  },
+  "success-bg": {
+    "light": "#e2f7ef",
+    "dark": "#153c36"
+  },
+  "success-text": {
+    "light": "#087c62",
+    "dark": "#72e2c0"
+  },
+  "danger-bg": {
+    "light": "#fff0f2",
+    "dark": "#482635"
+  },
+  "danger-text": {
+    "light": "#b2344a",
+    "dark": "#ff9baa"
+  },
+  "destructive": {
+    "light": "#b4364e",
+    "dark": "#ff9baa"
+  },
+  "on-destructive": {
+    "light": "#ffffff",
+    "dark": "#41101e"
+  },
+  "alert-bg": {
+    "light": "#ffedf1",
+    "dark": "#462536"
+  },
+  "unread": {
+    "light": "#f16a5b",
+    "dark": "#ff897e"
+  },
+  "whatsapp-bg": {
+    "light": "#e3f7f0",
+    "dark": "#143c35"
+  },
+  "toast-border": {
+    "light": "#b8e8d7",
+    "dark": "#347467"
+  },
+  "toast-bg": {
+    "light": "#e7f9f2",
+    "dark": "#163e37"
+  },
+  "toast-text": {
+    "light": "#087157",
+    "dark": "#9af1d6"
+  },
+  "art-rgb": {
+    "light": "81 68 214",
+    "dark": "58 50 147"
+  },
+  "art-filter": {
+    "light": "none",
+    "dark": "brightness(.72) saturate(.94)"
+  },
+  "art-tint": {
+    "light": "#4739c353",
+    "dark": "#261e645e"
+  },
+  "art-text": {
+    "light": "#ffffff",
+    "dark": "#ffffff"
+  },
+  "art-subtitle": {
+    "light": "#d6d3ff",
+    "dark": "#d9d6ff"
+  },
+  "art-kicker": {
+    "light": "#ebeaff",
+    "dark": "#e4dfff"
+  },
+  "art-action": {
+    "light": "#ffffff",
+    "dark": "#f1efff"
+  },
+  "art-action-text": {
+    "light": "#493cc8",
+    "dark": "#34258c"
+  },
+  "art-action-hover": {
+    "light": "#f1f0ff",
+    "dark": "#d8d3ff"
+  },
+  "art-control": {
+    "light": "#21158255",
+    "dark": "#130d4c8c"
+  },
+  "art-control-hover": {
+    "light": "#21158299",
+    "dark": "#130d4cc7"
+  },
+  "art-control-border": {
+    "light": "#ffffff66",
+    "dark": "#ffffff59"
+  },
+  "mode-track": {
+    "light": "#eaeafa",
+    "dark": "#101527"
+  },
+  "mode-selected": {
+    "light": "#ffffff",
+    "dark": "#2e3650"
+  },
+  "linked-bg": {
+    "light": "#f5f4ff",
+    "dark": "#2d294b"
+  },
+  "linked-border": {
+    "light": "#ccc6ff",
+    "dark": "#756ab0"
+  },
+  "hint-bg": {
+    "light": "#fff5e7",
+    "dark": "#40311f"
+  },
+  "hint-text": {
+    "light": "#825211",
+    "dark": "#ffce86"
+  },
+  "summary-bg": {
+    "light": "#5144d6",
+    "dark": "#483da3"
+  },
+  "summary-ink": {
+    "light": "#ffffff",
+    "dark": "#ffffff"
+  },
+  "summary-tile": {
+    "light": "#ffffff25",
+    "dark": "#ffffff22"
+  },
+  "chat-log": {
+    "light": "#fcfcff",
+    "dark": "#13182a"
+  },
+  "chat-received": {
+    "light": "#efeff8",
+    "dark": "#282f48"
+  },
+  "chat-sent": {
+    "light": "#5144d6",
+    "dark": "#5145b4"
+  },
+  "chat-sent-text": {
+    "light": "#ffffff",
+    "dark": "#ffffff"
+  },
+  "push-start": {
+    "light": "#4037ba",
+    "dark": "#151239"
+  },
+  "push-middle": {
+    "light": "#b7adfb",
+    "dark": "#393372"
+  },
+  "push-end": {
+    "light": "#ffddc2",
+    "dark": "#653b5d"
+  },
+  "push-card": {
+    "light": "#fffffff0",
+    "dark": "#191d31f5"
+  },
+  "backdrop": {
+    "light": "#11113370",
+    "dark": "#040610af"
+  },
+  "panel-shadow": {
+    "light": "#25286303",
+    "dark": "#03040a22"
+  },
+  "button-shadow": {
+    "light": "#3c2abc14",
+    "dark": "#07051933"
+  },
+  "hover-shadow": {
+    "light": "#473bbd0e",
+    "dark": "#02030a40"
+  },
+  "nav-shadow": {
+    "light": "#1d1f5406",
+    "dark": "#02030a38"
+  },
+  "mode-shadow": {
+    "light": "#23235415",
+    "dark": "#02030a52"
+  },
+  "dialog-shadow": {
+    "light": "#1310394d",
+    "dark": "#01020aad"
+  },
+  "toast-shadow": {
+    "light": "#2d335c1c",
+    "dark": "#00030a66"
+  },
+  "push-shadow": {
+    "light": "#35236822",
+    "dark": "#02021055"
+  },
+  "map-base": {
+    "light": "#edf1f5",
+    "dark": "#1b2337"
+  },
+  "map-legend-venue": {
+    "light": "#5144d6",
+    "dark": "#ac9dff"
+  },
+  "map-legend-user": {
+    "light": "#2375e5",
+    "dark": "#67bdff"
+  },
+  "map-legend-outside": {
+    "light": "#dc4767",
+    "dark": "#ff859e"
+  },
+  "map-road": {
+    "light": "#fff",
+    "dark": "#364259"
+  },
+  "map-road-name": {
+    "light": "#848c9d",
+    "dark": "#d2dbea"
+  },
+  "map-block": {
+    "light": "#f0f2f4",
+    "dark": "#1d263b"
+  },
+  "map-block-edge": {
+    "light": "#d9dee6",
+    "dark": "#2d3951"
+  },
+  "map-building": {
+    "light": "#e1e4e9",
+    "dark": "#29354a"
+  },
+  "map-building-edge": {
+    "light": "#dce0e6",
+    "dark": "#2c3a51"
+  },
+  "map-park": {
+    "light": "#d3edda",
+    "dark": "#153d3b"
+  },
+  "map-park-edge": {
+    "light": "#bfdfcb",
+    "dark": "#29534d"
+  },
+  "map-park-trail": {
+    "light": "#f7f9ed",
+    "dark": "#467069"
+  },
+  "map-park-water": {
+    "light": "#a9dedb",
+    "dark": "#237882"
+  },
+  "map-park-grove": {
+    "light": "#b3dcbf",
+    "dark": "#205448"
+  },
+  "map-park-tree": {
+    "light": "#a2d3b2",
+    "dark": "#2a6757"
+  },
+  "map-tree": {
+    "light": "#b5debc",
+    "dark": "#42775f"
+  },
+  "map-avenue": {
+    "light": "#fff1c9",
+    "dark": "#715d3d"
+  },
+  "map-avenue-edge": {
+    "light": "#e8d7aa",
+    "dark": "#977942"
+  },
+  "map-avenue-center": {
+    "light": "#fffdf6",
+    "dark": "#bba075"
+  },
+  "map-avenue-crossing": {
+    "light": "#fffbef",
+    "dark": "#9b815d"
+  },
+  "map-avenue-name": {
+    "light": "#8c7753",
+    "dark": "#fff0c5"
+  },
+  "map-avenue-name-halo": {
+    "light": "#fff2ce",
+    "dark": "#584526"
+  },
+  "map-area": {
+    "light": "#6351f2",
+    "dark": "#9682ff"
+  },
+  "map-area-edge": {
+    "light": "#7262ee",
+    "dark": "#ad9eff"
+  },
+  "map-venue": {
+    "light": "#5946e8",
+    "dark": "#7360ed"
+  },
+  "map-venue-shade": {
+    "light": "#312862",
+    "dark": "#080c1c"
+  },
+  "map-venue-name": {
+    "light": "#4430c3",
+    "dark": "#c9bdff"
+  },
+  "map-radius-name": {
+    "light": "#5142c9",
+    "dark": "#d4cdff"
+  },
+  "map-radius-edge": {
+    "light": "#b6acf9",
+    "dark": "#8777e7"
+  },
+  "map-shadow": {
+    "light": "#24284830",
+    "dark": "#04091a88"
+  },
+  "map-user": {
+    "light": "#1978fa",
+    "dark": "#67bdff"
+  },
+  "map-user-name": {
+    "light": "#1453bc",
+    "dark": "#8ad2ff"
+  },
+  "map-outside": {
+    "light": "#e43f65",
+    "dark": "#ff859e"
+  },
+  "map-outside-name": {
+    "light": "#b42348",
+    "dark": "#ff99ae"
+  },
+  "map-grid": {
+    "light": "#f2f5fc",
+    "dark": "#171f33"
+  },
+  "map-grid-line": {
+    "light": "#dde4ef",
+    "dark": "#283651"
+  },
+  "map-grid-circle": {
+    "light": "#cbd3e4",
+    "dark": "#3e4d6b"
+  },
+  "map-grid-area": {
+    "light": "#e2deff",
+    "dark": "#373467"
+  },
+  "map-grid-area-edge": {
+    "light": "#6757ef",
+    "dark": "#ae9dff"
+  },
+  "map-grid-label": {
+    "light": "#4d5674",
+    "dark": "#c1cfe6"
+  },
+  "map-label-surface": {
+    "light": "#fff",
+    "dark": "#191d35"
+  },
+  "map-user-halo": {
+    "light": "#fff",
+    "dark": "#12192c"
+  },
+  "map-venue-icon": {
+    "light": "#fff",
+    "dark": "#ffffff"
+  },
+  "map-venue-edge": {
+    "light": "#fff",
+    "dark": "#ece8ff"
+  },
+  "map-user-edge": {
+    "light": "#fff",
+    "dark": "#0f1629"
+  }
+}

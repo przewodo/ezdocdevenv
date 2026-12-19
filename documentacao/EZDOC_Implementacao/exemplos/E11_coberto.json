@@ -1,0 +1,37 @@
+{
+  "operationId": "E11",
+  "scenario": "Presença registrada no prazo",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/events/13/coverage-alerts",
+    "headers": {
+      "X-Request-Id": "1fd6a164-75ec-5ce8-b4f8-b0367a501a6f",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "4968f41c-11fe-5e65-9964-df508563632d",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "scheduleRevision": 3
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "1fd6a164-75ec-5ce8-b4f8-b0367a501a6f",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "state": "COVERED",
+      "checkedAt": "2027-02-16T13:00:00-03:00"
+    }
+  }
+}

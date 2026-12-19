@@ -1,0 +1,38 @@
+{
+  "operationId": "E11",
+  "scenario": "Já existe incidente para a revisão",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/events/13/coverage-alerts",
+    "headers": {
+      "X-Request-Id": "9f0cb92c-484f-5a9b-8ddf-9b0cc5bd6173",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "5d60bf04-2db9-58ad-9dd3-b9562f5f7fa2",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "scheduleRevision": 3
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "9f0cb92c-484f-5a9b-8ddf-9b0cc5bd6173",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "state": "EXISTING",
+      "checkedAt": "2027-02-16T13:00:00-03:00",
+      "incidentId": 14
+    }
+  }
+}

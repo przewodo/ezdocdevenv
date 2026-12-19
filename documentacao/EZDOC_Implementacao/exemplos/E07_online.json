@@ -1,0 +1,42 @@
+{
+  "operationId": "E07",
+  "scenario": "Confirmar presença online sem entrar na sala",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/events/21/check-ins",
+    "headers": {
+      "X-Request-Id": "7c81972a-56e1-5da2-b261-42465c31b9c1",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "0718c0fb-a2a8-5157-a024-b3370d3aeec6",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "confirmed": true
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "7c81972a-56e1-5da2-b261-42465c31b9c1",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "id": 40,
+      "eventId": 21,
+      "personId": 23,
+      "confirmedAt": "2027-02-16T07:30:00-03:00",
+      "late": false,
+      "method": "ONLINE",
+      "revision": 1
+    }
+  }
+}

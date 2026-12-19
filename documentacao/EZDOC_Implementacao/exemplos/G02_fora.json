@@ -1,0 +1,54 @@
+{
+  "operationId": "G02",
+  "scenario": "Fase 2 · fora",
+  "phase": 2,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/events/39/location-check-ins",
+    "headers": {
+      "X-Request-Id": "7b3d6843-f24a-55f8-920e-6b379af1601d",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "397da0c6-135f-5bce-a2f5-20b6e586e126",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "confirmed": true,
+      "method": "JUSTIFIED",
+      "reason": "OUTSIDE",
+      "reading": {
+        "latitude": 0.0,
+        "longitude": 0.0,
+        "accuracyMeters": 5,
+        "capturedAt": "2027-02-16T07:28:00-03:00"
+      },
+      "justification": "Entrada alternativa do local da audiência."
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "7b3d6843-f24a-55f8-920e-6b379af1601d",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "id": 3,
+      "eventId": 39,
+      "personId": 23,
+      "confirmedAt": "2027-02-16T07:30:00-03:00",
+      "late": false,
+      "method": "JUSTIFIED",
+      "revision": 1,
+      "distanceMeters": 301,
+      "accuracyMeters": 5,
+      "justification": "Entrada alternativa do local da audiência."
+    }
+  }
+}

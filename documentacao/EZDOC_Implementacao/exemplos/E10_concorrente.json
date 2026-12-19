@@ -1,0 +1,40 @@
+{
+  "operationId": "E10",
+  "scenario": "Outro envio venceu a disputa. Consultar E09.",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/events/13/minutes",
+    "headers": {
+      "X-Request-Id": "69859870-7f1f-58f2-a538-5ffcc7357b6f",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "8065bc5e-b297-5ced-b545-5f25d0025825",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "uploadId": 34
+    }
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "Content-Type": "application/problem+json",
+      "X-Request-Id": "69859870-7f1f-58f2-a538-5ffcc7357b6f",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "type": "https://ezdoc.invalid/problems/MINUTES_ALREADY_SENT",
+      "title": "A ata já foi recebida.",
+      "status": 409,
+      "code": "MINUTES_ALREADY_SENT",
+      "traceId": "69859870-7f1f-58f2-a538-5ffcc7357b6f"
+    }
+  }
+}

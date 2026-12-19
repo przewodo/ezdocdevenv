@@ -1,0 +1,37 @@
+{
+  "operationId": "W02",
+  "scenario": "Renovação da mesma sessão Web",
+  "phase": 1,
+  "context": {
+    "access": "WEB"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/auth/web/renew",
+    "headers": {
+      "X-Request-Id": "7a46e207-587f-57c3-aae0-280a6893f630",
+      "X-App-Platform": "WEB",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "cc6e7154-03c6-5493-bb41-a35859a02db8",
+      "Cookie": "__Host-ezdoc=<SESSAO>",
+      "X-CSRF-Token": "<CSRF>"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "7a46e207-587f-57c3-aae0-280a6893f630",
+      "Cache-Control": "no-store",
+      "Set-Cookie": "__Host-ezdoc=<SESSAO>; Path=/; HttpOnly; Secure; SameSite=Lax"
+    },
+    "body": {
+      "sessionId": 11,
+      "accountId": 20,
+      "expiresAt": "2027-02-16T18:00:00-03:00",
+      "csrfToken": "<CSRF>"
+    }
+  }
+}

@@ -1,0 +1,459 @@
+{
+  "prototipo": "EZ-Doc V4",
+  "sha256_zip": "f640cbbf788aa1f4290dfb666fdd65f32c7241af704c2377d83a4729580686b9",
+  "sha256_html": "62c0e42ee8c069e8af817d1cb52476268abb64fe392e681cd78d628b36e52cf4",
+  "recursos_svg_estaticos": 49,
+  "fragmentos_inline": 47,
+  "alteracao_arquivos_avulsos_inline": " xmlns=\"http://www.w3.org/2000/svg\"",
+  "elementos_por_metodo": {
+    "base64_igual_ao_zip": 3,
+    "copia_binaria": 4,
+    "inline_xmlns": 47,
+    "fragmentos_exatos": 1,
+    "trecho_exato": 1,
+    "pares_por_nome_sem_prefixo": 1
+  },
+  "arquivos": {
+    "fontes/LICENSE": {
+      "origem": "assets/fonts/LICENSE",
+      "metodo": "copia_binaria",
+      "bytes": 4534,
+      "sha256": "e07fd1167c2aaaa6fb965dd66e1e73b13c9c95b76b2d648b6e938780f30b37af"
+    },
+    "fontes/plus-jakarta-sans-latin-wght-normal.woff2": {
+      "origem": "assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+      "metodo": "base64_igual_ao_zip",
+      "bytes": 27348,
+      "sha256": "153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79",
+      "mime": "font/woff2"
+    },
+    "mapas/escape.js": {
+      "origem": "js/data.js · e",
+      "metodo": "trecho_exato",
+      "bytes": 116,
+      "sha256": "ffe8e4b13c9aec812fc48d1504b2bf509077781c6f5a2f3992a6e806dae23d65"
+    },
+    "mapas/map.js": {
+      "origem": "js/map.js",
+      "metodo": "copia_binaria",
+      "bytes": 8463,
+      "sha256": "79a2e356e53bbd2cc842a8703714d192906f033e931a74c54ac907f3d8fa50ba"
+    },
+    "originais-inline.json": {
+      "origem": "SVG literal e saídas das funções da V4",
+      "metodo": "fragmentos_exatos",
+      "bytes": 12360,
+      "sha256": "d4f4873488041a20a9565c025644d18eb5b217121896a4b36657cc03316b689c"
+    },
+    "svg/court.svg": {
+      "origem": "assets/court.svg",
+      "metodo": "base64_igual_ao_zip",
+      "bytes": 15408,
+      "sha256": "ba0d2596befc84381e3ce32860ce736c521ef23c6da0f86863e40a0a2e163a4b",
+      "mime": "image/svg+xml",
+      "viewBox": "0 0 840 560"
+    },
+    "svg/favicon.svg": {
+      "origem": "assets/favicon.svg",
+      "metodo": "base64_igual_ao_zip",
+      "bytes": 240,
+      "sha256": "aaef50a4b9643601f4369d453ce7a3594547b0abefb145d8ead8884471b47576",
+      "mime": "image/svg+xml",
+      "viewBox": "0 0 42 44"
+    },
+    "svg/icons/alert.svg": {
+      "origem": "js/data.js · icons.alert + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 235,
+      "sha256": "55498b99b0600d2f0c8265c3fcf43943bf897066f68c1199e1ba933c80fc396b",
+      "sha256_inline": "21a31c29f72a88b9fe1b488def98f89548653dd63787149e8e5860f448c840ad",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/arrow.svg": {
+      "origem": "js/app.js · icons.arrow + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 220,
+      "sha256": "34cf24d581f68dae9a3f67ca2cc92e97b1eeea931f452c6ff86f4cb34c576043",
+      "sha256_inline": "ff26bbe5dc27ff11132ec135ac5ccaee680138b3e6b0d4e618bc444d36cb874b",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/back.svg": {
+      "origem": "js/data.js · icons.back + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 213,
+      "sha256": "44374cc863d5d2b604928f9e504012bb3ef828f8d1e7ba49027a1ed40eeebdf8",
+      "sha256_inline": "054ca4a81713bc4c1a3f80196152fab049070704de81d74cb82d0481293733c2",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/bell.svg": {
+      "origem": "js/data.js · icons.bell + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 254,
+      "sha256": "6a2279115ee85d328c30872e3f821f32432378501e28730b619c4b4407fcccbf",
+      "sha256_inline": "d2f2acd58e42ae1c2e0704bc0926750f0e18ec9d1293f6a86da5b8114c636375",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/briefcase.svg": {
+      "origem": "js/data.js · icons.briefcase + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 307,
+      "sha256": "d12f89bfaaa42575d85d3427fb5c7dd2b535a5b5cd6f4b11fc68e7ca3dfd46bb",
+      "sha256_inline": "f42632c7e8a6ef0681baba29a1c48308f2d18154e846a21e2c433735255629c5",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/calendar.svg": {
+      "origem": "js/data.js · icons.calendar + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 269,
+      "sha256": "c07f2f96a7996d9403d21b8cd90d814e2ea45f64dc35a453a46866e14656d033",
+      "sha256_inline": "6c61a86cc0004bc8c4b19766b7c17f7ff7ce721a5479c0fa324704d29307d04f",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/camera.svg": {
+      "origem": "js/data.js · icons.camera + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 312,
+      "sha256": "453ef3be9273a5f1412da605d7e30bfcc15c1b8aa1bf34edc0321732e25005ae",
+      "sha256_inline": "c6792620402abc86f7467f81fc8fb2fa930855b98f97b7b434c1a838a5d0cefd",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/check.svg": {
+      "origem": "js/data.js · icons.check + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 213,
+      "sha256": "cc9aed59eb125828c9e36b4990c52b687cb99c3e1d3bc0b14a143ea83481c737",
+      "sha256_inline": "64faf674ea1c6579be112638341b732432b1e82f826b10e6863518c64e242c42",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/checkcircle.svg": {
+      "origem": "js/data.js · icons.checkcircle + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 244,
+      "sha256": "a745ad68398d755c2967298730f268820782b67d95dcab5dce47276694573d6b",
+      "sha256_inline": "63ec52b0189f22a16db869411dfbc16e8588f2312f4e72228f670db647b310c8",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/chevron.svg": {
+      "origem": "js/data.js · icons.chevron + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 212,
+      "sha256": "2279b5d6d1c0affa461264e1cb6126d3c7c341112e10bda678aa477ce17fab47",
+      "sha256_inline": "e4d624615b6f7a773b5a8a3964b1e7098c4026361104b9ce549e88a2bd77948c",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/clock.svg": {
+      "origem": "js/data.js · icons.clock + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 241,
+      "sha256": "b24d30760f9d10b651975246683a94c51bb5b2b8198e1f9027d7be3ae8bc98bc",
+      "sha256_inline": "25a267baf1064e6f9b78c8b0ab4f0811e7e68bb74ef3db6f41b6f3ad1409a996",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/court.svg": {
+      "origem": "js/app.js · icons.court + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 251,
+      "sha256": "90d923bef6ca7a49f07cfe5923d6dc7365924319caab5f629ee319ccd190dd24",
+      "sha256_inline": "346aeb6b293ed0a3d4eb9a09c55da491600cfcfa9e2164c7abf9638a4f50c14f",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/download.svg": {
+      "origem": "js/data.js · icons.download + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 233,
+      "sha256": "24d5756de076dde7a765c1aee8e5268461a28bacb4cf0cfb82af1a0eb3d7f92d",
+      "sha256_inline": "31a23116afa2f73c19d4092d7e39fd8d1afabf31f9d1ea8fd776e1380d9dd4e1",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/external.svg": {
+      "origem": "js/data.js · icons.external + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 275,
+      "sha256": "575df14373b00de085a9088017c413890adfa2f8d3cbbf5bc11cecf17e85445f",
+      "sha256_inline": "a5337dfdda87d42da27b58318d95f2b2727bb9c601c73103bbeff1bf482bd325",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/eye.svg": {
+      "origem": "js/data.js · icons.eye + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 278,
+      "sha256": "172ff1aa6aa622b5e2fced27c45feeb4bf5ac049612d2fcbbcdd1fc4a16bc477",
+      "sha256_inline": "99b65124b40b3412136116e0b99232b4fb3459533818b9705fd38dac82ebca7d",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/file.svg": {
+      "origem": "js/data.js · icons.file + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 292,
+      "sha256": "b86e8d47549bd3434589ced845cf5d93425e46555b5e15a58640d3903bb6afb6",
+      "sha256_inline": "d1f168a94b5caae38ac48a4d8d08ad30e81dccfa6350286e72199387cc53f559",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/filter.svg": {
+      "origem": "js/data.js · icons.filter + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 222,
+      "sha256": "fca9f06b2db6c232e38d0c5a8e1c0e5d088ca6f67955b917499012d2de6e5b34",
+      "sha256_inline": "452f80a86e309058ce70698f6958a64d422b755ecbbdeb2a5cbca2b0900882fa",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/help.svg": {
+      "origem": "js/data.js · icons.help + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 271,
+      "sha256": "615797cecab8d64376b4405a59e70ddcf8a4aed4702480c66ecc0fc66fa6cbe2",
+      "sha256_inline": "9130ecd510c5ece444be0a8b674b09b4f54125830369d98be8d0e25a1993100a",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/hide.svg": {
+      "origem": "js/app.js · icons.hide + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 283,
+      "sha256": "7944649603bd98ab8da6aa32efb0c2b0ae2e5d1e8460a1974128cfa72232bf52",
+      "sha256_inline": "3f091939debb6100d1d57e0e4518910dcf814a4e6731a4b3b6097e03a0c337ab",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/history.svg": {
+      "origem": "js/app.js · icons.history + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 236,
+      "sha256": "7c66bcf741041e70787f916da0ec02c644fe41eac5c02c5ed83dff8021cf52b7",
+      "sha256_inline": "ecd00570d1f20dc921fb1ac228a8b882033ad81b922afe43052e4baf5073c6b4",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/home.svg": {
+      "origem": "js/data.js · icons.home + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 270,
+      "sha256": "ca4f26ab1b58cee0f2e83ec8ba5ee969f44680e12605d82f3815b00754e75dea",
+      "sha256_inline": "c85d3c02f1609d0cfb1ef1ead396abb4d9d222030bcc5706f2eec1bba931d6bd",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/info.svg": {
+      "origem": "js/data.js · icons.info + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 248,
+      "sha256": "1b0fbdab61da14bf0631a1253edf61530f7bb21ae11e01a78785b7416618917e",
+      "sha256_inline": "19637102b0a7426e97adb703dc24530556e11fb193ea817c84b237cc0cec85d3",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/left.svg": {
+      "origem": "js/app.js · icons.left + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 212,
+      "sha256": "c31f62df91a293a349e7011cc5326201b1006f7a0a942f90d30e09268ab81453",
+      "sha256_inline": "aade467f56cb43184434212531eb1e117e2d7390ce7e7cf867c2557548bb3f21",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/lock.svg": {
+      "origem": "js/data.js · icons.lock + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 272,
+      "sha256": "52e383b3f1d9ba5d8041367557f62a80ca16541c451564d4f34c398c0febb031",
+      "sha256_inline": "b522df1b2dd85465c15e36f20167df93206399459cdd7ad02359403e49a9f6c3",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/logout.svg": {
+      "origem": "js/data.js · icons.logout + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 232,
+      "sha256": "cfebcb04dfba6d63903a0aea7f55083543d904a81125bab70a915b4ab835ea9e",
+      "sha256_inline": "dd505d5d9c6e077161aeab2a7f1e6096beccca68be2575aab23dbd58b6203273",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/mail.svg": {
+      "origem": "js/data.js · icons.mail + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 262,
+      "sha256": "f579abde2a41b274297b5d9f06c5cbcd0833d2bbefdb0bb529748bdf0ae4bf54",
+      "sha256_inline": "5c595efdf293c826bf8437988a97ef4105bb91c9b9145da137a454def0f18ccd",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/menu.svg": {
+      "origem": "js/data.js · icons.menu + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 222,
+      "sha256": "29a481984b954bb08c0709ea6fa03f6cf0276a0b1517d6487cf31301a118d4d3",
+      "sha256_inline": "02255c83a1326f05812afa3f87251302188f446f1bf45e4c2008c4951b721e7e",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/message.svg": {
+      "origem": "js/data.js · icons.message + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 284,
+      "sha256": "0dacaef0a420ae8e211317297e7dc7a41b5535694de318ea263b8a073d0c8665",
+      "sha256_inline": "e9cdca2493a7da9ebcb2de715ec5604e6e96676594e238979e7d1c24cbbb166b",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/moon.svg": {
+      "origem": "js/theme.js · options.dark + icon",
+      "metodo": "inline_xmlns",
+      "bytes": 257,
+      "sha256": "4873e92322e31e3e992453b8669d850c27ed95cbf9e66773a7a7fece48ade113",
+      "sha256_inline": "4ea10852998dc8bed401e38a33021730dec6b8f4318922d6932e935f84b5fae5",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/paperclip.svg": {
+      "origem": "js/data.js · icons.paperclip + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 245,
+      "sha256": "0246b62581cc435912acba35e42f352c63ff5c6b820c40266ecb73e51e16b0d6",
+      "sha256_inline": "71bf8a4c889fb1a077594a514a8bb8c591d1c968543c152962620fc93d7b1a1f",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/phone.svg": {
+      "origem": "js/data.js · icons.phone + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 256,
+      "sha256": "cf8853abbc83699ccdd814b456dbeac5f696cbf5bcdc4a932e62d82b63860961",
+      "sha256_inline": "19726e52795a3e17f75459e6f694a91baa37d6eea418de67e312351cc35f6272",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/pin.svg": {
+      "origem": "js/data.js · icons.pin + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 278,
+      "sha256": "cdc7c8d00fdef7f4f860f1a7ffd10f66b34b210b6866e27c75ffbb84c87577f0",
+      "sha256_inline": "48ab1990dd37e529bc0313dbcee37a6e5abff00015dd6172875c7cc698b6951c",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/plus.svg": {
+      "origem": "js/app.js · icons.plus + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 215,
+      "sha256": "4b17a928e05e8694649a74bf9b7a4756c09dcb14cbfa530a067d07c656972258",
+      "sha256_inline": "80ca63e548105a4f2e3ceb0e214652ab2e9eb4b11394016afa1b0f6923b28dfa",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/print.svg": {
+      "origem": "js/app.js · icons.print + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 301,
+      "sha256": "51b04b8789f03bfb99022baebf7602d58f31f0e27fd01d91b690a76d1a79a538",
+      "sha256_inline": "239b350716cf64c86edd96859bbd2eef47dd21106a77992263ddef6fcae8f686",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/refresh.svg": {
+      "origem": "js/data.js · icons.refresh + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 271,
+      "sha256": "7365f61ba9a79c5b5af5bfeed58ad27419c6e5f3d4e7c926e8aa7e46e7aff353",
+      "sha256_inline": "f670cf76c3c0409a78a7699d165669161b7bd96e7eacbfc90d1f406065afc270",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/search.svg": {
+      "origem": "js/data.js · icons.search + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 240,
+      "sha256": "2631d682a3d50f3d2d3ed314eee4d191a6a4689f6c7ea8ddf92d70d0ca4af07e",
+      "sha256_inline": "9b69225396c5974005a3b2680dcba90e63fed9b9e2460476130b47f434dd6079",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/send.svg": {
+      "origem": "js/data.js · icons.send + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 235,
+      "sha256": "73f8c9e7203e66852c404b8a38c52eca65399294e4bffc2021c76984d216e6ac",
+      "sha256_inline": "17c37908d3a886c85f5c819f46aba7de7ed8e0e0a9a8722103436983854e103e",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/shield.svg": {
+      "origem": "js/data.js · icons.shield + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 275,
+      "sha256": "49d52478a04abad4c8bced3305dcd3ae5ce5b98575884389cbeaa6bb4035ff3c",
+      "sha256_inline": "7b644e6c0e4b61d473abd0bc5fb52bf3bd0cc2697980c4b2955fd96d96ae3681",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/sun.svg": {
+      "origem": "js/theme.js · options.light + icon",
+      "metodo": "inline_xmlns",
+      "bytes": 335,
+      "sha256": "f108ffed4ad13b6bec33bd6347c36378e8a6d5edc02fc843af70f389b42a4196",
+      "sha256_inline": "85a9943c2ae75ad4d8d0977529fc4151e7cc7702ebff801d1317bf231bbf9fbc",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/target.svg": {
+      "origem": "js/app.js · icons.target + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 292,
+      "sha256": "72c9de81aa0739defc0643d528d9f187e49b827b50d62ef7a311240e56afdc53",
+      "sha256_inline": "660213f1790df7082447fe1fe81c1986ad3cece5789a26a598b1ab205f91126c",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/upload.svg": {
+      "origem": "js/data.js · icons.upload + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 245,
+      "sha256": "316f7f94dbb4388fb7d5ef0c53150c9d2438c56aca7996781f024d9c530e9975",
+      "sha256_inline": "a0ec50a786aaf03675c75b501a599d67520a31a234890fa3f82f4a2acce6af0a",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/user.svg": {
+      "origem": "js/data.js · icons.user + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 249,
+      "sha256": "2636963edf289dbe1bd3f97b5f0a26b5a671a82227f954ea6cf1c470b8e85406",
+      "sha256_inline": "7e079568056c3b154785e39156b1714ca415236f272e522b83012d248fb77bb6",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/users.svg": {
+      "origem": "js/data.js · icons.users + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 292,
+      "sha256": "8a9551ff19fae010c6fc8f68e23f1f91711e101436a8b2fd7ea73b0b105d84af",
+      "sha256_inline": "7f7b17c56837cb75ddbf41146937182a5459612696102609f6a19c188a67445c",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/wallet.svg": {
+      "origem": "js/data.js · icons.wallet + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 263,
+      "sha256": "0439dbf4f4a9df9010b8134c404f0c3e89290bc0606eaf45be86bcdf7867e1f0",
+      "sha256_inline": "d7aa91511a941c7bc1e76743de90961382ba80f6724bf4095e0e1d378026dfee",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/whatsapp.svg": {
+      "origem": "js/comercial.js · whatsapp",
+      "metodo": "inline_xmlns",
+      "bytes": 309,
+      "sha256": "2f38bd3731199ce6d748c0dd4f70c4cf32bf02681fa0a908f910472cfbebcea5",
+      "sha256_inline": "d0acf5d7be24fdee1789f02c7607a7a67828199f48e637d2767a5ea2bfee2c04",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/icons/x.svg": {
+      "origem": "js/data.js · icons.x + js/data.js · ic",
+      "metodo": "inline_xmlns",
+      "bytes": 219,
+      "sha256": "ce116682e7baf13f985e2f3fe83c8c26124a11314a35bcaf743c6a209695fc06",
+      "sha256_inline": "a770a0235324be9607958d56b279f3083f67e6c5ffdad6021cb27755d7cbcc95",
+      "viewBox": "0 0 24 24"
+    },
+    "svg/logo.svg": {
+      "origem": "js/app.js · logo",
+      "metodo": "inline_xmlns",
+      "bytes": 261,
+      "sha256": "0c0652378a0611bb04aceee6634cc660a6737fd56e3c5cbbbeb3394dd7e756b1",
+      "sha256_inline": "395c435e49182f3c4e3535b05c8ac0308565664860d8efdd5f8b681b0f5e3a84",
+      "viewBox": "0 0 42 44"
+    },
+    "temas/dark.css": {
+      "origem": "css/themes/dark.css",
+      "metodo": "copia_binaria",
+      "bytes": 4411,
+      "sha256": "dee550d306ef784e385ba21cb251e348924116f7b753029f04cfc4f8c2ca50a3"
+    },
+    "temas/light.css": {
+      "origem": "css/themes/light.css",
+      "metodo": "copia_binaria",
+      "bytes": 4040,
+      "sha256": "28a34e74e94c2cd4a7b039a9c0a99f376e2a1bf05f4b2c49b80e0c2e8d59c823"
+    },
+    "temas/tokens.v4.json": {
+      "origem": "css/themes/{light,dark}.css",
+      "metodo": "pares_por_nome_sem_prefixo",
+      "bytes": 9485,
+      "sha256": "32743869bc95c9dc5f2095b1e10d9c9603b782656f71f2bf2e2fd3a7cadebb30"
+    }
+  }
+}

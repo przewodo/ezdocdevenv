@@ -1,0 +1,40 @@
+{
+  "operationId": "E07",
+  "scenario": "Vínculo removido durante o diálogo",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/events/6/check-ins",
+    "headers": {
+      "X-Request-Id": "921cbc38-d99f-592d-a3c1-12909b14c2a0",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "c72dcf68-f20c-5ce5-9abb-1f2ca6649f50",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "confirmed": true
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "Content-Type": "application/problem+json",
+      "X-Request-Id": "921cbc38-d99f-592d-a3c1-12909b14c2a0",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "type": "https://ezdoc.invalid/problems/LINK_REVOKED",
+      "title": "O vínculo mudou.",
+      "status": 403,
+      "code": "LINK_REVOKED",
+      "traceId": "921cbc38-d99f-592d-a3c1-12909b14c2a0"
+    }
+  }
+}

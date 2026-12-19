@@ -1,0 +1,46 @@
+{
+  "operationId": "G02",
+  "scenario": "Fase 2 · negada",
+  "phase": 2,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/events/7/location-check-ins",
+    "headers": {
+      "X-Request-Id": "8e57a8d2-71a8-5076-ac57-3bfd367a7cba",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "0381f496-f05f-590b-b165-d1e45e69e7e3",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "confirmed": true,
+      "method": "JUSTIFIED",
+      "reason": "DENIED",
+      "justification": "Acesso à localização não autorizado."
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "8e57a8d2-71a8-5076-ac57-3bfd367a7cba",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "id": 15,
+      "eventId": 7,
+      "personId": 23,
+      "confirmedAt": "2027-02-16T07:30:00-03:00",
+      "late": false,
+      "method": "JUSTIFIED",
+      "revision": 1,
+      "justification": "Acesso à localização não autorizado."
+    }
+  }
+}

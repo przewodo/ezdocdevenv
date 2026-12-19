@@ -1,0 +1,42 @@
+{
+  "operationId": "E07",
+  "scenario": "Presença já existente, sem duplicar",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/events/13/check-ins",
+    "headers": {
+      "X-Request-Id": "cee75458-83fb-5f49-a43e-463e4cf88f88",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "a1ddaf32-afc2-5cb9-be24-f9051d58a079",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "confirmed": true
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "cee75458-83fb-5f49-a43e-463e4cf88f88",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "id": 33,
+      "eventId": 13,
+      "personId": 23,
+      "confirmedAt": "2027-02-16T07:30:00-03:00",
+      "late": false,
+      "method": "DECLARATION",
+      "revision": 1
+    }
+  }
+}

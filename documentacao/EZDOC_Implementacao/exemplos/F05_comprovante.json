@@ -1,0 +1,66 @@
+{
+  "operationId": "F05",
+  "scenario": "Enfileirar e-mail · comprovante",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/finance/mail",
+    "headers": {
+      "X-Request-Id": "ac2da3a9-10b1-52b1-92aa-e5ebaa54e5df",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "cc81ac72-bded-560c-bc6b-d5d074040edb",
+      "If-Match": "\"8\"",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "kind": "RECEIPT",
+      "paymentId": 16
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "ac2da3a9-10b1-52b1-92aa-e5ebaa54e5df",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "id": 25,
+      "createdAt": "2027-02-16T10:15:00-03:00",
+      "status": "QUEUED",
+      "preview": {
+        "selection": {
+          "kind": "RECEIPT",
+          "paymentId": 16
+        },
+        "destination": "destino@ezdoc.invalid",
+        "payments": [
+          {
+            "id": 16,
+            "status": "PAID",
+            "title": "Serviço de teste",
+            "caseNumber": "PROCESSO-FICTICIO",
+            "beneficiary": {
+              "id": 23,
+              "name": "Pessoa de Teste"
+            },
+            "amountCents": 12000,
+            "serviceDate": "2027-02-15",
+            "paidAt": "2027-02-16T10:00:00-03:00",
+            "referenceDate": "2027-02-16",
+            "receiptAvailable": true
+          }
+        ],
+        "totalCents": 12000,
+        "revision": 8
+      }
+    }
+  }
+}

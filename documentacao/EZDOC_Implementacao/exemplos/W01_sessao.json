@@ -1,0 +1,34 @@
+{
+  "operationId": "W01",
+  "scenario": "Recarga com cookie de sessão",
+  "phase": 1,
+  "context": {
+    "access": "WEB"
+  },
+  "request": {
+    "method": "GET",
+    "url": "URLROOT/v1/auth/web/session",
+    "headers": {
+      "X-Request-Id": "698dd19f-c51e-53d1-8438-44b7ed73fa61",
+      "X-App-Platform": "WEB",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Cookie": "__Host-ezdoc=<SESSAO>"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "698dd19f-c51e-53d1-8438-44b7ed73fa61",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "sessionId": 11,
+      "accountId": 20,
+      "expiresAt": "2027-02-16T17:00:00-03:00",
+      "csrfToken": "<CSRF>"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "operationId": "U01",
+  "scenario": "Reservar anexo de uma solicitação de documentos",
+  "phase": 1,
+  "context": {
+    "access": "SUPPLEMENT",
+    "personId": 35,
+    "requestId": 2,
+    "kind": "DOCUMENT"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/uploads",
+    "headers": {
+      "X-Request-Id": "2e3e74cc-984e-55e9-be0c-14a89f514ab5",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "835d7d2f-8429-59d0-b443-15c9a7d4ea0a",
+      "Authorization": "Bearer <SUPPLEMENT>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "purpose": "SUPPLEMENT",
+      "targetId": 2,
+      "filename": "exemplo.pdf",
+      "mime": "application/pdf",
+      "bytes": 1024
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "2e3e74cc-984e-55e9-be0c-14a89f514ab5",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "id": 8,
+      "state": "OPEN",
+      "bytes": 1024,
+      "nextOffset": 0,
+      "chunkBytes": 1048576,
+      "expiresAt": "2027-02-16T15:00:00-03:00"
+    }
+  }
+}

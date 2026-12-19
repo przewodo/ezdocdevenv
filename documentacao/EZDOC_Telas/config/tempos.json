@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "policyId": "ezdoc-tempos-001",
+  "zone": "America/Sao_Paulo",
+  "timeSource": "SERVER",
+  "attendance": {
+    "opensBeforeMinutes": 120,
+    "dueBeforeMinutes": 60,
+    "individualReminderMinutes": 15,
+    "noAttendanceAlertBeforeMinutes": 60,
+    "allowLateUntilFinished": true
+  },
+  "minutes": {
+    "dueAfterEndHours": 24,
+    "overdueReminderMinutes": 30
+  },
+  "offers": {
+    "windowMinutes": 30,
+    "warningCapMinutes": 5,
+    "warningFraction": 0.2
+  },
+  "session": {
+    "nativeBackgroundLockSeconds": 60,
+    "accessLifetimeMinutes": 15,
+    "nativeRefreshMaxDays": 30,
+    "restrictedTicketMinutes": 15,
+    "recoveryCodeMinutes": 10,
+    "recoveryResendSeconds": 60
+  },
+  "transport": {
+    "connectSeconds": 10,
+    "responseSeconds": 30,
+    "chunkIdleSeconds": 60,
+    "maxReadRetries": 2,
+    "syncActiveSeconds": 30,
+    "verifyUploadSeconds": 3,
+    "chatActiveSeconds": 5
+  },
+  "phase2": {
+    "radiusMeters": 300,
+    "gpsTimeoutSeconds": 15,
+    "gpsMaxAgeSeconds": 60,
+    "gpsMaxAccuracyMeters": 100
+  }
+}

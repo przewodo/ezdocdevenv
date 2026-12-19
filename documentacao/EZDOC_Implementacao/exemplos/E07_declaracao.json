@@ -1,0 +1,42 @@
+{
+  "operationId": "E07",
+  "scenario": "Presença presencial declarada sem localização",
+  "phase": 1,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/events/13/check-ins",
+    "headers": {
+      "X-Request-Id": "7c85aa31-8198-58f5-b5fe-76da6d7cf6e9",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "5df54d5b-a8c6-5470-8899-5e3243c28d15",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "confirmed": true
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "7c85aa31-8198-58f5-b5fe-76da6d7cf6e9",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "id": 33,
+      "eventId": 13,
+      "personId": 23,
+      "confirmedAt": "2027-02-16T07:30:00-03:00",
+      "late": false,
+      "method": "DECLARATION",
+      "revision": 1
+    }
+  }
+}

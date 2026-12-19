@@ -1,0 +1,51 @@
+{
+  "operationId": "G02",
+  "scenario": "Fase 2 · gps",
+  "phase": 2,
+  "context": {
+    "access": "AUTHORIZED"
+  },
+  "request": {
+    "method": "POST",
+    "url": "URLROOT/v1/events/12/location-check-ins",
+    "headers": {
+      "X-Request-Id": "9af5dfff-a139-5419-a805-e7fbee05fd8b",
+      "X-App-Platform": "ANDROID",
+      "X-App-Channel": "TEST",
+      "X-App-Version": "1.0.0",
+      "X-App-Build": 100,
+      "Idempotency-Key": "3f741dc8-bca5-5df0-b974-f3cefc61c962",
+      "Authorization": "Bearer <AUTHORIZED>",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "confirmed": true,
+      "method": "GPS",
+      "reading": {
+        "latitude": 0.0,
+        "longitude": 0.0,
+        "accuracyMeters": 5,
+        "capturedAt": "2027-02-16T07:28:00-03:00"
+      }
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json",
+      "X-Request-Id": "9af5dfff-a139-5419-a805-e7fbee05fd8b",
+      "Cache-Control": "no-store"
+    },
+    "body": {
+      "id": 31,
+      "eventId": 12,
+      "personId": 23,
+      "confirmedAt": "2027-02-16T07:30:00-03:00",
+      "late": false,
+      "method": "GPS",
+      "revision": 1,
+      "distanceMeters": 300,
+      "accuracyMeters": 5
+    }
+  }
+}
