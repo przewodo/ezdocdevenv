@@ -6,7 +6,7 @@
 > **Atualização desde a revisão anterior (commit `4879587`, 2026-12-16):** PRs #235–#238 (`1ec7839` dados fiscais + endereços no `cliente_identificador`; `05e818a` filtros de faturamento em `diligencia.findAll`/`findByHistory`; `98dc3cb` flags de isenção de retenção `cliente.sem_retencao` e `cliente_identificador.fiscal_sem_retencao`; `fb065bd` `DELETE /clientes/identificadores/:id` restrito a `ADMIN`).
 > **Método:** leitura estática integral do repositório, somente leitura — nenhum arquivo do repositório foi modificado; nenhum build, conexão a banco ou execução do serviço aconteceu. Números de linha referem-se ao commit acima. As afirmações deste documento foram conferidas diretamente contra o código-fonte (grep/sed/read).
 > **Documento irmão (frontend):** `audience-management-web.md`
-> **Diagrama ER interativo:** `diagrama-er.html` (mesma pasta) — regenerado do **banco atual** (43 tabelas, 375 colunas, 51 FKs; ver `documentacao_database.md`). O banco ainda não tem `cliente_identificador_endereco` nem as colunas fiscais/`sem_retencao` do commit `5a827c4` (pendências em `documentacao_database.md` §8).
+> **Diagrama ER interativo e documentação do banco:** `audience-management-api/scripts/db/diagrama-er.html` e `audience-management-api/scripts/db/documentacao_database.md` — regenerados do **banco atual** (43 tabelas, 375 colunas, 51 FKs). O banco ainda não tem `cliente_identificador_endereco` nem as colunas fiscais/`sem_retencao` do commit `5a827c4` (pendências em `documentacao_database.md` §8).
 
 ## Sumário
 

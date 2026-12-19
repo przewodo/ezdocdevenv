@@ -212,7 +212,7 @@ Abrir a Shell com um destino pendente e entrar por uma conta aprovada, uma pende
 **Depende de** · [UI-00](#UI-00) · [T01](#T01) · [T04](#T04)
 
 - [ ] **T09.01** · Criar pilha de destinos tipados, restauração de contexto, Voltar e navegação por teclado. Usar a mesma Shell na área pública sem menu privado.
-- [ ] **T09.02** · Variar ações pela fase e pelas capacidades da conta. Usar barra inferior, trilho ou menu lateral de acordo com o espaço útil.
+- [ ] **T09.02** · Variar ações pela fase e pelo status da conta. Usar barra inferior, trilho ou menu lateral de acordo com o espaço útil.
 - [ ] **T09.03** · Aplicar áreas seguras e altura do teclado uma única vez. Manter o foco e o botão final alcançáveis.
 - [ ] **T09.04** · Posicionar avisos no topo e modais na área útil. Deduplicar, restaurar foco ao fechar e cancelar diálogos de destinos que perderam acesso.
 - [ ] **T09.05** · Distribuir eventos locais de versão, sessão, equipe e tema sem dependências diretas entre controllers de funcionalidades.
@@ -1337,7 +1337,6 @@ As respostas de sucesso usam o status indicado na rota e devolvem `X-Request-Id`
 | `BillingDates` | `days:[date]` `nextCursor?:str` | — |
 | `Calendar` | `month:dia` `days:[CalendarDay]` `upcoming:[CalendarDay]` | Dias no fuso da pauta. Omitir dias sem itens. upcoming traz até quatro datas posteriores com compromisso. |
 | `CalendarDay` | `date:date` `total:num` `pending:num` | — |
-| `Capabilities` | `finance:bool` `offers:bool` `contacts:bool` | Capacidades da conta na navegação. Os papéis pertencem ao compromisso. |
 | `Channel` | `PRODUCTION / TEST` | — |
 | `CheckInput` | `confirmed:bool` | Fase 1. Requer true. Identidade e horário vêm do servidor. O esquema rejeita localização, usuário e horário fornecidos pelo cliente. |
 | `CheckMethod` | `DECLARATION / ONLINE / GPS / JUSTIFIED` | — |
@@ -1404,7 +1403,7 @@ As respostas de sucesso usam o status indicado na rota e devolvem `X-Request-Id`
 | `ResetProof` | `resetToken:secret` `expiresAt:at` | Uso único e exclusivo para redefinir a senha. |
 | `ReviewReceipt` | `requestId:id` `status:RECEIVED / IN_REVIEW` `receivedAt:at` | — |
 | `Role` | `CORRESPONDENT / LAWYER / REPRESENTATIVE` | — |
-| `Self` | `id:id` `name:str` `cpfMasked:str` `email:email` `phone:fone` `oab?:oab` `city?:city` `region?:uf` `status:AccountStatus` `capabilities:Capabilities` `revision:pos` | — |
+| `Self` | `id:id` `name:str` `cpfMasked:str` `email:email` `phone:fone` `oab?:oab` `city?:city` `region?:uf` `status:AccountStatus` `revision:pos` | — |
 | `Session` | `NativeSession ou WebSession` | NativeSession em Android/iOS ou WebSession em Web. Nunca ambas. |
 | `Sessions` | `items:[DeviceSession]` `nextCursor?:str` | Sem nextCursor, a coleção terminou. Ordem determinística por critério informado e ID. |
 | `Stamp` | `at:at` `label:str` `actor?:str` | Exibir nomes e detalhes somente quando autorizados. |

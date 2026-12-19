@@ -6625,21 +6625,6 @@ components:
       - at
       - label
       description: Exibir nomes e detalhes somente quando autorizados.
-    Capabilities:
-      type: object
-      additionalProperties: false
-      properties:
-        finance:
-          type: boolean
-        offers:
-          type: boolean
-        contacts:
-          type: boolean
-      required:
-      - finance
-      - offers
-      - contacts
-      description: Capacidades da conta na navegação. Os papéis pertencem ao compromisso.
     Config:
       type: object
       additionalProperties: false
@@ -6772,8 +6757,6 @@ components:
           pattern: ^[A-Z]{2}$
         status:
           $ref: '#/components/schemas/AccountStatus'
-        capabilities:
-          $ref: '#/components/schemas/Capabilities'
         revision:
           type: integer
           format: int64
@@ -6785,7 +6768,6 @@ components:
       - email
       - phone
       - status
-      - capabilities
       - revision
     AccountStatus:
       type: string

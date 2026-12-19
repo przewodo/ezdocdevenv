@@ -126,3 +126,23 @@ em `RequestForm` (T08/T25), `SubmitMinutesScreen` (T18), `TransferScreen` (T26) 
 `ConversationScreen` (T38); controllers recebem `EzAttachmentResult` via
 `onAttachmentResult`. Android: SAF `OpenDocument` + `TakePicturePreview` + permissão CAMERA no
 toque. Desktop: `FileDialog`. iOS/Web ainda fallback indisponível (ponte nativa pendente).
+
+## R-12 · Build-time REST API environment LOCAL | TEST | PRODUCTION (Rocco, 19/12/2026)
+
+A compilação do app em **todas as plataformas** escolhe o ambiente da API REST por parâmetro
+`-Environment LOCAL|TEST|PRODUCTION`, que grava constantes de compilação em
+`shared/src/br/com/ezdoc/audience/core/config/ApiBuildConfig.kt` (arquivo gerado por
+`scripts/set-build-environment.ps1`):
+
+- `LOCAL` → `URLROOT = "http://192.168.0.3:5000"` (`CHANNEL = "TEST"`);
+- `TEST` → `URLROOT = "https://ez-doc-test.com.br"` (`CHANNEL = "TEST"`);
+- `PRODUCTION` → `URLROOT = "https://ez-doc.com.br"` (`CHANNEL = "PRODUCTION"`).
+
+`URLROOT` fica sem barra final porque toda rota de `EzRoutes` começa em `/v1`; `API_ROOT` é
+`URLROOT + "/v1"` e `ApiBuildConfig.url(path)` monta a URL absoluta. Scripts de release
+(`release-android.ps1`, `release-store.ps1`, `release-web.ps1`, `release-desktop.ps1`) usam
+`PRODUCTION` por padrão; `debug-android.ps1` e `run-android.ps1` usam `LOCAL` por padrão; todos
+chamam o helper antes do build. Os workflows `ios-release.yml`, `linux-release.yml` e
+`macos-release.yml` têm input `environment` com as mesmas três opções (default `PRODUCTION`).
+`ApiBuildConfig` é exposto em `AppDependencies.apiUrlRoot`/`buildEnvironment`/`channel` e
+`EzRoutes.url(path)`; teste `ApiBuildConfigTest` e `base_visual_check.py` conferem o mapeamento.

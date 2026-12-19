@@ -1147,11 +1147,6 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
   "city": "string",
   "region": "string",
   "status": "PENDING",
-  "capabilities": {
-    "finance": true,
-    "offers": true,
-    "contacts": true
-  },
   "revision": 1
 }
 ```
@@ -1169,10 +1164,6 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 | `city` | `string` | não | Cidade da pessoa/atuação. |
 | `region` | `string` | não | UF/estado (ex.: MG). |
 | `status` | `AccountStatus (enum[PENDING, APPROVED, SUPPLEMENT, REJECTED, SUSPENDED])` | sim | Situação atual do objeto (valores permitidos no enum do campo). |
-| `capabilities` | `Capabilities` | sim | Habilitações disponíveis para a conta (financeiro, ofertas, contatos). |
-| `capabilities.finance` | `boolean` | sim | Habilitação de acesso à área financeira. |
-| `capabilities.offers` | `boolean` | sim | Habilitação de acesso à área de ofertas (ou lista de ofertas, conforme o contexto). |
-| `capabilities.contacts` | `boolean` | sim | Habilitação de acesso à área de contatos. |
 | `revision` | `integer(int64)` | sim | Revisão do objeto no servidor; usar em If-Match e para detectar conflitos. |
 
 **Erros previstos:** 400 Parâmetros ou sintaxe inválidos; 401 Credencial ausente, inválida ou expirada; 403 Ação não autorizada; 409 Conflito de estado ou versão do aplicativo; 422 Regra de negócio ou campo inválido; 429 Aguarde antes de repetir; 500 Erro interno; 503 Serviço temporariamente indisponível. O corpo de erro segue `Problem` (§0.3).

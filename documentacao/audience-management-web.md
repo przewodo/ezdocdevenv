@@ -5,7 +5,7 @@
 > **Commit de referência:** `3e86175` — *Merge pull request #203 from ez-doc-com/staging* — branch `main`, 2026-12-14 16:54:12 (autor Eliseu Passos). 709 commits; primeiro commit `06dc555` (2025-03-05, "first commit", Pedro Cezar). Branches remotas: `main`, `staging`, `staging-2`, `judit`, `correspondente/duplicates`, `eliseup/environment`.
 > **Método:** leitura estática integral do repositório, somente leitura — nenhum arquivo do repositório foi modificado; nenhum build ou execução foi realizado. As afirmações foram conferidas diretamente contra o código-fonte.
 > **Documento irmão (backend):** `analise-estrutural-audience-management-api.md`
-> **Diagrama ER do banco (backend):** `diagrama-er.html`
+> **Diagrama ER do banco (backend):** `audience-management-api/scripts/db/diagrama-er.html`
 
 ## Sumário
 
