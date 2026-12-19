@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     Sync audience-management-api source into dev\audience-management-api\data and rebuild/update the Docker containers.
 
@@ -69,7 +69,24 @@ if (-not (Test-Path -LiteralPath $dataDir)) {
 $previousTopLevel = @()
 if (Test-Path -LiteralPath $manifestPath) {
     try {
-        $previousTopLevel = @(Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json)
+        $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+        # Windows PowerShell 5.1 hands a top-level JSON array back as a single
+        # object (no enumeration), so "@(...)" would keep the whole array as ONE
+        # element and foreach/Join-Path would receive an array of names instead
+        # of a single name. Flatten to plain strings, and also accept a lone
+        # JSON string (what ConvertTo-Json writes for a single-item array).
+        $names = @()
+        foreach ($entry in @($manifest)) {
+            if ($entry -is [string]) {
+                $names += [string]$entry
+            }
+            elseif ($null -ne $entry) {
+                foreach ($inner in $entry) {
+                    if ($inner -is [string]) { $names += [string]$inner }
+                }
+            }
+        }
+        $previousTopLevel = @($names)
     }
     catch {
         $previousTopLevel = @()

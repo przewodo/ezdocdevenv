@@ -2,21 +2,24 @@
 
 Registro normativo das regras dadas pelo Rocco que valem para o app inteiro e para futuras implementações.
 
-## R-01 · Compartilhar, nunca imprimir (17/12/2026)
+## R-01 · Compartilhar no mobile, Salvar documento no desktop/Web — nunca imprimir (atualizada 18/12/2026)
 
 Em **nenhum lugar do sistema** pode existir "Imprimir" (ou "Impressão"). Toda ação que seria de
-impressão é sempre **"Compartilhar"** e deve **abrir a tela de compartilhamento do sistema** para
-que a pessoa selecione onde e em qual app quer compartilhar.
+impressão é entregue por `EzShare`: no **Android/iOS** é **"Compartilhar"** e abre a folha de
+compartilhamento do sistema; no **Windows/macOS/Linux/Web** não existe folha de compartilhamento de
+documentos, então a ação vira **"Salvar documento"** e abre a janela nativa de salvar.
 
 - Implementação: bridge multiplataforma `EzShare` em `shared/src/br/com/ezdoc/audience/core/platform/EzShare.kt`
-  (`ezPlatformShare().share(subject, text)`):
+  (`ezPlatformShare().deliverDocument(subject, text, fileName)`):
   - Android: `Intent.ACTION_SEND` + `Intent.createChooser` (folha de compartilhamento do sistema);
   - iOS: `UIActivityViewController` a partir do `rootViewController` da janela ativa;
-  - Web (wasmJs): Web Share API (`navigator.share`) com fallback para a área de transferência;
-  - Desktop (JVM): não há folha nativa — copia o conteúdo para a área de transferência.
-- Primeira aplicação: T31 (comprovante de pagamento) — botão **"Compartilhar comprovante"**.
-- Em futuras implementações: ao ver "Imprimir" em tela, protótipo ou caso de teste, trocar por
-  "Compartilhar" e abrir a tela de compartilhamento. Registrar divergência em
+  - Desktop (JVM — Windows/macOS/Linux): `documentAction = SAVE`; `FileDialog.SAVE` nativo e gravação do documento `.txt` (UTF-8);
+  - Web (wasmJs): `documentAction = SAVE`; `showSaveFilePicker` (File System Access API) com fallback de download via `<a download>`.
+- O rótulo do botão vem de `EzShare.receiptActionLabel`: **"Compartilhar comprovante"** no Android/iOS e
+  **"Salvar documento"** no Desktop/Web; o ícone também muda (`share` vs `download`).
+- Primeira aplicação: T31 (comprovante de pagamento) — botão **"Compartilhar comprovante"** / **"Salvar documento"**.
+- Em futuras implementações: ao ver "Imprimir" em tela, protótipo ou caso de teste, aplicar a mesma
+  divisão por plataforma. Registrar divergência em
   `audience-management-app/test-suite/divergences.md` quando o protótipo V4 mostrar "Imprimir".
 
 ## R-02 · Equipe (T14/T15) — composição e executores (17/12/2026)

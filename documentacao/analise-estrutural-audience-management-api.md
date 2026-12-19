@@ -2,10 +2,11 @@
 
 > **Documento:** análise estrutural, funcional e de regras de negócio do repositório `audience-management-api` (backend do sistema EzDoc / "Gestão de audiências").
 > **Repositório analisado:** `/home/przewodo/EzDoc/audience-management-api`
-> **Commit de referência:** `4879587` — *Merge pull request #234 from ez-doc-com/staging* — branch `main`, 2026-12-14 17:31:50 -0300 (autor Eliseu Passos). 651 commits; primeiro commit `80aeb8e` (2025-02-27, "first commit", Pedro Cezar). Branches remotas: `main`, `staging`, `staging-2`, `judit`, `eliseup/goes`.
+> **Commit de referência:** `5a827c4` — *Merge pull request #238 from ez-doc-com/staging* — branch `main`, 2026-12-18 13:26:02 -0300 (autor Eliseu Passos). 659 commits; primeiro commit `80aeb8e` (2025-02-27, "first commit", Pedro Cezar). Branches remotas: `main`, `staging`, `staging-2`, `judit`, `eliseup/goes`.
+> **Atualização desde a revisão anterior (commit `4879587`, 2026-12-16):** PRs #235–#238 (`1ec7839` dados fiscais + endereços no `cliente_identificador`; `05e818a` filtros de faturamento em `diligencia.findAll`/`findByHistory`; `98dc3cb` flags de isenção de retenção `cliente.sem_retencao` e `cliente_identificador.fiscal_sem_retencao`; `fb065bd` `DELETE /clientes/identificadores/:id` restrito a `ADMIN`).
 > **Método:** leitura estática integral do repositório, somente leitura — nenhum arquivo do repositório foi modificado; nenhum build, conexão a banco ou execução do serviço aconteceu. Números de linha referem-se ao commit acima. As afirmações deste documento foram conferidas diretamente contra o código-fonte (grep/sed/read).
-> **Documento irmão (frontend):** `analise-estrutural-audience-management-web.md`
-> **Diagrama ER interativo:** `diagrama-er.html` (mesma pasta)
+> **Documento irmão (frontend):** `audience-management-web.md`
+> **Diagrama ER interativo:** `diagrama-er.html` (mesma pasta) — regenerado do **banco atual** (43 tabelas, 375 colunas, 51 FKs; ver `documentacao_database.md`). O banco ainda não tem `cliente_identificador_endereco` nem as colunas fiscais/`sem_retencao` do commit `5a827c4` (pendências em `documentacao_database.md` §8).
 
 ## Sumário
 
@@ -47,9 +48,10 @@ O sistema **não é** só CRUD: contém um subsistema de **notificação/check-i
 
 ### 1.2 Entidades centrais (conceito → tabela)
 
-- **Diligência** (`diligencia` — 34 colunas): a unidade de trabalho. Campos: partes (`parte_autora`, `parte_re`), local (`uf`, `municipio`, `municipio_regiao`, `local`), processo (`numero_processo`, `numero_os` gerado), tipo (`tipo_diligencia_id`, `tipo_audiencia_id`), status, valores (`valor_cliente`, `valor_correspondente`), datas (`data_inclusao`, `data_audiencia`, `data_conclusao`, `data_pagamento`, `data_recebimento`), responsáveis (`usuario_id`, `usuario_responsavel`, `cliente_id`, `correspondente_id`), relacionamentos N:N com `advogado` e `preposto`, além de `anexo`, `diligencia_comentario` e trilha de status `diligencia_status`.
+- **Diligência** (`diligencia` — 34 colunas): a unidade de trabalho. Campos: partes (`parte_autora`, `parte_re`), local (`uf`, `municipio`, `municipio_regiao`, `local`), processo (`numero_processo`, `numero_os` gerado), tipo (`tipo_diligencia_id`, `tipo_audiencia_id`), status, valores (`valor_cliente`, `valor_correspondente`), datas (`data_inclusao`, `data_audiencia`, `data_conclusao`, `data_pagamento`, `data_recebimento`), responsáveis (`usuario_id`, `usuario_responsavel`, `cliente_id`, `correspondente_id`), `identificador_proprio` (cruzado com `cliente_identificador` nos filtros de faturamento, §6.2), relacionamentos N:N com `advogado` e `preposto`, além de `anexo`, `diligencia_comentario` e trilha de status `diligencia_status`.
 - **Pessoa** (`pessoa`) — linha base de identidade da rede executora; um registro `tipo_pessoa` (`ADVOGADO` / `CORRESPONDENTE` / `PREPOSTO`) e um `pessoa_id` único em cada uma das três tabelas de especialização (1:1). É a chave que une equipes (`equipe`/`equipe_membro`), contatos SendPulse (`sendpulse_contato`) e mensagens WABA (`waba_message.pessoa_id`).
-- **Cliente** (`cliente`) — flags de faturamento/retenções tributárias (`retem_iss`, `retem_irpj`, `retem_csll`, `retem_pis`, `retem_cofins`, `dia_vencimento_fatura`, `faturamento_por_identificador`, `faturamento_por_os`, `emitir_nf`, `enviar_dados_adv_prep`, `enviar_dados_adv_prep_trab`, `enviar_identificador_email`, `enviar_parte_rep_email`, `automate_guidelines`); filhos: emails, endereços, contatos-pessoa, contratos por tipo de diligência, identificadores de faturamento e bookmarks.
+- **Cliente** (`cliente`) — flags de faturamento/retenções tributárias (`retem_iss`, `retem_irpj`, `retem_csll`, `retem_pis`, `retem_cofins`, `dia_vencimento_fatura`, `faturamento_por_identificador`, `faturamento_por_os`, `emitir_nf`, `enviar_dados_adv_prep`, `enviar_dados_adv_prep_trab`, `enviar_identificador_email`, `enviar_parte_rep_email`, `sem_retencao`, `automate_guidelines`); filhos: emails, endereços, contatos-pessoa, contratos por tipo de diligência, identificadores de faturamento e bookmarks.
+- **Identificador de faturamento** (`cliente_identificador` + `cliente_identificador_endereco`) — por cliente: `identificador` (código usado em `diligencia.identificador_proprio`), `email_notificacao` jsonb, dados fiscais (`fiscal_cnpj`, `fiscal_cpf`, `fiscal_razao_social`, `fiscal_telefone`, `fiscal_retem_iss`, `fiscal_retem_irpj`, `fiscal_retem_csll`, `fiscal_retem_pis`, `fiscal_retem_cofins`, `fiscal_sem_retencao`) e endereços 1:N (`estado_id`, `municipio_id`, `logradouro`, `numero`, `complemento`, `bairro`, `cep`, `ativo`); `fiscal_cnpj`/`fiscal_cpf` alimentam os filtros `faturamentoCliente`/`faturamentoIdentificadorProprio` da diligência.
 - **Correspondente** (`correspondente`) — chave, nome, contatos, PIX, OAB, CPF/CNPJ, cartões de avaliação (amarelo/vermelho), comarcas atendidas (`correspondente_comarca`) e equipe de advogados/prepostos própria (`equipe` + `equipe_membro`).
 - **WABA** (`waba_config`, `waba_message`, `waba_checkin`) — mensagens WhatsApp transacionais (check-in de audiência, aviso de audiência) e a configuração global de janela de silêncio, janela de check-in e números de teste.
 
@@ -63,19 +65,19 @@ Enum `Role` (`src/modules/auth/enums/role.enum.ts`): `operador`, `admin`, `clien
 - **`user`** — existe no enum mas **não** é usado em nenhum `@Roles(...)`; também não é aceito pelo CHECK do banco (`chk_usuario_role`).
 - **`is_super_admin`** (coluna de `usuario`) — persiste em DTO (`UserDto.is_super_admin`), mas **nenhum guard/regra o consulta**; o `validateUser` nunca o preenche.
 
-### 1.4 Números do repositório (commit `4879587`)
+### 1.4 Números do repositório (commit `5a827c4`)
 
 | Métrica | Valor |
 |---|---|
-| Arquivos `.ts` em `src/` | 262 (≈21.457 linhas) |
+| Arquivos `.ts` em `src/` | 263 (≈21.749 linhas) |
 | Módulos NestJS (`*.module.ts` + `app.module.ts`) | 22 arquivos (21 módulos de feature + raiz) |
 | Controllers | 20 arquivos / **145 rotas** decoradas |
 | Services | 22 arquivos |
 | DTOs (`*.dto.ts`) | 102 arquivos (48 usam `class-validator` — **não aplicados**, ver §4.4) |
 | Mappers | 27 arquivos |
-| Entidades `@Entity` | 41 (43 tabelas físicas: 41 + 2 join tables declaradas por `@JoinTable`) |
+| Entidades `@Entity` | 42 (44 tabelas físicas: 42 + 2 join tables declaradas por `@JoinTable`) |
 | Scripts CLI `.ts` | 9 (1.473 linhas) |
-| Scripts SQL | `create.sql` 686 linhas, `alter.sql` 297, `insert.sql` 504 |
+| Scripts SQL | `create.sql` 709 linhas, `alter.sql` 309, `insert.sql` 504 |
 | Testes | 0 `*.spec.ts` em `src/`; 1 e2e quebrado |
 
 ---
@@ -103,7 +105,7 @@ Enum `Role` (`src/modules/auth/enums/role.enum.ts`): `operador`, `admin`, `clien
 | Upload | Multer (`FileInterceptor`) | `multer ^2.0.2` | `bucket.controller.ts:42` |
 | Validação declarativa | class-validator / class-transformer | `^0.14.1` / `^0.5.1` | DTOs (48 de 102 com validadores) — **sem pipe ativo** |
 | Planilhas | `danfojs-node` | `^1.2.0` | `diligencia-bulk-create-utils.ts` |
-| Detecção de tipo | `file-type` + `mime-types` | `^16.5.4` / `^3.0.2` | `diligencia.service.ts:29-30,1433-1437` |
+| Detecção de tipo | `file-type` + `mime-types` | `^16.5.4` / `^3.0.2` | `diligencia.service.ts:29-30,1467-1473` |
 | Sanitização HTML | `sanitize-html` | `^2.17.0` | `utils/sanitize-html.ts` |
 | Util | lodash | `^4.17.21` | `text.utils.ts` |
 
@@ -149,7 +151,7 @@ Enum `Role` (`src/modules/auth/enums/role.enum.ts`): `operador`, `admin`, `clien
 - Arquitetura **NestJS modular**: um diretório por módulo em `src/modules/<nome>/` com `*.module.ts`, `*.controller.ts`, `*.service.ts`, `dto/`, `entities/`, `mappers/`, e (quando aplicável) `guards/`, `decorators/`, `enums/`, `strategies/`, `transports/`, `templates/`, `exceptions/`.
 - **DTO de entrada** (`create-*.dto.ts`, `update-*.dto.ts`) e **DTO de resposta** (`*-response.dto.ts`) separados; mapeamento explícito via funções/classes `*Mapper` + `plainToInstance(..., { excludeExtraneousValues: true, groups: [role] })` — **whitelist por role** feita no mapper (ex.: `diligencia.mapper.ts`).
 - **Soft delete** por coluna booleana `ativo` (padrão em quase todas as tabelas de cadastro/diligência), não por deleção física — exceções: `auto-orientacao.service.remove`, `correspondente-feedback.service.remove` (hard delete), `equipe.service.removeEquipe` e `tribunal.service.remove` (hard delete).
-- **Datas**: colunas `timestamp` (sem timezone); `data_inclusao` com default `CURRENT_TIMESTAMP`; há conversão explícita por timezone em `update` (`toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })`, `diligencia.service.ts:786`) — **grava String em coluna timestamp** (achado de risco, §16).
+- **Datas**: colunas `timestamp` (sem timezone); `data_inclusao` com default `CURRENT_TIMESTAMP`; há conversão explícita por timezone em `update` (`toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })`, `diligencia.service.ts:820`) — **grava String em coluna timestamp** (achado de risco, §16).
 - **Nomenclatura**: banco em `snake_case` (PT-BR: `razao_social`, `valor_cliente`); código TS em `camelCase`/`PascalCase`; conteúdo misto PT/EN (mensagens de exceção em PT-BR na maioria, algumas em EN).
 
 ---
@@ -182,8 +184,8 @@ audience-management-api/
 │   ├── update-cliente-identificadores.ts # 354 linhas; dados CNPJ/e-mail hardcoded
 │   ├── update-correspondente-cards.ts    # 385 linhas; CSV com ~187 CPFs/OABs reais embutido
 │   └── db/
-│       ├── create.sql      # 43 tabelas, 27 índices, 1 CHECK; usa gen_random_uuid() e uuid_generate_v4() (sem CREATE EXTENSION)
-│       ├── alter.sql       # 297 linhas; tabelas/colunas/FKs/índices adicionados depois
+│       ├── create.sql      # 44 tabelas, 34 índices + 1 índice único, 1 CHECK; usa gen_random_uuid() e uuid_generate_v4() (sem CREATE EXTENSION); a FK da tabela nova para cliente_identificador quebra base limpa (ver §9.7)
+│       ├── alter.sql       # 309 linhas; tabelas/colunas/FKs/índices adicionados depois (inclui as colunas fiscais do identificador e cliente.sem_retencao no fim)
 │       ├── insert.sql      # seeds (usuarios, tipos, categorias, tribunais, etc.)
 │       └── audience-managment-diagram.png  # diagrama ER ANTIGO (desatualizado)
 ├── test/
@@ -210,11 +212,11 @@ audience-management-api/
         ├── auth/            # auth.controller/service/module; decorators/(get-user, public, roles); dto/(auth-response, change-password, login, register, request-password-change, reset-password); enums/role.enum; guards/(cliente-required, jwt-auth, roles); mappers/auth.mapper; strategies/jwt.strategy
         ├── auto-orientacao/ # controller/service/module; dto/(auto-orientacao-response, create, find-match, update); entities/auto-orientacao.entity; mappers/auto-orientacao.mapper
         ├── bucket/          # controller/service/module; dto/(delete-file, download-file, upload-file) — S3/DO Spaces
-        ├── cliente/         # controller/service/module; 7 entidades (cliente, cliente-bookmark, cliente-contato-pessoa, cliente-contrato, cliente-email, cliente-endereco, cliente-identificador) + 7 mappers + DTOs
+        ├── cliente/         # controller/service/module; 8 entidades (cliente, cliente-bookmark, cliente-contato-pessoa, cliente-contrato, cliente-email, cliente-endereco, cliente-identificador, cliente-identificador-endereco) + 7 mappers + DTOs
         ├── configuracao/    # controller/service/module; decorators/modulo-configuracao.decorator; dto/(configuracao-response, create, update); entities/configuracao.entity; enums/configuracao.enum; mappers/configuracao.mapper
         ├── correspondente/  # controller/service/module; entities/(correspondente, correspondente-comarca); dto/(create, update, correspondente-response, correspondente-comarca-response); mappers/correspondente.mapper
         ├── correspondente-feedback/  # controller/service/module; dto/(create, update, response); entities/correspondente-feedback.entity; mappers/
-        ├── diligencia/      # NÚCLEO: diligencia.controller, diligencia-external.controller, anexo-categoria.controller, diligencia.service (1491 linhas), anexo-categoria.service; dto/ (14 arquivos); entities/ (anexo, anexo-categoria, comentario, diligencia, diligencia-advogado, diligencia-preposto, diligencia-status); enums/diligencia.status.enum; mappers/ (5)
+        ├── diligencia/      # NÚCLEO: diligencia.controller, diligencia-external.controller, anexo-categoria.controller, diligencia.service (1525 linhas), anexo-categoria.service; dto/ (13 arquivos); entities/ (anexo, anexo-categoria, comentario, diligencia, diligencia-advogado, diligencia-preposto, diligencia-status); enums/diligencia.status.enum; mappers/ (5)
         ├── diligencia-bulk-create/  # controller/service/module; dto/diligencia-bulk-config.dto; entities/diligencia-bulk-config.entity; exceptions/diligencia-bulk-create.exception
         ├── equipe/          # controller/service/module; entities/(equipe, equipe-membro); dto/ (6); mappers/ (2)
         ├── integrations/
@@ -302,7 +304,7 @@ Não há `ValidationPipe` em nenhum lugar do código (confirmado por `grep -rn "
 Consequências concretas:
 - Os **48 DTOs** que usam `class-validator` (de 102 arquivos `*.dto.ts`) têm seus decoradores (`@IsEmail`, `@MinLength(6)`, `@IsEnum`, `@IsOptional`, `@ValidateNested`, `@Type`, etc.) **não aplicados**;
 - não há `whitelist`/`forbidNonWhitelisted` → campos extras do JSON passam; não há coerção de tipos;
-- exceções são os pipes **explícitos** em parâmetros: `ParseIntPipe({ optional: true })` e `ParseBoolPipe({ optional: true })` em `diligencia.controller.ts:75,78,196-199`;
+- exceções são os pipes **explícitos** em parâmetros: `ParseIntPipe({ optional: true })` e `ParseBoolPipe({ optional: true })` em `diligencia.controller.ts:77,80-82,163,166-167` (em `financial-data`, linhas 208-211, os pipes não são `optional`);
 - checagens manuais dentro dos services compensam parte (ex.: `if (!email || !password || !name) throw BadRequestException(...)` em `auth.service.ts:25-27`).
 
 ### 4.5 Serialização de saída
@@ -444,16 +446,16 @@ CORRESPONDENTE 1──N CORRESPONDENTE_COMARCA  (comarca = string "UF - NomeMuni
 - **`bulkDelete`** (`DELETE /diligencia/bulk`): apesar do nome e da mensagem "Exclusão em massa", **não exclui diligências** — apenas desativa vínculos de advogados/prepostos **internos** (`clearAdvogadosInternos`/`clearPrepostosInternos`).
 - **Soft delete**: `remove` desativa anexos, comentários, vínculos (advogado/preposto) e `diligencia.ativo = false`. Não toca `diligencia_status`.
 - **Painel financeiro** (`GET /diligencia/financial-data`): só `status='concluida'`, `data_recebimento IS NULL`, filtrado por `user.cliente_ids` **sempre** (mesmo ADMIN/OPERADOR); `onlyCurrentMonth=true` → `data_conclusao` no mês corrente; `false` → `data_conclusao < 1º dia do mês` (exclui o mês corrente); `total_valor_cliente = SUM(valor_cliente)`; `groupByIdentificadorProprio=true` → `group_totals` por identificador.
-- **Histórico** (`GET /diligencia/history`): mesmos filtros de `findAll` sem `statusToExclude` e sem `deveSerConcluida`; sem `orderBy` e sem último status (status_justificativa sempre null).
-- **Filtros de busca** (findAll/findByHistory): todos os campos via `TextUtils.addAccentInsensitiveCondition` (`LOWER(REGEXP_REPLACE(TRANSLATE(...))) ILIKE %valor%`): `correspondente`→`c.nome`, `cliente`→`cl.razao_social`, `numeroOs`, `numeroProcesso`, `estado`→`d.uf`, `cidade`→`d.municipio`, `cor`→`d.etiqueta`, `parteContraria`→**`d.parte_autora`**, `parteRepresentada`→**`d.parte_re`** (semântica inversa em relação aos rótulos do Swagger), `usuarioResponsavel`→`ur.name`, `identificadorProprio`, `numeroInterno`, `municipioRegiao`; `tipoDiligencia` aceita `'todas'` ou nome de **categoria** (busca `tipo_diligencia_categoria` por nome e usa os tipos vinculados) ou texto; `tipoAudiencia` compara `d.tipo_audiencia_id`; `deveSerConcluida` exige `resumo_ata` preenchido e `status NOT IN ('finalizada','concluida','cancelada')`; `dataInicio`/`dataFim` comparam `DATE(d.data_audiencia)`; `diligenciaStatus` filtra igualdade exata no status. `statusCounts` é calculado **antes** do filtro de status (contadores não refletem a lista filtrada).
+- **Histórico** (`GET /diligencia/history`): mesmos filtros de `findAll` (inclusive `faturamentoCliente`/`faturamentoIdentificadorProprio`) sem `statusToExclude` e sem `deveSerConcluida`; sem `orderBy` e sem último status (status_justificativa sempre null).
+- **Filtros de busca** (findAll/findByHistory): todos os campos via `TextUtils.addAccentInsensitiveCondition` (`LOWER(REGEXP_REPLACE(TRANSLATE(...))) ILIKE %valor%`): `correspondente`→`c.nome`, `cliente`→`cl.razao_social`, `numeroOs`, `numeroProcesso`, `estado`→`d.uf`, `cidade`→`d.municipio`, `cor`→`d.etiqueta`, `parteContraria`→**`d.parte_autora`**, `parteRepresentada`→**`d.parte_re`** (semântica inversa em relação aos rótulos do Swagger), `usuarioResponsavel`→`ur.name`, `identificadorProprio`, `numeroInterno`, `municipioRegiao`; `tipoDiligencia` aceita `'todas'` ou nome de **categoria** (busca `tipo_diligencia_categoria` por nome e usa os tipos vinculados) ou texto; `tipoAudiencia` compara `d.tipo_audiencia_id`; `deveSerConcluida` exige `resumo_ata` preenchido e `status NOT IN ('finalizada','concluida','cancelada')`; `dataInicio`/`dataFim` comparam `DATE(d.data_audiencia)`; `diligenciaStatus` filtra igualdade exata no status; `faturamentoIdentificadorProprio`/`faturamentoCliente` (novos, `ParseBoolPipe({ optional: true })`): se qualquer um for `true`, fazem `LEFT JOIN cliente_identificador ci ON ci.cliente_id = d.cliente_id AND ci.identificador = d.identificador_proprio AND ci.ativo = true`; `faturamentoIdentificadorProprio=true` exige `d.identificador_proprio` não nulo/vazio **e** (`ci.fiscal_cnpj IS NOT NULL OR ci.fiscal_cpf IS NOT NULL`); `faturamentoCliente=true` exige `d.identificador_proprio` nulo/vazio **ou** `ci.id IS NULL` **ou** ambos `fiscal_cnpj` e `fiscal_cpf` nulos (identificador inexistente/inativo cai aqui). Enviados os dois juntos, os `AND`s se contradizem → lista vazia. O join usa igualdade exata (sem normalizar caixa/espaços). `statusCounts` é calculado **antes** do filtro de status (contadores não refletem a lista filtrada).
 - **Paginação**: `take = limit || 10`, `skip = ((page||1)-1)*take`, `orderBy('d.data_audiencia','ASC')`.
 - **RBAC por linha**: para `Role.CLIENTE`, `findAll`/`findByHistory`/`findByPainel`/`findOne` filtram `d.cliente_id IN (:...clienteIds)`. `update`/`remove`/`bulkEdit`/`bulkDelete` são ADMIN/OPERADOR sem filtro de posse; `create` aceita CLIENTE (que ganha `cliente_id = user.cliente_ids[0]` se não informado).
 
 ### 6.3 Valores e faturamento
 
-- `cliente` carrega flags de retenção tributária (`retem_iss`, `retem_irpj`, `retem_csll`, `retem_pis`, `retem_cofins`), `dia_vencimento_fatura`, `faturamento_por_identificador`, `faturamento_por_os`, `emitir_nf`, `enviar_dados_adv_prep`, `enviar_dados_adv_prep_trab`, `enviar_identificador_email`, `enviar_parte_rep_email`, `automate_guidelines`. **Nenhuma dessas flags (exceto `automate_guidelines`) é lida por código de domínio** — são write-only (armazenadas e devolvidas, sem efeito).
+- `cliente` carrega flags de retenção tributária (`retem_iss`, `retem_irpj`, `retem_csll`, `retem_pis`, `retem_cofins`), `dia_vencimento_fatura`, `faturamento_por_identificador`, `faturamento_por_os`, `emitir_nf`, `enviar_dados_adv_prep`, `enviar_dados_adv_prep_trab`, `enviar_identificador_email`, `enviar_parte_rep_email`, `sem_retencao`, `automate_guidelines`. **Nenhuma dessas flags (exceto `automate_guidelines`) é lida por código de domínio** — são write-only (armazenadas e devolvidas, sem efeito); o mesmo vale para `sem_retencao` (nova) e para `fiscal_sem_retencao`/`fiscal_retem_*` do identificador — só `cliente_identificador.fiscal_cnpj`/`fiscal_cpf` são lidos (filtros de faturamento, §6.2).
 - `cliente_contrato` = `(cliente_id, tipo_diligencia_id, price, description)` com UNIQUE `(cliente_id, tipo_diligencia_id)`; `price` decimal(15,2). Único ponto de leitura: `diligencia.service.update` ao concluir sem valor.
-- `cliente_identificador` (`identificador`, `email_notificacao` jsonb, `ativo`) — usado pelo bulk-create para validar `identificador_proprio` da planilha quando o cliente tem identificadores; `email_notificacao` é gravado e **nunca lido**.
+- `cliente_identificador` (`identificador`, `email_notificacao` jsonb, `ativo` + 10 campos fiscais `fiscal_cnpj`, `fiscal_cpf`, `fiscal_razao_social`, `fiscal_telefone`, `fiscal_retem_iss`, `fiscal_retem_irpj`, `fiscal_retem_csll`, `fiscal_retem_pis`, `fiscal_retem_cofins`, `fiscal_sem_retencao` + endereços 1:N em `cliente_identificador_endereco`) — usado pelo bulk-create para validar `identificador_proprio` da planilha quando o cliente tem identificadores; `email_notificacao` e os campos fiscais exceto `fiscal_cnpj`/`fiscal_cpf` são gravados e **nunca lidos**; `fiscal_cnpj`/`fiscal_cpf` são lidos pelos filtros de faturamento de `diligencia` (§6.2). Endereços do identificador (`estado_id`, `municipio_id`, `logradouro`, `numero`, `complemento`, `bairro`, `cep`, `ativo`) só são criados junto com o identificador (não há rota de update/delete de endereço do identificador).
 - `diligencia.valor_correspondente` é gravado pela API mas não é somado em nenhum agregado; o `financial-data` expõe só `valor_cliente`; `DiligenciaClientFinancialDataResponseDto` não expõe `valor_correspondente`/`correspondente`.
 
 ### 6.4 Notificações WABA (WhatsApp) — regras principais
@@ -536,7 +538,8 @@ CORRESPONDENTE 1──N CORRESPONDENTE_COMARCA  (comarca = string "UF - NomeMuni
 | `clientes` list/getById | qualquer autenticado (CLIENTE filtrado) | — | — |
 | `clientes` create/update/delete | — | ADMIN (create/update) | ADMIN (delete) |
 | `clientes/:clienteId/contratos` | qualquer autenticado | ADMIN, OPERADOR | ADMIN, OPERADOR |
-| `clientes/:clienteId/bookmarks`, `identificadores` | qualquer autenticado | **sem `@Roles`** (qualquer autenticado) | **sem `@Roles`** (qualquer autenticado) |
+| `clientes/:clienteId/bookmarks` | qualquer autenticado | **sem `@Roles`** (qualquer autenticado) | **sem `@Roles`** (qualquer autenticado) |
+| `clientes/:clienteId/identificadores` | qualquer autenticado | **sem `@Roles`** (qualquer autenticado) | **ADMIN** (`DELETE /clientes/identificadores/:id`, desde a PR #237) |
 | `diligencia` | qualquer autenticado | create: ADMIN/OPERADOR/CLIENTE; update: ADMIN/OPERADOR; bulk: ADMIN/OPERADOR | id: ADMIN; bulk: ADMIN |
 | `diligencia/financial-data` | ADMIN, OPERADOR, CLIENTE | — | — |
 | `correspondentes` | ADMIN, OPERADOR | ADMIN, OPERADOR | ADMIN |
@@ -636,18 +639,19 @@ Para cada módulo: finalidade, arquivos-chave, entidades, rotas (ver §8 para a 
 
 ### 7.9 `cliente`
 
-- **Entidades (7)**: `cliente` (id, chave, razao_social, cpf_cnpj, telefone, ativo, dia_vencimento_fatura, 13 flags, relations emails/usuarios/diligencias/contratos/enderecos/contatos; **sem timestamps**), `cliente_email` (email, descricao, ativo), `cliente_endereco` (estado_id, municipio_id, logradouro, numero, complemento, bairro, cep; sem ativo; UNIQUE cliente+estado+municipio), `cliente_contato_pessoa` (nome, cargo, telefone; sem ativo; UNIQUE cliente+telefone), `cliente_contrato` (tipo_diligencia_id, price decimal(15,2), description; UNIQUE cliente+tipo_diligencia; `onDelete CASCADE`), `cliente_bookmark`, `cliente_identificador` (identificador, email_notificacao jsonb, ativo; sem unique; sem relação TypeORM com Cliente).
-- **Rotas** (ver §8; prefixo `/clientes`; guards de classe incluem `ClienteRequiredGuard`): CRUD do cliente (ADMIN escreve; leitura qualquer autenticado) + sub-recursos: contratos (`:clienteId/contratos`), bookmarks (`:clienteId/bookmarks`), identificadores (`:clienteId/identificadores`, `DELETE /clientes/identificadores/:id`).
-- **Regras do service (`cliente.service.ts`, 604 l):**
-  - `create`: **sem transação**; cria cliente, depois emails/enderecos/contatos em 3 saves; **sem qualquer checagem de unicidade** (nem `chave`/`cpf_cnpj`, que não têm unique no banco); sem `handleDbError` (UNIQUE de endereço/contato → 500).
+- **Entidades (8)**: `cliente` (id, chave, razao_social, cpf_cnpj, telefone, ativo, dia_vencimento_fatura, 14 flags, relations emails/usuarios/diligencias/contratos/enderecos/contatos; **sem timestamps**), `cliente_email` (email, descricao, ativo), `cliente_endereco` (estado_id, municipio_id, logradouro, numero, complemento, bairro, cep; sem ativo; UNIQUE cliente+estado+municipio), `cliente_contato_pessoa` (nome, cargo, telefone; sem ativo; UNIQUE cliente+telefone), `cliente_contrato` (tipo_diligencia_id, price decimal(15,2), description; UNIQUE cliente+tipo_diligencia; `onDelete CASCADE`), `cliente_bookmark`, `cliente_identificador` (identificador, email_notificacao jsonb, ativo, 10 campos fiscais, relação `enderecos` OneToMany; sem unique; sem relação TypeORM com Cliente), `cliente_identificador_endereco` (estado_id, municipio_id, logradouro, numero, complemento, bairro, cep, ativo; UNIQUE (cliente_identificador_id, estado_id, municipio_id) só no DDL; entidade sem `@Unique`).
+- **Rotas** (ver §8; prefixo `/clientes`; guards de classe incluem `ClienteRequiredGuard`): CRUD do cliente (ADMIN escreve; leitura qualquer autenticado) + sub-recursos: contratos (`:clienteId/contratos`), bookmarks (`:clienteId/bookmarks`), identificadores (`:clienteId/identificadores` — POST/GET sem `@Roles`; `DELETE /clientes/identificadores/:id` **ADMIN** desde a PR #237).
+- **Regras do service (`cliente.service.ts`, 629 l):**
+  - `create`: **sem transação**; cria cliente, depois emails/enderecos/contatos em 3 saves; **sem qualquer checagem de unicidade** (nem `chave`/`cpf_cnpj`, que não têm unique no banco); sem `handleDbError` (UNIQUE de endereço/contato → 500); `sem_retencao` (flag nova) entra pelo spread de `clienteData` (write-only).
   - `findAll(user)`: `where {ativo:true, ...(CLIENTE && {id: In(cliente_ids)}), emails:[{ativo:true},{ativo:IsNull()}]}`, `relations:['emails']`, `order id ASC`; retorna entidades cruas (sem mapper). `retrieve(id,user)`: relations `emails`, `contratos.tipoDiligencia`, `enderecos.municipio/estado`, `contatos`; 404 `Cliente with ID ${id} not found`; devolve `ClienteMapper.toResponse`. **BUG**: `...(user.role===CLIENTE && { id: In(user.cliente_ids) })` sobrescreve `id` no `where` → para CLIENTE o `:id` é ignorado (mesmo no `findOne` interno).
+  - `findClienteIdentificadorByClienteId(clienteId)`: `find` com `{cliente_id, ativo:true}` e `relations: { enderecos: { municipio: true, estado: true } }` (GET de identificadores e bulk-create).
   - `findClienteIdentificadorByIdentificador(clienteId, identificador)`: `LOWER(TRIM(q.identificador)) = LOWER(TRIM(:identificador))` + `cliente_id` + `ativo=true`; 404 `'Not found'`.
-  - `createClienteIdentificador`: checa duplicidade com **igualdade exata** (trim) → 409 `'Identificador already exists for this client'`; `deleteClienteIdentificador(id)`: soft delete; 404 `'Identificador not found'`.
+  - `createClienteIdentificador(clienteId, dto)`: separa `enderecos` do resto (`{ enderecos, ...identificadorData }`) e faz `trim` em `identificador`; checa duplicidade com **igualdade exata** sobre o valor trimado → 409 `'Identificador already exists for this client'`; cria o identificador com `...identificadorData` (aceita os 10 campos fiscais e qualquer campo extra, sem validação em runtime); salva; se `enderecos?.length`, cria as linhas de `cliente_identificador_endereco` com `cliente_identificador_id` e salva em lote; atribui `newIdentificador.enderecos` (sem relations `municipio`/`estado` carregadas). **Sem transação** — falha no save dos endereços deixa o identificador gravado sem endereços. `deleteClienteIdentificador(id)`: soft delete (`ativo=false`), 404 `'Identificador not found'`, só ADMIN via rota; **não desativa os endereços filhos**.
   - `update(id, dto)`: `Object.assign`; se `emails` → soft delete dos ativos + insere novos; se `enderecos` → **delete físico** + reinserção; se `contatos` → delete físico + reinserção; sem transação; não toca contratos/bookmarks/identificadores.
   - `remove(id)`: soft delete de `cliente_email` + `cliente.ativo=false`; não desativa sub-recursos nem verifica diligências.
   - **Contratos**: `findOneClienteContrato` `{id, cliente_id:clientId}` + tipoDiligencia; `findOneClienteContratoByTipoDiligencia` `{cliente_id, tipo_diligencia_id}` (pode retornar null; consumido por `diligencia.service`); `findAllClienteContratoByClientId`; `createClienteContrato` exige OPERADOR/ADMIN (`ForbiddenException()` sem mensagem), 404 `'Client not found'`, `create({cliente_id: clientId, ...payload})` (payload sobrescreve cliente_id), `cliente.contratos.push` + save (cascade insert), `catch → handleDbError`; `updateClienteContrato` valida posse pelo cliente, `Object.assign` + save; `deleteClienteContrato` `delete({id, cliente_id})`, 404 `'Contract not found'`.
   - **Bookmarks**: `createClienteBookmark(user, clientId, payload)` em transação: `delete({cliente_id, pessoa_id: payload.pessoa_id})` e `create({cliente_id: clientId, usuario_id: user.id, ...payload})` (**payload sobrescreve**); `listClienteBookmarks(clientId)` com relations profundas (`pessoa.tipo_pessoa`, `advogado`, `preposto`, `membro_de_equipes.equipe.pessoa.correspondente.comarcas`, `cliente`, `diligencia`); `findAllBookmarks()` sem where (todos); `updateClienteBookmark(user, clientId, id, payload)` `Object.assign` + save; `deleteClienteBookmark(clientId, id)` 404 `'Not found'`.
-  - **Mappers**: `ClienteMapper.toResponse` (sub-mappers; `?? []`), `ClienteEmailMapper`, `ClienteContatoPessoaMapper`, `ClienteEnderecoMapper` (adiciona `municipio_nome`, `estado_nome`, `estado_uf`), `ClienteContratoMapper` (delega `tipoDiligencia`), `ClienteIdentificadorMapper` (cópia manual), `ClienteBookmarkMapper.toResponse(entity, role)` (calcula `comarcas` como descrito em §6.10).
+  - **Mappers**: `ClienteMapper.toResponse` (sub-mappers; `?? []`), `ClienteEmailMapper`, `ClienteContatoPessoaMapper`, `ClienteEnderecoMapper` (adiciona `municipio_nome`, `estado_nome`, `estado_uf`), `ClienteContratoMapper` (delega `tipoDiligencia`), `ClienteIdentificadorMapper` (cópia manual dos 10 campos fiscais + `enderecos` via `ClienteEnderecoMapper.toResponse(e as any)` — a entidade filha não tem `cliente_id` (sai `undefined`) e `municipio_nome`/`estado_nome`/`estado_uf` só vêm preenchidos quando as relations foram carregadas: no GET sim, no POST não), `ClienteBookmarkMapper.toResponse(entity, role)` (calcula `comarcas` como descrito em §6.10).
 
 ### 7.10 `tipo-audiencia`
 
@@ -665,11 +669,11 @@ Para cada módulo: finalidade, arquivos-chave, entidades, rotas (ver §8 para a 
 
 ### 7.12 `diligencia` (núcleo) + `anexo-categoria` + `external`
 
-- **Arquivos:** `diligencia.controller.ts` (250 l), `diligencia-external.controller.ts`, `anexo-categoria.controller.ts`, `diligencia.service.ts` (1491 l), `anexo-categoria.service.ts`, DTOs (14), entities (7: `diligencia`, `anexo`, `anexo_categoria`, `diligencia_comentario`, `diligencia_advogado`, `diligencia_preposto`, `diligencia_status`), enums (`DiligenciaStatusEnum`), mappers (5).
-- **Rotas** (`/diligencia` com guards `JwtAuthGuard, RolesGuard, ClienteRequiredGuard`): `POST /diligencia` (ADMIN/OPERADOR/CLIENTE); `GET /diligencia` (qualquer autenticado, filtros); `GET /diligencia/painel`; `GET /diligencia/history`; `GET /diligencia/financial-data` (ADMIN/OPERADOR/CLIENTE); `GET /diligencia/:id`; `PATCH /diligencia/:id` (ADMIN/OPERADOR); `DELETE /diligencia/bulk` (ADMIN); `DELETE /diligencia/:id` (ADMIN, 204); `PUT /diligencia/bulk` (ADMIN/OPERADOR). `POST /external/diligencia/anexo` (sem guard; token estático `EXTERNAL_ANEXO_TOKEN` no body). `/anexo-categoria`: POST/PATCH/DELETE ADMIN; GET/GET :id qualquer autenticado.
+- **Arquivos:** `diligencia.controller.ts` (262 l), `diligencia-external.controller.ts`, `anexo-categoria.controller.ts`, `diligencia.service.ts` (1525 l), `anexo-categoria.service.ts`, DTOs (13), entities (7: `diligencia`, `anexo`, `anexo_categoria`, `diligencia_comentario`, `diligencia_advogado`, `diligencia_preposto`, `diligencia_status`), enums (`DiligenciaStatusEnum`), mappers (5).
+- **Rotas** (`/diligencia` com guards `JwtAuthGuard, RolesGuard, ClienteRequiredGuard`): `POST /diligencia` (ADMIN/OPERADOR/CLIENTE); `GET /diligencia` (qualquer autenticado, filtros); `GET /diligencia/painel`; `GET /diligencia/history`; `GET /diligencia/financial-data` (ADMIN/OPERADOR/CLIENTE); `GET /diligencia/:id`; `PATCH /diligencia/:id` (ADMIN/OPERADOR); `DELETE /diligencia/bulk` (ADMIN); `DELETE /diligencia/:id` (ADMIN, 204); `PUT /diligencia/bulk` (ADMIN/OPERADOR). `POST /external/diligencia/anexo` (sem guard; token estático `EXTERNAL_ANEXO_TOKEN` no body). `/anexo-categoria`: POST/PATCH/DELETE ADMIN; GET/GET :id qualquer autenticado. Novos query params em `GET /diligencia` e `GET /diligencia/history`: `faturamentoCliente` e `faturamentoIdentificadorProprio` (`ParseBoolPipe({ optional: true })`; regra em §6.2).
 - **`create(dto, user, givenQueryRunner?, forceGuidelines?)`:** valida `dto.id` (`'Não é permitido duplicar registros.'`); `tipo_audiencia_id === 0 → null`; `numero_os = dto.numero_os || generateNumeroOS()`; a validação de cancelamento usa `status_justificativa === 'cancelada'` (bug); transação própria quando não recebe QueryRunner; `cliente_id = dto.cliente_id ?? (user.role===CLIENTE ? user.cliente_ids[0] : null)`; `usuario_id = user.id`; `guidelines = sanitizeGuidelines(guidelines, user, forceGuidelines)` (Sanitizer só para ADMIN/OPERADOR ou `forceGuidelines`); grava `diligencia_status` inicial (se `status !== null` — sempre verdadeiro; se status undefined → erro NOT NULL); cria anexos (`usuario_id` forçado = user.id), comentários, vínculos preposto/advogado; commit; retorna `findOne(diligencia.id, user, queryRunner)`; qualquer erro não-4xx vira `BadRequestException(err.message || 'Something went wrong when saving diligence.')`.
-- **`findAll` (22 params)**: exclui `status IN ('cancelada','finalizada','recebida','paga')`; `ativo=true`; filtro `cliente_id IN (:...clienteIds)` para CLIENTE; filtros descritos em §6.2; `statusCounts` antes do filtro de status; paginação `take/skip` com `orderBy data_audiencia ASC`; joins `correspondente`, `anexos.categoria`, `advogados.advogado`, `prepostos.preposto`, `tipoAudiencia`; busca último `diligencia_status` por subquery `MAX(data_inclusao)` + join; `toDiligenciaResponseDto(d, user.role, lastStatus)`.
-- **`findByHistory`**: idem sem `statusToExclude`/`deveSerConcluida`, sem orderBy, sem último status.
+- **`findAll` (24 params)**: inclui os filtros de faturamento `faturamentoCliente`/`faturamentoIdentificadorProprio` (ver §6.2); exclui `status IN ('cancelada','finalizada','recebida','paga')`; `ativo=true`; filtro `cliente_id IN (:...clienteIds)` para CLIENTE; filtros descritos em §6.2; `statusCounts` antes do filtro de status; paginação `take/skip` com `orderBy data_audiencia ASC`; joins `correspondente`, `anexos.categoria`, `advogados.advogado`, `prepostos.preposto`, `tipoAudiencia`; busca último `diligencia_status` por subquery `MAX(data_inclusao)` + join; `toDiligenciaResponseDto(d, user.role, lastStatus)`.
+- **`findByHistory`**: idem (incluindo os filtros de faturamento) sem `statusToExclude`/`deveSerConcluida`, sem orderBy, sem último status.
 - **`findByPainel`**: `take: 5`, `order id DESC`, relations `cliente, tipoDiligencia, anexos.categoria, advogados.advogado, prepostos.preposto`; CLIENTE filtrado.
 - **`findOne`**: `isNaN(id)` → `BadRequestException('ID da diligência inválido')`; `where {id, ativo:true, ...(CLIENTE && cliente_id In)}`; relations `anexos.categoria, prepostos.preposto, advogados.advogado, comentarios, cliente, correspondente, usuario, tipoAudiencia`; 404 `'Diligência com ID ${id} não encontrada'`; último status por `data_inclusao DESC`.
 - **`update`**: `findOneWithInternals(id)`; destrutura e não usa no `diligenciaData` os campos `anexos, prepostos, advogados, comentarios, numero_os, status_justificativa, guidelines, tipo_audiencia_id`; `tipo_audiencia_id===0 → null`; `Object.assign`; `handleAutomateGuidelines`; se mudou status: `cancelada` exige ADMIN + justificativa, senão `createNewStatusEntity`; se `concluida` e valor vazio/≤0 → `cliente_contrato.price`; `save` com `data_conclusao` (string locale se concluir sem data); cria `diligencia_status`; se `anexos !== undefined`: soft delete de todos + recria (preserva `usuario_id`/`data_criacao` do anexo existente por `id`); idem `comentarios` (soft delete + recria textos); `prepostos`/`advogados` via `updatePrepostos`/`updateAdvogados` (desativam todos os vínculos ativos e reativam/criam os enviados); retorna mapper sem reload; sem transação.
@@ -841,7 +845,7 @@ Extraído diretamente dos decorators dos 20 controllers. `@Roles` — papéis qu
 | DELETE | `/clientes/:clienteId/bookmarks/:id` | — (qualquer autenticado) | @HttpCode(NO_CONTENT) | `deleteBookmark` | 190 |
 | POST | `/clientes/:clienteId/identificadores` | — (qualquer autenticado) | — | `createIdentificador` | 201 |
 | GET | `/clientes/:clienteId/identificadores` | — (qualquer autenticado) | — | `listIdentificadores` | 212 |
-| DELETE | `/clientes/identificadores/:id` | — (qualquer autenticado) | @HttpCode(NO_CONTENT) | `deleteIdentificador` | 221 |
+| DELETE | `/clientes/identificadores/:id` | `ADMIN` | @HttpCode(NO_CONTENT) | `deleteIdentificador` | 222 |
 
 ### `modules/configuracao/configuracao.controller.ts` — prefixo `/configuracao` — guards de classe: `JwtAuthGuard`, `RolesGuard`
 
@@ -904,15 +908,17 @@ Extraído diretamente dos decorators dos 20 controllers. `@Roles` — papéis qu
 | Método | Rota | `@Roles` | Guards do método | Handler | Linha |
 |---|---|---|---|---|---|
 | POST | `/diligencia` | `ADMIN`, `OPERADOR`, `CLIENTE` | — | `create` | 30 |
-| GET | `/diligencia` | — (qualquer autenticado) | — | `findAll` | 58 |
-| GET | `/diligencia/painel` | — (qualquer autenticado) | — | `findByPainel` | 111 |
-| GET | `/diligencia/history` | — (qualquer autenticado) | — | `findByHistory` | 138 |
-| GET | `/diligencia/financial-data` | `ADMIN`, `OPERADOR`, `CLIENTE` | — | `clientFinancialData` | 194 |
-| GET | `/diligencia/:id` | — (qualquer autenticado) | — | `findOne` | 208 |
-| PATCH | `/diligencia/:id` | `ADMIN`, `OPERADOR` | — | `update` | 217 |
-| DELETE | `/diligencia/bulk` | `ADMIN` | — | `bulkDelete` | 227 |
-| DELETE | `/diligencia/:id` | `ADMIN` | @HttpCode(NO_CONTENT) | `remove` | 237 |
-| PUT | `/diligencia/bulk` | `ADMIN`, `OPERADOR` | — | `bulkEdit` | 247 |
+| GET | `/diligencia` | — (qualquer autenticado) | — | `findAll` | 60 |
+| GET | `/diligencia/painel` | — (qualquer autenticado) | — | `findByPainel` | 117 |
+| GET | `/diligencia/history` | — (qualquer autenticado) | — | `findByHistory` | 146 |
+| GET | `/diligencia/financial-data` | `ADMIN`, `OPERADOR`, `CLIENTE` | — | `clientFinancialData` | 206 |
+| GET | `/diligencia/:id` | — (qualquer autenticado) | — | `findOne` | 220 |
+| PATCH | `/diligencia/:id` | `ADMIN`, `OPERADOR` | — | `update` | 229 |
+| DELETE | `/diligencia/bulk` | `ADMIN` | — | `bulkDelete` | 239 |
+| DELETE | `/diligencia/:id` | `ADMIN` | @HttpCode(NO_CONTENT) | `remove` | 249 |
+| PUT | `/diligencia/bulk` | `ADMIN`, `OPERADOR` | — | `bulkEdit` | 259 |
+
+> `GET /diligencia` e `GET /diligencia/history` aceitam os query params novos `faturamentoCliente` e `faturamentoIdentificadorProprio` (booleanos opcionais).
 
 ### `modules/equipe/equipe.controller.ts` — prefixo `/equipes` — guards de classe: `JwtAuthGuard`, `RolesGuard`
 
@@ -1028,8 +1034,8 @@ Extraído diretamente dos decorators dos 20 controllers. `@Roles` — papéis qu
 ### 9.1 Visão geral
 
 - **SGBD:** PostgreSQL (driver `pg`); conexão via `DB_HOST/PORT/USERNAME/PASSWORD/DATABASE`; `synchronize: false`; sem migrations do TypeORM — o schema é o resultado de aplicar manualmente `scripts/db/create.sql` → `insert.sql` → `alter.sql` (ver ordem em §9.7).
-- **43 tabelas físicas**: 41 com entidade `@Entity` + 2 tabelas de junção declaradas via `@JoinTable` sem classe própria (`usuario_cliente`, `tipo_diligencia_categoria_tipo`).
-- **Mapeamento entidade↔tabela:** `tipo-diligencia.entity.ts` → `tipos_diligencia`; `tribunal.entity.ts` (classe `Tribunal`) → `tribunal_municipio`; `comentario.entity.ts` (classe `Comentario`) → `diligencia_comentario`; `configuracao.entity.ts` (classe `ConfiguracaoSistema`) → `configuracao_sistema`; `cliente-identificador.entity.ts` → `cliente_identificador` (renomeada de `cliente_escritorio` por `alter.sql:102`).
+- **44 tabelas físicas**: 42 com entidade `@Entity` + 2 tabelas de junção declaradas via `@JoinTable` sem classe própria (`usuario_cliente`, `tipo_diligencia_categoria_tipo`).
+- **Mapeamento entidade↔tabela:** `tipo-diligencia.entity.ts` → `tipos_diligencia`; `tribunal.entity.ts` (classe `Tribunal`) → `tribunal_municipio`; `comentario.entity.ts` (classe `Comentario`) → `diligencia_comentario`; `configuracao.entity.ts` (classe `ConfiguracaoSistema`) → `configuracao_sistema`; `cliente-identificador.entity.ts` → `cliente_identificador` (renomeada de `cliente_escritorio` por `alter.sql:102`); `cliente-identificador-endereco.entity.ts` (classe `ClienteIdentificadorEndereco`) → `cliente_identificador_endereco`.
 - **Soft delete:** coluna `ativo` booleana em quase todas as tabelas de cadastro/diligência/anexo/comentário/status (ver exceções: `diligencia_status`, `correspondente_feedback`, `cliente_endereco`, `cliente_contato_pessoa`, `cliente_bookmark` não têm `ativo`; `equipe`, `tribunal_municipio`, `auto_orientacao` também não).
 - **Sem coluna de "deleted_at"**; tudo é booleano `ativo`.
 
@@ -1043,6 +1049,8 @@ Extraído diretamente dos decorators dos 20 controllers. `@Roles` — papéis qu
 | `cliente_contato_pessoa` | `cliente_id` | `cliente(id)` | — |
 | `cliente_contrato` | `cliente_id`, `tipo_diligencia_id` | `cliente`, `tipos_diligencia` | `ON DELETE CASCADE` na entidade |
 | `cliente_bookmark` | `cliente_id`, `usuario_id`, `pessoa_id`, `diligencia_id` | `cliente`, `usuario`, `pessoa`, `diligencia` | `diligencia_id` `ON DELETE SET NULL` (`alter.sql:62-65`) |
+| `cliente_identificador` | `cliente_id` | `cliente(id)` | constraint `fk_cliente_escritorio_cliente` (`create.sql:282`, mantida após o rename) |
+| `cliente_identificador_endereco` | `cliente_identificador_id`, `estado_id`, `municipio_id` | `cliente_identificador`, `estado`, `municipio` | UNIQUE `(cliente_identificador_id, estado_id, municipio_id)` (`create.sql:704-707`) |
 | `correspondente_comarca` | `correspondente_id` | `correspondente(id)` | — |
 | `correspondente_feedback` | `correspondente_id`, `diligencia_id`, `cliente_id`, `usuario_id` | `correspondente`, `diligencia`, `cliente`, `usuario` | — |
 | `diligencia` | `cliente_id`, `correspondente_id`, `tipo_diligencia_id`, `tipo_audiencia_id` | `cliente`, `correspondente`, `tipos_diligencia`, `tipo_audiencia` | — (usuário_id/usuario_responsavel sem FK explícita no SQL) |
@@ -1067,7 +1075,7 @@ Extraído diretamente dos decorators dos 20 controllers. `@Roles` — papéis qu
 
 ### 9.3 Colunas por tabela (extraído das entidades `@Entity`)
 
-> Fonte: 41 entidades TypeORM do commit `4879587` (parser de `@Column/@PrimaryGeneratedColumn/@CreateDateColumn/@UpdateDateColumn`). Colunas extras criadas em `alter.sql` que não têm decorator também aparecem aqui quando mapeadas na entidade; divergências estão em §9.8.
+> Fonte: 42 entidades TypeORM do commit `5a827c4` (parser de `@Column/@PrimaryGeneratedColumn/@CreateDateColumn/@UpdateDateColumn`). Colunas extras criadas em `alter.sql` que não têm decorator também aparecem aqui quando mapeadas na entidade; divergências estão em §9.7.
 
 ### `advogado` — entidade `Advogado` — `src/modules/advogado/entities/advogado.entity.ts`
 
@@ -1184,8 +1192,41 @@ Relações: `cliente` ManyToOne → `Cliente` (FK `cliente_id`); `estado` ManyTo
 | `identificador` | `string` | varchar | não | — |
 | `email_notificacao` | `string[]` | jsonb | sim | nullable |
 | `ativo` | `boolean` | boolean | não | default=True |
+| `fiscal_cnpj` | `string` | varchar | sim | len=20, nullable |
+| `fiscal_cpf` | `string` | varchar | sim | len=14, nullable |
+| `fiscal_razao_social` | `string` | varchar | sim | nullable |
+| `fiscal_telefone` | `string` | varchar | sim | nullable |
+| `fiscal_retem_iss` | `boolean` | boolean | não | default=False |
+| `fiscal_retem_irpj` | `boolean` | boolean | não | default=False |
+| `fiscal_retem_csll` | `boolean` | boolean | não | default=False |
+| `fiscal_retem_pis` | `boolean` | boolean | não | default=False |
+| `fiscal_retem_cofins` | `boolean` | boolean | não | default=False |
+| `fiscal_sem_retencao` | `boolean` | boolean | não | default=False |
 | `created_at` | `Date` | timestamp | não | auto (CreateDateColumn) |
 | `updated_at` | `Date` | timestamp | não | auto (UpdateDateColumn) |
+
+Relações: `enderecos` OneToMany → `ClienteIdentificadorEndereco` (sem relação ManyToOne para `Cliente`)
+
+### `cliente_identificador_endereco` — entidade `ClienteIdentificadorEndereco` — `src/modules/cliente/entities/cliente-identificador-endereco.entity.ts`
+
+| Coluna | TS | DB | Nulo | Default / Detalhes |
+|---|---|---|---|---|
+| `id` | `number` | serial | não | PK gerada (increment) |
+| `cliente_identificador_id` | `number` | integer | não | — |
+| `estado_id` | `number` | integer | não | — |
+| `municipio_id` | `number` | integer | não | — |
+| `logradouro` | `string` | varchar | não | len=255 |
+| `numero` | `string` | varchar | sim | len=45, nullable |
+| `complemento` | `string` | varchar | sim | len=45, nullable |
+| `bairro` | `string` | varchar | não | len=255 |
+| `cep` | `string` | varchar | não | len=9 |
+| `ativo` | `boolean` | boolean | não | default=True |
+| `created_at` | `Date` | timestamp | não | auto (CreateDateColumn) |
+| `updated_at` | `Date` | timestamp | não | auto (UpdateDateColumn) |
+
+Relações: `cliente_identificador` ManyToOne → `ClienteIdentificador` (FK `cliente_identificador_id`); `estado` ManyToOne → `Estado` (FK `estado_id`); `municipio` ManyToOne → `Municipio` (FK `municipio_id`)
+
+> DDL (`create.sql:689-708`): 3 FKs + `CONSTRAINT uq_cliente_identificador_endereco_id_est_mun UNIQUE (cliente_identificador_id, estado_id, municipio_id)`; a entidade **não** declara `@Unique` nem `onDelete` (divergência em §9.7).
 
 ### `cliente` — entidade `Cliente` — `src/modules/cliente/entities/cliente.entity.ts`
 
@@ -1210,6 +1251,7 @@ Relações: `cliente` ManyToOne → `Cliente` (FK `cliente_id`); `estado` ManyTo
 | `enviar_dados_adv_prep_trab` | `boolean` | boolean | não | default=False |
 | `enviar_identificador_email` | `boolean` | boolean | não | default=False |
 | `enviar_parte_rep_email` | `boolean` | boolean | não | default=False |
+| `sem_retencao` | `boolean` | boolean | não | default=False |
 | `automate_guidelines` | `boolean` | boolean | não | default=False |
 
 Relações: `emails` OneToMany → `ClienteEmail`; `usuarios` ManyToMany → `Usuario`; `diligencias` OneToMany → `Diligencia`; `contratos` OneToMany → `ClienteContrato`; `enderecos` OneToMany → `ClienteEndereco`; `contatos` OneToMany → `ClienteContatoPessoa`
@@ -1722,18 +1764,19 @@ O banco **não tem `CREATE TYPE ... AS ENUM`**; os valores são VARCHAR livres, 
 
 ### 9.5 Índices e constraints (scripts SQL)
 
-**`create.sql`** (27 índices + 1 CHECK + constraints):
+**`create.sql`** (35 índices — 34 `CREATE INDEX` + 1 `CREATE UNIQUE INDEX` —, 1 CHECK + constraints):
 
 - `CREATE INDEX`: `idx_diligencia_data_audiencia (data_audiencia)`, `idx_diligencia_status (status)`, `idx_diligencia_tipo (tipo_diligencia_id)`, `idx_anexo_data_criacao (data_criacao)`, `idx_municipio_nome (nome)`, `idx_municipio_estado_id (estado_id)`, `idx_municipio_geo (latitude, longitude)`, `idx_logs_level / idx_logs_timestamp / idx_logs_context / idx_logs_path / idx_logs_status_code`, `idx_pessoa_tipo_pessoa`, `idx_cliente_bookmark_cliente / _usuario / _pessoa`, `idx_equipe_pessoa`, `idx_pessoa_membro_equipe`, `idx_pessoa_equipe_pessoa`, `idx_auto_orientacao_cliente`, `idx_waba_message_pessoa_id`, `idx_waba_message_status`, `idx_waba_checkin_message_id`, `idx_waba_checkin_diligencia_id`, `idx_correspondente_feedback_correspondente_id / _diligencia_id / _cliente_id / _usuario_id`, `idx_sendpulse_contato_pessoa_id / _bot_id / _status_id`, `idx_email_queue_sent`, `idx_configuracao_sistema_modulo`, `uq_configuracao_sistema_chave_ativa (chave) WHERE ativo = true` (único parcial), `idx_configuracao_sistema_entidade_alvo`.
-- UNIQUE: `uk_usuario_email`, `uk_usuario_cliente (usuario_id, cliente_id)`, `uk_estado_uf`, `uk_estado_codigo_uf`, `uk_municipio_codigo_ibge`, `uk_cliente_contrato_cliente_id_tipo_diligencia_id`, `uq_anexo_categoria_codigo`, `uq_cliente_endereco_cliente_estado_municipio`, `uq_cliente_contato_pessoa_cliente_telefone`, `uq_sendpulse_contato_bid_sid_pid (bot_id, sendpulse_id, pessoa_id)`, `uq_cliente_bookmark_cliente_pessoa (cliente_id, pessoa_id)`, `uk_equipe_membro_equipe_pessoa (equipe_id, pessoa_id)`, `equipe.pessoa_id UNIQUE`.
+- UNIQUE: `uk_usuario_email`, `uk_usuario_cliente (usuario_id, cliente_id)`, `uk_estado_uf`, `uk_estado_codigo_uf`, `uk_municipio_codigo_ibge`, `uk_cliente_contrato_cliente_id_tipo_diligencia_id`, `uq_anexo_categoria_codigo`, `uq_cliente_endereco_cliente_estado_municipio`, `uq_cliente_contato_pessoa_cliente_telefone`, `uq_sendpulse_contato_bid_sid_pid (bot_id, sendpulse_id, pessoa_id)`, `uq_cliente_bookmark_cliente_pessoa (cliente_id, pessoa_id)`, `uk_equipe_membro_equipe_pessoa (equipe_id, pessoa_id)`, `equipe.pessoa_id UNIQUE`, `uq_cliente_identificador_endereco_id_est_mun (cliente_identificador_id, estado_id, municipio_id)`.
 - CHECK: `chk_usuario_role (role IN ('operador','admin','cliente'))`.
 
 **`alter.sql`** adiciona:
 
-- `idx_cliente_bookmark_diligencia`; `uq_advogado_email_not_blank_interno (email, interno) WHERE ...`; `uq_preposto_email_not_blank_interno (email, interno) WHERE ...`; `idx_diligencia_cliente_id`, `idx_diligencia_etiqueta`, `idx_diligencia_ativo`, `idx_diligencia_tipo_audiencia_id`, `idx_diligencia_usuario_responsavel`, `idx_diligencia_correspondente_id`, `idx_diligencia_cliente_etiqueta_data (cliente_id, etiqueta, data_audiencia)`, `idx_diligencia_active_open (cliente_id, etiqueta, data_audiencia) WHERE ativo = true AND status NOT IN ('cancelada','finalizada','recebida','paga')`, `uq_correspondente_cnpj_not_blank (cnpj) WHERE ...`, `uq_preposto_email_not_blank (email) WHERE ...` (**nunca removido** — conflito de índice com a regra por `interno`).
+- `idx_cliente_bookmark_diligencia`; `uq_advogado_email_not_blank_interno (email, interno) WHERE ...`; `uq_preposto_email_not_blank_interno (email, interno) WHERE ...`; `idx_diligencia_cliente_id`, `idx_diligencia_etiqueta`, `idx_diligencia_ativo`, `idx_diligencia_tipo_audiencia_id`, `idx_diligencia_usuario_responsavel`, `idx_diligencia_correspondente_id`, `idx_diligencia_cliente_etiqueta_data (cliente_id, etiqueta, data_audiencia)`, `idx_diligencia_active_open (cliente_id, etiqueta, data_audiencia) WHERE ativo = true AND status NOT IN ('cancelada','finalizada','recebida','paga')`, `uq_correspondente_cnpj_not_blank (cnpj) WHERE ...`, `uq_preposto_email_not_blank (email) WHERE ...` (**nunca removido** — conflito de índice com a regra por `interno`), `uq_advogado_email_not_blank (email) WHERE ...` (`alter.sql:193-195`; também nunca removido — o `DROP CONSTRAINT` de `alter.sql:202` não remove índice).
 - FKs adicionadas: `fk_advogado_pessoa`, `fk_correspondente_pessoa`, `fk_preposto_pessoa` (+ UNIQUE), `fk_cliente_bookmark_diligencia` (`ON DELETE SET NULL`), `fk_diligencia_tipo_audiencia`; colunas `anexo.anexo_categoria_id` e `anexo.usuario_id` **sem FK**.
+- Colunas adicionadas no fim do arquivo (linhas 295-309): `cliente_identificador.fiscal_cnpj` (VARCHAR(20)), `fiscal_cpf` (VARCHAR(14)), `fiscal_razao_social` (VARCHAR(255)), `fiscal_telefone` (VARCHAR(20)), `fiscal_retem_iss`/`irpj`/`csll`/`pis`/`cofins` e `fiscal_sem_retencao` (BOOLEAN DEFAULT FALSE); `cliente.sem_retencao` (BOOLEAN DEFAULT FALSE). Essas colunas **não existem em `create.sql`**.
 
-**Índices ausentes relevantes** (colunas consultadas sem índice): `waba_message.external_id`, `.contact_id`, `.message_type`, `.sent_at` e GIN em `.metadata`; `diligencia_status.diligencia_id`; `diligencia_comentario.diligencia_id`; `waba_checkin.waba_message_id` (não-unique). Não há UNIQUE em `diligencia.numero_os`, `diligencia.chave`, `correspondente.cpf/oab/email/chave`, `tipos_diligencia.codigo/descricao`, `cliente.chave/cpf_cnpj`, `cliente_identificador (cliente_id, identificador)`, `equipe_membro (equipe_id, pessoa_id)` já é unique, `cliente_bookmark (cliente_id, pessoa_id)` já é unique.
+**Índices ausentes relevantes** (colunas consultadas sem índice): `waba_message.external_id`, `.contact_id`, `.message_type`, `.sent_at` e GIN em `.metadata`; `diligencia_status.diligencia_id`; `diligencia_comentario.diligencia_id`; `waba_checkin.waba_message_id` (não-unique). Não há UNIQUE em `diligencia.numero_os`, `diligencia.chave`, `correspondente.cpf/oab/email/chave`, `tipos_diligencia.codigo/descricao`, `cliente.chave/cpf_cnpj`, `cliente_identificador (cliente_id, identificador)`, `equipe_membro (equipe_id, pessoa_id)` já é unique, `cliente_bookmark (cliente_id, pessoa_id)` já é unique; `cliente_identificador_endereco` não tem índice em `estado_id`/`municipio_id` (só o UNIQUE composto que começa por `cliente_identificador_id`).
 
 ### 9.6 Seeds (`scripts/db/insert.sql`, 504 linhas)
 
@@ -1766,9 +1809,11 @@ O banco **não tem `CREATE TYPE ... AS ENUM`**; os valores são VARCHAR livres, 
 
 ### 9.7 Ordem de aplicação e divergências schema × entidades
 
-- **Ordem comprovada:** nada executa os `.sql` automaticamente. `create.sql` usa `gen_random_uuid()` (linha 5) e `uuid_generate_v4()` (linha 247, tabela `log`) **sem `CREATE EXTENSION`** → em base limpa a criação de `log` falha (exige extensão `uuid-ossp`); `unaccent()` é usado em queries mas a extensão também não é criada em nenhum DDL. `insert.sql:235` insere em **`cliente_escritorio`** (colunas `cliente_id, razao_social, ativo`), tabela que `alter.sql:102-103` renomeia para `cliente_identificador` (`identificador`) → a ordem `create → alter → insert` **falha**; só `create → insert → alter` funciona (não documentado).
+- **Ordem comprovada (quebrada desde `1ec7839`):** nada executa os `.sql` automaticamente. `create.sql` usa `gen_random_uuid()` (linha 5) e `uuid_generate_v4()` (linha 247, tabela `log`) **sem `CREATE EXTENSION`** → em base limpa a criação de `log` falha (exige extensão `uuid-ossp`); `unaccent()` é usado em queries mas a extensão também não é criada em nenhum DDL. Além disso, `create.sql:689-708` cria `cliente_identificador_endereco` com FK para `cliente_identificador`, tabela que só existe depois do rename `cliente_escritorio → cliente_identificador` em `alter.sql:102` → **`create.sql` em base limpa falha em `create.sql:704`** (`relation "cliente_identificador" does not exist`). `insert.sql:235` insere em **`cliente_escritorio`** (colunas `cliente_id, razao_social, ativo`), tabela que `alter.sql:102-103` renomeia → a ordem `create → alter → insert` já falhava; a ordem `create → insert → alter` (a única que funcionava) agora também falha no `create.sql`.
 - **Colunas que existem nas entidades e NÃO são criadas em `create.sql` nem em `alter.sql`** (grep): `diligencia.etiqueta` (só o índice `idx_diligencia_etiqueta` existe em `alter.sql:242`), `diligencia.usuario_id`, `diligencia.usuario_responsavel`, `diligencia.local`, `diligencia.data_inclusao`; `diligencia.fuso_horario` existe no create; etc. O dump SQL está defasado em relação às entidades.
 - **`cliente_identificador` só existe após o rename** (`alter.sql:102-105`); `cliente_escritorio` é a versão antiga.
+- **Colunas só em `alter.sql`:** `cliente_identificador.fiscal_cnpj/fiscal_cpf/fiscal_razao_social/fiscal_telefone/fiscal_retem_iss/fiscal_retem_irpj/fiscal_retem_csll/fiscal_retem_pis/fiscal_retem_cofins/fiscal_sem_retencao` (`alter.sql:296-306`), `cliente.sem_retencao` (`alter.sql:308-309`) e `cliente_identificador.email_notificacao` (`alter.sql:104`) não existem em `create.sql`.
+- **`cliente_identificador_endereco`:** o DDL (`create.sql:689-708`) tem 3 FKs e `UNIQUE (cliente_identificador_id, estado_id, municipio_id)`; a entidade `ClienteIdentificadorEndereco` não declara `@Unique` nem `onDelete`, e o `@OneToMany enderecos` de `ClienteIdentificador` não tem cascade.
 - **`anexo.diligencia_id`** é NOT NULL na entidade (`anexo.entity.ts:40`) e nullable em `create.sql:162`; `anexo_categoria_id` sem FK; `anexo.usuario_id` sem FK.
 - **`diligencia_status.usuario_id`** é `string` (varchar) na entidade e `UUID NOT NULL` + FK no SQL.
 - **`waba_checkin`** tem `created_at`/`updated_at` no DDL (`create.sql:465-466`) e **não** os mapeia na entidade; `@OneToOne` em `waba_message_id` sem UNIQUE no banco.
@@ -1931,58 +1976,62 @@ API em `:5000` (hardcoded), Swagger em `/swagger`, sem prefixo de versão de rot
 2. **`GlobalExceptionFilter` loga `headers` (Authorization) e `body` (senhas, tokens)** no arquivo e na tabela `log` (`metadata` jsonb).
 3. **`/bucket/*` sem `@Roles` e sem autorização por objeto** — qualquer autenticado baixa/apaga qualquer key; `ACL: 'public-read'` em todo upload.
 4. **Token de reset de senha em texto claro** (`password_reset_token`), filtro de expiração "Dummy check" errado (`LessThan(now+24h)`), **login não verifica `is_active`**, sem rate-limit.
-5. **`GET /clientes/:id` para Role.CLIENTE devolve cliente errado** — `id` sobrescrito por `id: In(user.cliente_ids)` no `where` (`cliente.service.ts:133-139`, `161-170`).
+5. **`GET /clientes/:id` para Role.CLIENTE devolve cliente errado** — `id` sobrescrito por `id: In(user.cliente_ids)` no `where` (`cliente.service.ts:134-140`, `163-169`).
 6. **`POST /equipes/:id/membros` ignora o `:id`** e usa `equipe_id` do body (opcional no DTO).
 7. **`GET /configuracao/default/:moduloId` sem `@Roles`**.
 8. **Webhook `/waba/webhook` público sem validação de origem/HMAC** — injeção de mensagens, respostas, etiqueta, `⌛` e spam Discord.
-9. **`preposto`: conflito índice único × regra por `interno`** — `uq_preposto_email_not_blank (email)` nunca removido (`alter.sql:188-190`; `:210` dropa nome do advogado) → e-mail interno/externo falha com 500.
+9. **`preposto`: conflito índice único × regra por `interno`** — `uq_preposto_email_not_blank (email)` nunca removido (`alter.sql:188-190`; `:210` dropa nome do advogado) → e-mail interno/externo falha com 500; `uq_advogado_email_not_blank` (índice, `alter.sql:193-195`) também fica ativo — o `DROP CONSTRAINT` de `alter.sql:202` não remove índice.
 10. **Endpoint external** `/external/diligencia/anexo`: token estático no body comparado com `!==` (sem tempo constante, sem rate-limit, sem escopo, `diligencia_id`/`usuario_id` do corpo).
 11. **Credenciais e PII commitados**: `insert.sql` com hash de `Senha@123`, `docker-compose.yml` root/root123, `update-correspondente-cards.ts` ~187 CPFs/OABs reais, `update-cliente-identificadores.ts` CNPJs/razões/e-mails reais.
+12. **`create.sql` quebra em base limpa** — `cliente_identificador_endereco` (`create.sql:689-708`) tem FK para `cliente_identificador`, tabela que só existe depois do rename `cliente_escritorio → cliente_identificador` (`alter.sql:102`) → `create.sql` falha em `create.sql:704` (`relation "cliente_identificador" does not exist`); as 10 colunas fiscais de `cliente_identificador` e `cliente.sem_retencao` só existem em `alter.sql:295-309`.
 
 ### 16.2 Altos (bugs funcionais comprovados no código)
 
-12. `create` de diligência: `if (status_justificativa === 'cancelada')` em vez de `status === 'cancelada'` (`diligencia.service.ts:110`); `if (status !== null)` sempre verdadeiro (158) → criação sem `status` grava `undefined` e estoura NOT NULL do `diligencia_status`.
-13. `data_conclusao` gravada como **string de locale** (`toLocaleString('en-US', {timeZone:'America/Sao_Paulo'})`, :786) em coluna timestamp.
-14. `update` de diligência sem transação; `guidelines` reescrita mesmo quando o DTO omite; `anexos[].id` permite UPDATE de linha de outra diligência; `bulkEdit` chama `this.update` dentro de transação que não usa.
-15. `bulkDelete` não exclui diligências (só desativa vínculos internos); `bulkEdit` ignora `cancelada`/`notificado` silenciosamente.
-16. `findAll`/`findByHistory`: `parteContraria→parte_autora` e `parteRepresentada→parte_re` (invertido vs Swagger); `statusCounts` antes do filtro de status; `dataInicio/Fim` inválidos → `Error` → 500.
-17. `GET /diligencia/financial-data` com `ParseIntPipe`/`ParseBoolPipe` **sem `optional`** → omitir `page/limit/groupByIdentificadorProprio/onlyCurrentMonth` devolve 400; filtro por `user.cliente_ids` sempre (staff vê vazio).
-18. `findByHistory` sem `orderBy`; `findOne`/`findAll` não carregam `tipoDiligencia`/`usuarioResponsavel` (campos do DTO sempre undefined).
-19. `numero_os` sem lock/unique (`generateNumeroOS` SELECT+insert); bulk soma +25 mágico; `getLastAddedNumeroOs` estoura com tabela vazia.
-20. `correspondente.update` faz `TextUtils.capitalize(nome)` incondicional → PATCH sem nome = 500.
-21. `cliente.update` sem transação (delete físico de endereços/contatos + reinserção); `create` sem unicidade de `chave`/`cpf_cnpj`; `remove` deixa sub-recursos ativos.
-22. `cliente_identificador`: create compara igualdade exata; find usa `LOWER(TRIM())` → duplicatas por caixa.
-23. **`auto-orientacao.findMatch`** sem scoring e com 4 falhas (só instruções nunca casa; fallback genérico silencioso; `includes` literal; desempate por id mais novo); `update` sanitiza `template` mesmo ausente; `POST /match` devolve `{}`; o fluxo `handleAutomateGuidelines` não usa `match` nem template (só existência).
-24. **WABA**: `statusTitle` do escalonamento sempre "Incompleto" (muta `msg.status` antes); `correspondente?.[0]` em `@OneToOne` (branch morto); parsers sim/não divergentes (includes vs igualdade exata); `last_action='orientacoes_nao'` nunca casa com resposta digitada; `WAITING_FOR_ORIENTACOES` inexistente na lista de bloqueio; `municipio` undefined no payload; `toISOString().slice` no HTML virtual (hora UTC); retry de texto é beco sem saída (`metadata.text` não consumido; classifica como CHECKIN); `handleRetryMessages` sem sleep; `saveWabaMessage` engole erro; `getContactId` confia em `sendpulse_contato` por pessoa sem checar telefone; `pessoa.waba_contact_id` write-once; `sendMessage` exige pessoaId; `sendInvalidChoiceMessage` volta status PENDING; `fullCleanupAndRetry` pode violar unique `(bot_id, telefone)`.
-25. **WABA concorrência**: sem transação; dedupe de envio sem lock/unique (crons 30s/10min sobrepostos); fallbacks com dedupe global `metadata @> {"last_incoming_id"}`; `handleWebhook` responde antes de processar; escalonamento ignora quiet hours para virtuais; virtual decide janela pela 1ª diligência do grupo (sem minWindow); `alreadySelected` sempre `[]`.
-26. **SendPulse**: recursão sem limite no toggle do 9º dígito; sem timeout; `applyWabaLimits` faz `GET /whatsapp/templates` a cada envio; `pessoa_id` interno é enviado ao provedor; contratos de falha divergentes (`result:false` vs throw); `syncLocalContact`/`getContact` mutam o remoto; `deleteContact` apaga local mesmo com falha remota.
-27. **E-mail**: fila sem contador de tentativas/backoff (poison message a cada minuto); sem lock (duplicação); `send()` com objeto ignora fila; `renderTemplate` com `replace` sem `/g` para header/footer e `ReadFileSync` por e-mail; template diz "expira em 1 hora" hardcoded; header com URL de bucket de produção.
-28. **`local`**: `unaccent()` usado sem `CREATE EXTENSION` → base nova quebra; `findMunicipioRegiaoByNomeMunicipioCaseInsensitive` não filtra `mr.ativo`; sem validação de UF/código IBGE; `findEstado` carrega todos os municípios (payload grande); `TribunalService.remove` hard delete; unicidade de tribunal só aplicacional (mensagem usa telefone bruto).
-29. **`configuracao`**: `validarCompatibilidadeTipo` compara `character varying` do TypeORM com `'string'` do DTO → 400 garantido; `update` valida chave gerada e grava chave crua; `TOKENS[].exemplo` congelado no boot; `INCREMENTAL` órfão.
-30. **`equipe`**: `findEquipeMembrosByTipoPessoa` sem filtro `ativo`; `findClienteBookmarkedMembrosByDiligenciaAndTipo` sem `bloqueado` e com join duplicado em Correspondente (membros repetidos, sem DISTINCT); `createEquipe` sem transação; `removeEquipe` hard delete; `equipe.pessoa_id` UNIQUE no DDL não declarado na entidade → 500 opaco; recursão latente dos mappers.
-31. **`usuario`**: `create` devolve entidade com hash da senha; `update` muta o DTO; `findAll` aberto a qualquer autenticado (cliente lista todos); `findOneUsuarioBy` não seleciona `is_super_admin`; `Role.USER` como grupo de mapper no create.
-32. **`auth`**: `Role.USER` viola o CHECK do banco → 500 em `register` com role `user`; `register` devolve JWT do usuário criado ao admin; `validateUser` não preenche `name`/`is_super_admin`; sem refresh/revogação; `toAuthResponseDto`/`toUserResponse` mortos.
-33. **`bucket`**: `direct-download` cria S3 inline com `require('aws-sdk')`/`process.env`, sem tratar erro de stream nem sanitizar filename (header injection); upload sem limite de tamanho/tipo; `if (!file) throw new Error` → 500; presign de 7 dias; filename não aplicado ao link; `headObject` dobra latência.
-34. **`diligencia-external`**: `addAnexoExternally` grava `link:''`/`chave:''` e `nome_bucket` sem prefixo → URL nunca persistida.
-35. **`logging`**: transporte DB só `error`, sem retenção; muta objeto de metadata compartilhado; `stack` pode virar literal `'undefined'`; retry linear chamado de exponencial; `console.error` fora do winston.
+13. `create` de diligência: `if (status_justificativa === 'cancelada')` em vez de `status === 'cancelada'` (`diligencia.service.ts:110`); `if (status !== null)` sempre verdadeiro (158) → criação sem `status` grava `undefined` e estoura NOT NULL do `diligencia_status`.
+14. `data_conclusao` gravada como **string de locale** (`toLocaleString('en-US', {timeZone:'America/Sao_Paulo'})`, :820) em coluna timestamp.
+15. `update` de diligência sem transação; `guidelines` reescrita mesmo quando o DTO omite; `anexos[].id` permite UPDATE de linha de outra diligência; `bulkEdit` chama `this.update` dentro de transação que não usa.
+16. `bulkDelete` não exclui diligências (só desativa vínculos internos); `bulkEdit` ignora `cancelada`/`notificado` silenciosamente.
+17. `findAll`/`findByHistory`: `parteContraria→parte_autora` e `parteRepresentada→parte_re` (invertido vs Swagger); `statusCounts` antes do filtro de status; `dataInicio/Fim` inválidos → `Error` → 500.
+18. `GET /diligencia/financial-data` com `ParseIntPipe`/`ParseBoolPipe` **sem `optional`** → omitir `page/limit/groupByIdentificadorProprio/onlyCurrentMonth` devolve 400; filtro por `user.cliente_ids` sempre (staff vê vazio).
+19. `findByHistory` sem `orderBy`; `findOne`/`findAll` não carregam `tipoDiligencia`/`usuarioResponsavel` (campos do DTO sempre undefined).
+20. `numero_os` sem lock/unique (`generateNumeroOS` SELECT+insert); bulk soma +25 mágico; `getLastAddedNumeroOs` estoura com tabela vazia.
+21. `correspondente.update` faz `TextUtils.capitalize(nome)` incondicional → PATCH sem nome = 500.
+22. `cliente.update` sem transação (delete físico de endereços/contatos + reinserção); `create` sem unicidade de `chave`/`cpf_cnpj`; `remove` deixa sub-recursos ativos.
+23. `cliente_identificador`: create compara igualdade exata (sobre o valor trimado); find usa `LOWER(TRIM())` → duplicatas por caixa; sem UNIQUE `(cliente_id, identificador)` no banco.
+24. **`auto-orientacao.findMatch`** sem scoring e com 4 falhas (só instruções nunca casa; fallback genérico silencioso; `includes` literal; desempate por id mais novo); `update` sanitiza `template` mesmo ausente; `POST /match` devolve `{}`; o fluxo `handleAutomateGuidelines` não usa `match` nem template (só existência).
+25. **WABA**: `statusTitle` do escalonamento sempre "Incompleto" (muta `msg.status` antes); `correspondente?.[0]` em `@OneToOne` (branch morto); parsers sim/não divergentes (includes vs igualdade exata); `last_action='orientacoes_nao'` nunca casa com resposta digitada; `WAITING_FOR_ORIENTACOES` inexistente na lista de bloqueio; `municipio` undefined no payload; `toISOString().slice` no HTML virtual (hora UTC); retry de texto é beco sem saída (`metadata.text` não consumido; classifica como CHECKIN); `handleRetryMessages` sem sleep; `saveWabaMessage` engole erro; `getContactId` confia em `sendpulse_contato` por pessoa sem checar telefone; `pessoa.waba_contact_id` write-once; `sendMessage` exige pessoaId; `sendInvalidChoiceMessage` volta status PENDING; `fullCleanupAndRetry` pode violar unique `(bot_id, telefone)`.
+26. **WABA concorrência**: sem transação; dedupe de envio sem lock/unique (crons 30s/10min sobrepostos); fallbacks com dedupe global `metadata @> {"last_incoming_id"}`; `handleWebhook` responde antes de processar; escalonamento ignora quiet hours para virtuais; virtual decide janela pela 1ª diligência do grupo (sem minWindow); `alreadySelected` sempre `[]`.
+27. **SendPulse**: recursão sem limite no toggle do 9º dígito; sem timeout; `applyWabaLimits` faz `GET /whatsapp/templates` a cada envio; `pessoa_id` interno é enviado ao provedor; contratos de falha divergentes (`result:false` vs throw); `syncLocalContact`/`getContact` mutam o remoto; `deleteContact` apaga local mesmo com falha remota.
+28. **E-mail**: fila sem contador de tentativas/backoff (poison message a cada minuto); sem lock (duplicação); `send()` com objeto ignora fila; `renderTemplate` com `replace` sem `/g` para header/footer e `ReadFileSync` por e-mail; template diz "expira em 1 hora" hardcoded; header com URL de bucket de produção.
+29. **`local`**: `unaccent()` usado sem `CREATE EXTENSION` → base nova quebra; `findMunicipioRegiaoByNomeMunicipioCaseInsensitive` não filtra `mr.ativo`; sem validação de UF/código IBGE; `findEstado` carrega todos os municípios (payload grande); `TribunalService.remove` hard delete; unicidade de tribunal só aplicacional (mensagem usa telefone bruto).
+30. **`configuracao`**: `validarCompatibilidadeTipo` compara `character varying` do TypeORM com `'string'` do DTO → 400 garantido; `update` valida chave gerada e grava chave crua; `TOKENS[].exemplo` congelado no boot; `INCREMENTAL` órfão.
+31. **`equipe`**: `findEquipeMembrosByTipoPessoa` sem filtro `ativo`; `findClienteBookmarkedMembrosByDiligenciaAndTipo` sem `bloqueado` e com join duplicado em Correspondente (membros repetidos, sem DISTINCT); `createEquipe` sem transação; `removeEquipe` hard delete; `equipe.pessoa_id` UNIQUE no DDL não declarado na entidade → 500 opaco; recursão latente dos mappers.
+32. **`usuario`**: `create` devolve entidade com hash da senha; `update` muta o DTO; `findAll` aberto a qualquer autenticado (cliente lista todos); `findOneUsuarioBy` não seleciona `is_super_admin`; `Role.USER` como grupo de mapper no create.
+33. **`auth`**: `Role.USER` viola o CHECK do banco → 500 em `register` com role `user`; `register` devolve JWT do usuário criado ao admin; `validateUser` não preenche `name`/`is_super_admin`; sem refresh/revogação; `toAuthResponseDto`/`toUserResponse` mortos.
+34. **`bucket`**: `direct-download` cria S3 inline com `require('aws-sdk')`/`process.env`, sem tratar erro de stream nem sanitizar filename (header injection); upload sem limite de tamanho/tipo; `if (!file) throw new Error` → 500; presign de 7 dias; filename não aplicado ao link; `headObject` dobra latência.
+35. **`diligencia-external`**: `addAnexoExternally` grava `link:''`/`chave:''` e `nome_bucket` sem prefixo → URL nunca persistida.
+36. **`logging`**: transporte DB só `error`, sem retenção; muta objeto de metadata compartilhado; `stack` pode virar literal `'undefined'`; retry linear chamado de exponencial; `console.error` fora do winston.
+37. **Filtros de faturamento (`faturamentoCliente` / `faturamentoIdentificadorProprio`)**: enviados juntos, os `AND`s são contraditórios (lista sempre vazia) e não há validação de exclusividade; o `LEFT JOIN` compara `ci.identificador = d.identificador_proprio` com igualdade exata (sem `LOWER/TRIM`) — identificador gravado com caixa diferente do valor da diligência não casa no filtro, embora o bulk-create valide com `LOWER(TRIM())`; `cliente_identificador` não tem UNIQUE `(cliente_id, identificador)` → duplicatas ativas multiplicam linhas da diligência no join (paginação/total inflados); `fiscal_cnpj`/`fiscal_cpf` com `IS NOT NULL` aceitam string vazia como 'preenchido'; `fiscal_sem_retencao`/`fiscal_retem_*` são ignorados pelo filtro.
+38. **`createClienteIdentificador`**: sem transação (identificador e endereços em dois `save`; falha nos endereços deixa identificador sem endereços); `enderecos` vão ao repositório via spread sem validação em runtime (`ValidationPipe` ausente; `@ValidateNested`/`@Type` inertes) → campos NOT NULL ausentes → 500; `ClienteIdentificadorMapper` reusa `ClienteEnderecoMapper` via `as any` — no POST as relations `municipio`/`estado` não são carregadas (`municipio_nome`/`estado_nome`/`estado_uf` saem `undefined`) e `cliente_id` sai `undefined` (a entidade filha não tem `cliente_id`); não há rota de update/delete para endereços do identificador; `deleteClienteIdentificador` não desativa os endereços.
 
 ### 16.3 Médios / dívida técnica
 
-36. `Role.USER` nunca usado em `@Roles`; `is_super_admin` nunca setado; permissões só por rota, sem ABAC/escopo fino.
-37. `ClienteRequiredGuard` só checa `params.clienteId` — não `query`/`body`/`:id`.
-38. Rotas de leitura abertas a qualquer autenticado em `usuario`, `cliente` (list/bookmarks/identificadores...), `tipo-audiencia`, `tipo-diligencia`, `locais`, `bucket`, `configuracao/default` — decisão implícita (matriz §6.11).
-39. Contratos de resposta inconsistentes: entidade crua vs DTO com redação por grupo (`create` x `GET`); Swagger errado em `GET /clientes/:clienteId/contratos` (tipo de lista errado, "Listrar").
-40. Código morto: `UpdateClienteEmailDto`, `findOneClienteBookmarkOrFail`, `ClienteMapper.toResponseList`, `excludeInternalFields`, `wabaService` injetado sem uso, `findOneBy` do advogado, `UpdateEquipeDto`, `findOneEquipeMembroOrFail`, `findByChave`, `findMunicipioByNome`, `updateNullEmails`, `findOneByEmail`, `findOneByCliente`, `toAuthResponseDto`, `AuthMapper.toUserResponse`, `CreatePessoaDto`, `deleteLocalContact`, `getTemplates`, `handlePendingResend` (cron comentado), ramos `else` inalcançáveis no `sendCheckIn`/`sendCheckInCorrespondente`, `DateTime` de `devicefarm`, DTOs de sendpulse não usados, `ejs` não usado, `playwright`/`mongoose` fantasmas. `test:processExcelFile` aponta para arquivo inexistente.
-41. Duplicação: `findAll`/`findByHistory` (~150 linhas), `waba.service` 4.092 linhas com funções de 800/315/230 linhas, inúmeros blocos copy-paste (listas interativas ×3, checagens de invalid ×5, extração de externalId ×8, formatação de data ×3, telefone de suporte em 4 grafias, cores hardcoded ×9, `LIKE 'Audiência%'` ×4).
-42. N+1: `validateExcelFile`/bulk (uma query por linha + `diligenciaService.create` com `findOne` de 8 relations); `updatePrepostos/updateAdvogados` em loop; `mail.sen` re-busca registro.
-43. SQL: `${field}` interpolado em `TextUtils.addAccentInsensitiveCondition`; `REGEXP_REPLACE` sem índice nos scripts; `getStatusCounts` mexe em `expressionMap` interno do TypeORM; `distinctOn` sem orderBy.
-44. DTOs com `@IsDecimal()` em campos `number` (`create-cliente-contrato.dto.ts`, `create-diligencia.dto.ts`); `@IsNotEmpty()` em numéricos; `enum` em `@Column({type:'varchar'})` inócuo; `length: '255'` string em `auto-orientacao`.
-45. `tsconfig` sem strict; ESLint×Prettier contraditórios; código com `any`/`as any`/`@ts-ignore`.
-46. Logs: `logging: true` do TypeORM em produção; logs de debug com corpos completos (PII) no WABA; ausência de correlação/requestId.
-47. `Dockerfile` com Chromium inútil; `docker-compose` com `DATABASE_URL` não lido e bind mount que sobrescreve `dist/`; `npm ci --only=production` deprecado.
-48. Zero testes; e2e quebrado; `npm test` sem arquivos.
-49. `README` desatualizado (clone de terceiro, `.env`, compose).
-50. Sem versionamento de schema (migrations): `create.sql` + `alter.sql` manuais, com dumps defasados em relação às entidades (`etiqueta`, `usuario_id`, `usuario_responsavel`, `local`, `data_inclusao` etc. ausentes dos scripts) e ordem de aplicação contraintuitiva.
+39. `Role.USER` nunca usado em `@Roles`; `is_super_admin` nunca setado; permissões só por rota, sem ABAC/escopo fino.
+40. `ClienteRequiredGuard` só checa `params.clienteId` — não `query`/`body`/`:id`.
+41. Rotas de leitura abertas a qualquer autenticado em `usuario`, `cliente` (list/bookmarks/identificadores...), `tipo-audiencia`, `tipo-diligencia`, `locais`, `bucket`, `configuracao/default` — decisão implícita (matriz §6.11).
+42. Contratos de resposta inconsistentes: entidade crua vs DTO com redação por grupo (`create` x `GET`); Swagger errado em `GET /clientes/:clienteId/contratos` (tipo de lista errado, "Listrar").
+43. Código morto: `UpdateClienteEmailDto`, `findOneClienteBookmarkOrFail`, `ClienteMapper.toResponseList`, `excludeInternalFields`, `wabaService` injetado sem uso, `findOneBy` do advogado, `UpdateEquipeDto`, `findOneEquipeMembroOrFail`, `findByChave`, `findMunicipioByNome`, `updateNullEmails`, `findOneByEmail`, `findOneByCliente`, `toAuthResponseDto`, `AuthMapper.toUserResponse`, `CreatePessoaDto`, `deleteLocalContact`, `getTemplates`, `handlePendingResend` (cron comentado), ramos `else` inalcançáveis no `sendCheckIn`/`sendCheckInCorrespondente`, `DateTime` de `devicefarm`, DTOs de sendpulse não usados, `ejs` não usado, `playwright`/`mongoose` fantasmas. `test:processExcelFile` aponta para arquivo inexistente.
+44. Duplicação: `findAll`/`findByHistory` (~150 linhas), `waba.service` 4.092 linhas com funções de 800/315/230 linhas, inúmeros blocos copy-paste (listas interativas ×3, checagens de invalid ×5, extração de externalId ×8, formatação de data ×3, telefone de suporte em 4 grafias, cores hardcoded ×9, `LIKE 'Audiência%'` ×4).
+45. N+1: `validateExcelFile`/bulk (uma query por linha + `diligenciaService.create` com `findOne` de 8 relations); `updatePrepostos/updateAdvogados` em loop; `mail.sen` re-busca registro.
+46. SQL: `${field}` interpolado em `TextUtils.addAccentInsensitiveCondition`; `REGEXP_REPLACE` sem índice nos scripts; `getStatusCounts` mexe em `expressionMap` interno do TypeORM; `distinctOn` sem orderBy.
+47. DTOs com `@IsDecimal()` em campos `number` (`create-cliente-contrato.dto.ts`, `create-diligencia.dto.ts`); `@IsNotEmpty()` em numéricos; `enum` em `@Column({type:'varchar'})` inócuo; `length: '255'` string em `auto-orientacao`.
+48. `tsconfig` sem strict; ESLint×Prettier contraditórios; código com `any`/`as any`/`@ts-ignore`.
+49. Logs: `logging: true` do TypeORM em produção; logs de debug com corpos completos (PII) no WABA; ausência de correlação/requestId.
+50. `Dockerfile` com Chromium inútil; `docker-compose` com `DATABASE_URL` não lido e bind mount que sobrescreve `dist/`; `npm ci --only=production` deprecado.
+51. Zero testes; e2e quebrado; `npm test` sem arquivos.
+52. `README` desatualizado (clone de terceiro, `.env`, compose).
+53. Sem versionamento de schema (migrations): `create.sql` + `alter.sql` manuais, com dumps defasados em relação às entidades (`etiqueta`, `usuario_id`, `usuario_responsavel`, `local`, `data_inclusao` etc. ausentes dos scripts) e ordem de aplicação contraintuitiva.
+54. `cliente.sem_retencao`, `cliente_identificador.fiscal_sem_retencao` e `fiscal_retem_iss/irpj/csll/pis/cofins` são write-only (só entidade/DTO/mapper; nenhum código lê); `ClienteIdentificadorEndereco` não declara `@Unique` apesar do UNIQUE `(cliente_identificador_id, estado_id, municipio_id)` do DDL, nem `onDelete`, e o `@OneToMany enderecos` de `ClienteIdentificador` não tem cascade; `cliente_identificador_endereco` não tem índice em `estado_id`/`municipio_id`.
 
 ---
 
@@ -1993,26 +2042,26 @@ API em `:5000` (hardcoded), Swagger em `/swagger`, sem prefixo de versão de rot
 | Diretório `src/modules/<x>` | Arquivos `.ts` | Destaques |
 |---|---|---|
 | `advogado` | 8 | controller/service/module + 3 DTOs + entity + mapper |
-| `auth` | 16 | controller/service/module + 6 DTOs + 3 guards + 3 decorators + enum + mapper + strategy |
-| `auto-orientacao` | 8 | controller/service/module + 4 DTOs + entity + mapper |
-| `bucket` | 5 | controller/service/module + 3 DTOs |
-| `cliente` | 38 | controller/service/module + 16 DTOs + 7 entities + 7 mappers |
+| `auth` | 18 | controller/service/module + 6 DTOs + 3 guards + 3 decorators + enum + mapper + strategy |
+| `auto-orientacao` | 9 | controller/service/module + 4 DTOs + entity + mapper |
+| `bucket` | 6 | controller/service/module + 3 DTOs |
+| `cliente` | 36 | controller/service/module + 18 DTOs + 8 entities + 7 mappers |
 | `configuracao` | 10 | controller/service/module + decorator + 3 DTOs + entity + enum + mapper |
-| `correspondente` | 9 | controller/service/module + 5 DTOs + 2 entities + mapper |
-| `correspondente-feedback` | 7 | controller/service/module + 3 DTOs + entity + mapper |
-| `diligencia` | 37 | 3 controllers + 2 services + 14 DTOs + 7 entities + enum + 5 mappers + module |
+| `correspondente` | 11 | controller/service/module + 5 DTOs + 2 entities + mapper |
+| `correspondente-feedback` | 8 | controller/service/module + 3 DTOs + entity + mapper |
+| `diligencia` | 32 | 3 controllers + 2 services + 13 DTOs + 7 entities + enum + 5 mappers + module |
 | `diligencia-bulk-create` | 6 | controller/service/module + dto + entity + exception |
-| `equipe` | 13 | controller/service/module + 6 DTOs + 2 entities + 2 mappers |
+| `equipe` | 14 | controller/service/module + 6 DTOs + 2 entities + 2 mappers |
 | `integrations/sendpulse` | 10 | service/module + 5 DTOs + 2 entities + enum |
-| `local` | 18 | 2 controllers + 2 services + module + 11 DTOs + 4 entities + mapper |
+| `local` | 21 | 2 controllers + 2 services + module + 11 DTOs + 4 entities + mapper |
 | `logging` | 3 | module + entity + transport |
 | `mail` | 4 (+3 html) | module + service + dto + entity + templates |
-| `pessoa` | 8 | service/module + 3 DTOs + 2 entities + enum + mapper |
-| `preposto` | 7 | controller/service/module + 3 DTOs + entity + mapper |
-| `tipo-audiencia` | 7 | controller/service/module + 3 DTOs + entity + mapper |
-| `tipo-diligencia` | 10 | controller/service/module + 6 DTOs + 2 entities + 2 mappers |
-| `usuario` | 7 | controller/service/module + 3 DTOs + entity + mapper |
-| `waba` | 8 | controller/service/module + dto + 3 entities + 3 enums |
+| `pessoa` | 9 | service/module + 3 DTOs + 2 entities + enum + mapper |
+| `preposto` | 8 | controller/service/module + 3 DTOs + entity + mapper |
+| `tipo-audiencia` | 8 | controller/service/module + 3 DTOs + entity + mapper |
+| `tipo-diligencia` | 13 | controller/service/module + 6 DTOs + 2 entities + 2 mappers |
+| `usuario` | 8 | controller/service/module + 3 DTOs + entity + mapper |
+| `waba` | 10 | controller/service/module + dto + 3 entities + 3 enums |
 
 (Fora dos módulos: `main.ts`, `app.module.ts`, `config/logger.config.ts`, `filters/http-exception.filter.ts`, `utils/` ×7, `src/docker-compose.yml`.)
 
@@ -2038,13 +2087,20 @@ API em `:5000` (hardcoded), Swagger em `/swagger`, sem prefixo de versão de rot
 ### Apêndice C — Endpoints por perfil (resumo de acesso)
 
 - **Públicos (sem JWT)**: `POST /auth/login`, `POST /auth/request-password-change`, `POST /auth/reset-password`, `POST /waba/webhook` (`@Public()`), `POST /external/diligencia/anexo` (token estático).
-- **Qualquer autenticado (sem `@Roles`, papel `cliente`/`user` incluídos)**: `GET /clientes`, `GET /clientes/:id`, `GET /clientes/:clienteId/contratos[/:id]`, `GET/POST/... /clientes/:clienteId/bookmarks`, `POST/GET/DELETE /clientes/.../identificadores`, `GET /diligencia`, `GET /diligencia/:id`, `GET /diligencia/painel`, `GET /diligencia/history`, `GET /usuarios`, `GET /tipo-audiencia...`, `GET /tipos-diligencia...`, `GET /locais/...`, `GET/POST/DELETE /bucket/*`, `GET /configuracao/default/:moduloId`.
+- **Qualquer autenticado (sem `@Roles`, papel `cliente`/`user` incluídos)**: `GET /clientes`, `GET /clientes/:id`, `GET /clientes/:clienteId/contratos[/:id]`, `GET/POST/... /clientes/:clienteId/bookmarks`, `POST/GET /clientes/:clienteId/identificadores`, `GET /diligencia`, `GET /diligencia/:id`, `GET /diligencia/painel`, `GET /diligencia/history`, `GET /usuarios`, `GET /tipo-audiencia...`, `GET /tipos-diligencia...`, `GET /locais/...`, `GET/POST/DELETE /bucket/*`, `GET /configuracao/default/:moduloId`.
 - **CLIENTE com filtro por `cliente_ids`**: todas as consultas de `diligencia`, `clientes`, `financial-data`; criação de diligência com `cliente_id` forçado se omitido.
 - **ADMIN/OPERADOR**: quase todo o CRUD operacional (advogados, prepostos, correspondentes, equipes, locais regiões, tribunais, auto-orientações, feedbacks, contratos, bulk).
-- **ADMIN apenas**: usuários, configurações, anexo-categoria (write), tipo-audiencia/tipo-diligencia (write), delete de mestres, cancelamento de diligência.
+- **ADMIN apenas**: usuários, configurações, anexo-categoria (write), tipo-audiencia/tipo-diligencia (write), `DELETE /clientes/identificadores/:id`, delete de mestres, cancelamento de diligência.
 
 ### Apêndice D — Chaves estrangeiras sem enforcement (resumo)
 
-`diligencia.usuario_id`, `diligencia.usuario_responsavel`, `diligencia.etiqueta` etc. não têm FK no SQL; `anexo.anexo_categoria_id`; `anexo.usuario_id`; `cliente_identificador.cliente_id` (FK existe via tabela antiga? `fk_cliente_escritorio_cliente` segue após rename); `auto_orientacao.cliente_id` tem FK; `correspondente_comarca.correspondente_id` FK; `correspondente_feedback.*` FK; `waba_*` FK; `equipe.pessoa_id` FK (UNIQUE); `equipe_membro` FK; `cliente_contrato` FK; `cliente_bookmark` FKs.
+`diligencia.usuario_id`, `diligencia.usuario_responsavel`, `diligencia.etiqueta` etc. não têm FK no SQL; `anexo.anexo_categoria_id`; `anexo.usuario_id`; `cliente_identificador.cliente_id` (tem FK `fk_cliente_escritorio_cliente`, criada em `create.sql:282`, mantida após o rename); `auto_orientacao.cliente_id` tem FK; `correspondente_comarca.correspondente_id` FK; `correspondente_feedback.*` FK; `waba_*` FK; `equipe.pessoa_id` FK (UNIQUE); `equipe_membro` FK; `cliente_contrato` FK; `cliente_bookmark` FKs.
+
+### Apêndice E — Histórico de revisões deste documento
+
+| Versão | Data | Commit analisado | O que mudou |
+|---|---|---|---|
+| 1 | 2026-12-16 | `4879587` | Análise inicial |
+| 2 | 2026-12-19 | `5a827c4` | Revisão após `git pull` (PRs #235–#238): dados fiscais e endereços do `cliente_identificador` (nova tabela `cliente_identificador_endereco`, 44 tabelas), filtros `faturamentoCliente`/`faturamentoIdentificadorProprio` em `findAll`/`findByHistory` (24 params), flags `cliente.sem_retencao` e `cliente_identificador.fiscal_sem_retencao`, `DELETE /clientes/identificadores/:id` restrito a ADMIN; contagens, árvore, inventário de rotas, schema (§9), achados (§16) e apêndices atualizados |
 
 *Fim do documento.*
