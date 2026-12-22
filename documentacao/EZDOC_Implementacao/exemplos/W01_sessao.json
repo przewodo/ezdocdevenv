@@ -7,7 +7,7 @@
   },
   "request": {
     "method": "GET",
-    "url": "URLROOT/v1/auth/web/session",
+    "url": "URLROOT/app-api/v1/auth/web/session",
     "headers": {
       "X-Request-Id": "698dd19f-c51e-53d1-8438-44b7ed73fa61",
       "X-App-Platform": "WEB",

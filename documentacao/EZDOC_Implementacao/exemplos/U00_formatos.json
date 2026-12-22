@@ -7,7 +7,7 @@
   },
   "request": {
     "method": "GET",
-    "url": "URLROOT/v1/files/policy?purpose=MINUTES&targetId=13",
+    "url": "URLROOT/app-api/v1/files/policy?purpose=MINUTES&targetId=13",
     "headers": {
       "X-Request-Id": "3f5d7189-c569-59a9-ad4d-90ad6216a735",
       "X-App-Platform": "ANDROID",

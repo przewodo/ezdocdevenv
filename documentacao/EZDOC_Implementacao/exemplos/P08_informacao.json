@@ -8,7 +8,7 @@
   },
   "request": {
     "method": "POST",
-    "url": "URLROOT/v1/people/26/requests/5/responses",
+    "url": "URLROOT/app-api/v1/people/26/requests/5/responses",
     "headers": {
       "X-Request-Id": "57a822a5-f8b9-501f-927a-2a860587d711",
       "X-App-Platform": "ANDROID",

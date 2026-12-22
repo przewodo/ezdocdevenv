@@ -7,7 +7,7 @@
   },
   "request": {
     "method": "POST",
-    "url": "URLROOT/v1/auth/login",
+    "url": "URLROOT/app-api/v1/auth/login",
     "headers": {
       "X-Request-Id": "758a6c37-9e3b-596a-8021-840762a66733",
       "X-App-Platform": "ANDROID",

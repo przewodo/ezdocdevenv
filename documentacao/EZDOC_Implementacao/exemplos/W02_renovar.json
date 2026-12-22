@@ -7,7 +7,7 @@
   },
   "request": {
     "method": "POST",
-    "url": "URLROOT/v1/auth/web/renew",
+    "url": "URLROOT/app-api/v1/auth/web/renew",
     "headers": {
       "X-Request-Id": "7a46e207-587f-57c3-aae0-280a6893f630",
       "X-App-Platform": "WEB",

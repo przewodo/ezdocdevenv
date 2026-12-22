@@ -92,6 +92,7 @@ Os códigos HTTP de erro aparecem em cada operação; o corpo segue este modelo 
 | V01 | GET | `URLROOT/app-api/v1/app/version` | 1 | Boot do app / `VersionGate` (`shell/VersionRules.kt`, T01–T02) antes de qualquer tela; chamada por `GET /app/version`. | Verificar se a versão instalada é compatível antes de liberar login/Shell. Deve devolver `VersionPolicy` com a versão/build exigidos, URL de atualização e política; divergência/política ausente/indisponível bloqueia a tela (T02). |
 | V02 | GET | `URLROOT/app-api/v1/app/config` | 1 | Carregada por `HomeController`, `AgendaController`, `EventDetailController`, `CheckInController`, `CoverageStatusController`, `LocationCheckController`, `ChatThreadsController`, `ConversationController`, `DeliverySettingsController`, `InboxController`, `OfferDetailController`, `OffersController`, `PaymentDetailController`, `MinutesReceiptController`, `SubmitMinutesController`, `ProfileController`, `AttendanceBoardController`, `TeamEditorController` (config global do app). | Obter parâmetros e flags do servidor (prazos, janela de oferta, GPS/chat habilitados, raio, formatos, fuso). Deve devolver `Config`; o app usa esses valores para regras de tempo, limites e funcionalidades. |
 | V03 | GET | `URLROOT/app-api/v1/sync` | 1 | `ConversationScreen` (sincronização de mensagens) e fluxo de sync global; cursor por usuário. | Buscar alterações autorizadas desde o último cursor (invalidação de caches e eventos de cobertura). Deve devolver `Sync` com cursor, áreas invalidadas e `serverTime`; 410 CURSOR_EXPIRED exige recarregar base. |
+| A10 | POST | `URLROOT/app-api/v1/auth/register` | 1 | — | Cadastrar conta do app (aguardando aprovação) |
 | A01 | POST | `URLROOT/app-api/v1/auth/login` | 1 | Tela de login `LoginController` (CPF/senha, T04); usado também ao retornar de logout/DeviceUnlock. | Autenticar com CPF e senha e descobrir o estado da conta. Deve devolver `LoginResult`: AUTHORIZED com sessão; FIRST_ACCESS com token restrito; SUPPLEMENT/PENDING/REJECTED/SUSPENDED com motivo/pedido (telas T05/T08). |
 | A02 | POST | `URLROOT/app-api/v1/auth/refresh` | 1 | Renovação de sessão no cliente HTTP (interceptor de auth) — previsto no contrato; o mock atual não chama esta rota diretamente. | Rotacionar access/refresh token de uma sessão nativa sem pedir login novamente. Deve devolver `NativeSession` com novo accessToken/refreshToken; falha derruba a sessão para login. |
 | A03 | POST | `URLROOT/app-api/v1/auth/first-password` | 1 | Tela `FirstPasswordScreen` / `FirstPasswordController` (T05, Pedro). | Substituir a senha inicial no primeiro acesso e obter a sessão definitiva. Deve devolver `Session` (NativeSession no app) e liberar a Shell; senha fraca/expirada retorna erro. |
@@ -373,6 +374,80 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 | `coverageWatches[].dueAt` | `string(date-time)` | sim | Data/hora de vencimento/prazo. |
 
 **Erros previstos:** 400 Parâmetros ou sintaxe inválidos; 401 Credencial ausente, inválida ou expirada; 403 Ação não autorizada; 409 Conflito de estado ou versão do aplicativo; 410 Prazo ou cursor expirado; 422 Regra de negócio ou campo inválido; 429 Aguarde antes de repetir; 500 Erro interno; 503 Serviço temporariamente indisponível. O corpo de erro segue `Problem` (§0.3).
+
+---
+
+### A10 · `POST URLROOT/app-api/v1/auth/register` — Cadastrar conta do app (aguardando aprovação)
+
+- **Fase:** 1 · **Escopo:** `P` · **Tags:** Shell e sessão
+- **Segurança:** pública (`security: []` — sem sessão)
+- **Onde é usado no app:**
+- **Para que serve / o que deve devolver:**
+- **Regra/contrato (OpenAPI):** Cria a conta do app com status PENDING (aguardando aprovação da EZ-Doc) e devolve 201 {"outcome":"PENDING"}, sem sessão. CPF inválido -> 422 INVALID_CPF; conta já existente para o CPF -> 409 CPF_ALREADY_REGISTERED. Regra de vínculo: busca correspondente com o mesmo CPF (somente dígitos) e ativo=true; se houver mais de um usa o menor id e atualiza nome/email/telefone/oab com os dados do cadastro; se não houver correspondente ativo, cria pessoa (CORRESPONDENTE) e correspondente novo (ativo=true). Nome normalizado em Title Case (partículas de/da/do/das/dos/e minúsculas); OAB gravada em maiúsculas; telefone/CPF gravados formatados no correspondente. Enquanto PENDING, o login devolve {outcome:PENDING} sem sessão.
+
+**Parâmetros (path/query/header específicos):**
+
+| Nome | Onde | Obrigatório | Tipo/valores | Descrição |
+|---|---|---|---|---|
+| `Idempotency-Key` | header | sim | `string(uuid)` | Reutilizar para a mesma intenção após falha de transporte. |
+
+_Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`, `X-App-Version`, `X-App-Build`, `X-Request-Id`._
+
+**Payload JSON (request body):**
+
+- Schema: `Register` · exemplo ilustrativo gerado do schema
+
+```json
+{
+  "name": "string",
+  "cpf": "string",
+  "email": "contato@example.com",
+  "phone": "string",
+  "oab": "string",
+  "password": "string"
+}
+```
+
+**Campos do payload:**
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `name` | `string` | sim | Nome completo/nome do objeto. |
+| `cpf` | `string` | sim | CPF da pessoa (11 dígitos, sem máscara, quando enviado em payload). |
+| `email` | `string(email)` | sim | Endereço de e-mail. |
+| `phone` | `string` | sim | Número de telefone. |
+| `oab` | `string` | sim | Número da OAB (com UF), quando aplicável. |
+| `password` | `string` | sim | Senha atual do usuário. |
+
+**Respostas:**
+
+| HTTP | Descrição | Corpo |
+|---|---|---|
+| 201 | Cadastro criado aguardando aprovação | `RegisterResult` |
+| 400 | Parâmetros ou sintaxe inválidos | `Problem` (`application/problem+json`) |
+| 409 | Conflito de estado ou versão do aplicativo | `Problem` (`application/problem+json`) |
+| 422 | Regra de negócio ou campo inválido | `Problem` (`application/problem+json`) |
+| 429 | Aguarde antes de repetir | `Problem` (`application/problem+json`) |
+| 500 | Erro interno | `Problem` (`application/problem+json`) |
+| 503 | Serviço temporariamente indisponível | `Problem` (`application/problem+json`) |
+
+**Retorno JSON — HTTP 201 (`RegisterResult`):**
+
+- Exemplo: ilustrativo gerado do schema
+
+```json
+{
+  "outcome": "PENDING"
+}
+```
+
+**Campos do retorno:**
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `outcome` | `string enum[PENDING]` | sim | Resultado do login (AUTHORIZED, FIRST_ACCESS, SUPPLEMENT, PENDING, REJECTED, SUSPENDED). |
+
+**Erros previstos:** 400 Parâmetros ou sintaxe inválidos; 409 Conflito de estado ou versão do aplicativo; 422 Regra de negócio ou campo inválido; 429 Aguarde antes de repetir; 500 Erro interno; 503 Serviço temporariamente indisponível. O corpo de erro segue `Problem` (§0.3).
 
 ---
 

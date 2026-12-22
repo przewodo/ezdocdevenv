@@ -4,7 +4,7 @@ import re, json, yaml
 from jsonschema import Draft202012Validator
 p=Path(__file__).resolve().parent
 api=yaml.safe_load((p/'openapi.yaml').read_text(encoding='utf-8'))
-if api['openapi']!='3.1.0' or api['servers'][0]['url']!='/v1':
+if api['openapi']!='3.1.0' or api['servers'][0]['url']!='/app-api/v1':
     raise ValueError('Versão ou prefixo divergente')
 def verify(node):
     if isinstance(node,list):

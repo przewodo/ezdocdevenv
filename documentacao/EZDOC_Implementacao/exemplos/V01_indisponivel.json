@@ -8,7 +8,7 @@
   },
   "request": {
     "method": "GET",
-    "url": "URLROOT/v1/app/version?platform=ANDROID&channel=TEST",
+    "url": "URLROOT/app-api/v1/app/version?platform=ANDROID&channel=TEST",
     "headers": {
       "X-Request-Id": "bf50bb13-cd88-53b0-803c-c1f4055a68f2"
     }

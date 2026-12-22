@@ -7,7 +7,7 @@
   },
   "request": {
     "method": "POST",
-    "url": "URLROOT/v1/chat/threads/22/messages",
+    "url": "URLROOT/app-api/v1/chat/threads/22/messages",
     "headers": {
       "X-Request-Id": "32f9b825-b868-53ae-af43-8de837356d58",
       "X-App-Platform": "ANDROID",

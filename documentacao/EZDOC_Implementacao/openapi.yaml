@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: EZ-Doc | Android, iOS e Web
   version: 0.1.0
-  description: Proposta de contrato do aplicativo com base na V4. O endereço relativo /v1 representa URLROOT/v1. As operações
+  description: Proposta de contrato do aplicativo com base na V4. O endereço relativo /app-api/v1 representa URLROOT/app-api/v1. As operações
     com x-phase 2 só serão habilitadas na segunda fase.
 servers:
 - url: /app-api/v1
@@ -223,6 +223,100 @@ paths:
           $ref: '#/components/responses/erro409'
         '410':
           $ref: '#/components/responses/erro410'
+        '422':
+          $ref: '#/components/responses/erro422'
+        '429':
+          $ref: '#/components/responses/erro429'
+        '500':
+          $ref: '#/components/responses/erro500'
+        '503':
+          $ref: '#/components/responses/erro503'
+  /auth/register:
+    post:
+      operationId: A10
+      summary: Cadastrar conta do app (aguardando aprovação)
+      tags:
+        - Shell e sessão
+      x-phase: 1
+      x-scope: P
+      security: []
+      description: >-
+        Cria a conta do app com status PENDING (aguardando aprovação da EZ-Doc) e devolve 201 {"outcome":"PENDING"}, sem sessão.
+        CPF inválido -> 422 INVALID_CPF; conta já existente para o CPF -> 409 CPF_ALREADY_REGISTERED. Regra de vínculo: busca
+        correspondente com o mesmo CPF (somente dígitos) e ativo=true; se houver mais de um usa o menor id e atualiza
+        nome/email/telefone/oab com os dados do cadastro; se não houver correspondente ativo, cria pessoa (CORRESPONDENTE) e
+        correspondente novo (ativo=true). Nome normalizado em Title Case (partículas de/da/do/das/dos/e minúsculas); OAB
+        gravada em maiúsculas; telefone/CPF gravados formatados no correspondente. Enquanto PENDING, o login devolve
+        {outcome:PENDING} sem sessão.
+      parameters:
+        - name: X-App-Platform
+          in: header
+          required: true
+          schema:
+            $ref: '#/components/schemas/Platform'
+        - name: X-App-Channel
+          in: header
+          required: true
+          schema:
+            $ref: '#/components/schemas/Channel'
+        - name: X-App-Version
+          in: header
+          required: true
+          schema:
+            type: string
+            minLength: 1
+        - name: X-App-Build
+          in: header
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - name: X-Request-Id
+          in: header
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            format: uuid
+          description: Um valor novo por tentativa de transporte.
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            format: uuid
+          description: Reutilizar para a mesma intenção após falha de transporte.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+      responses:
+        '201':
+          description: Cadastro criado aguardando aprovação
+          headers:
+            X-Request-Id:
+              schema:
+                type: string
+                minLength: 1
+                format: uuid
+              description: Correlação da tentativa.
+            Cache-Control:
+              schema:
+                type: string
+                minLength: 1
+              description: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegisterResult'
+        '400':
+          $ref: '#/components/responses/erro400'
+        '409':
+          $ref: '#/components/responses/erro409'
         '422':
           $ref: '#/components/responses/erro422'
         '429':
@@ -6712,6 +6806,49 @@ components:
       - id
       - name
       description: Projeção contextual. Ocultar documentos e dados de contato sem autorização.
+    Register:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        cpf:
+          type: string
+          pattern: '^[0-9]{11}$'
+        email:
+          type: string
+          format: email
+          maxLength: 120
+        phone:
+          type: string
+          pattern: '^[1-9][0-9]{9,10}$'
+        oab:
+          type: string
+          minLength: 1
+          maxLength: 20
+        password:
+          type: string
+          minLength: 8
+          writeOnly: true
+      required:
+        - name
+        - cpf
+        - email
+        - phone
+        - oab
+        - password
+    RegisterResult:
+      type: object
+      additionalProperties: false
+      properties:
+        outcome:
+          type: string
+          enum:
+            - PENDING
+      required:
+        - outcome
     Self:
       type: object
       additionalProperties: false

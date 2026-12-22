@@ -7,7 +7,7 @@
   },
   "request": {
     "method": "POST",
-    "url": "URLROOT/v1/finance/mail",
+    "url": "URLROOT/app-api/v1/finance/mail",
     "headers": {
       "X-Request-Id": "790f940f-c1f1-53e0-ac18-18fa7f1c7da2",
       "X-App-Platform": "ANDROID",

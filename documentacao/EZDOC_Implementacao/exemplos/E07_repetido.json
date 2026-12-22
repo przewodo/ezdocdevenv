@@ -7,7 +7,7 @@
   },
   "request": {
     "method": "POST",
-    "url": "URLROOT/v1/events/13/check-ins",
+    "url": "URLROOT/app-api/v1/events/13/check-ins",
     "headers": {
       "X-Request-Id": "cee75458-83fb-5f49-a43e-463e4cf88f88",
       "X-App-Platform": "ANDROID",

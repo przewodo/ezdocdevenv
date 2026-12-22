@@ -7,7 +7,7 @@
   },
   "request": {
     "method": "POST",
-    "url": "URLROOT/v1/events/13/coverage-alerts",
+    "url": "URLROOT/app-api/v1/events/13/coverage-alerts",
     "headers": {
       "X-Request-Id": "9f0cb92c-484f-5a9b-8ddf-9b0cc5bd6173",
       "X-App-Platform": "ANDROID",

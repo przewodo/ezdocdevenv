@@ -9,7 +9,7 @@
   },
   "request": {
     "method": "PUT",
-    "url": "URLROOT/v1/events/19/team",
+    "url": "URLROOT/app-api/v1/events/19/team",
     "headers": {
       "X-Request-Id": "404ad6e0-23c8-5e0b-87d0-b31bde5b7563",
       "X-App-Platform": "ANDROID",
