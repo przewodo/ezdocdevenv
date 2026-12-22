@@ -5,7 +5,7 @@ info:
   description: Proposta de contrato do aplicativo com base na V4. O endereço relativo /v1 representa URLROOT/v1. As operações
     com x-phase 2 só serão habilitadas na segunda fase.
 servers:
-- url: /v1
+- url: /app-api/v1
 paths:
   /app/version:
     get:

@@ -2,7 +2,7 @@
 
 Documento gerado a partir de `documentacao/EZDOC_Implementacao/openapi.yaml` (OpenAPI 3.1.0, versão 0.1.0), do cliente/contrato `audience-management-app/shared/src/br/com/ezdoc/audience/data/EzDocApi.kt` (`EzRoutes`), dos controllers/telas do app e dos exemplos em `documentacao/EZDOC_Implementacao/exemplos/`.
 
-> **URL base:** todas as rotas vivem sob **`URLROOT/v1`** (`servers: /v1` no OpenAPI). Nos exemplos abaixo, `URLROOT` representa o host/origem do ambiente (ex.: `https://api.exemplo.ezdoc.br`).
+> **URL base:** todas as rotas vivem sob **`URLROOT/app-api/v1`** (`servers: /app-api/v1` no OpenAPI). Nos exemplos abaixo, `URLROOT` representa o host/origem do ambiente (ex.: `https://api.exemplo.ezdoc.br`).
 >
 > **Autenticação:** operações protegidas usam `Authorization: Bearer <accessToken>` (esquema `Sessao`) ou, na Web, cookie de sessão HttpOnly + `X-CSRF-Token` (esquema `WebCookie`/`Csrf`). Operações restritas usam `Authorization: Bearer <restrictedToken>` (esquema `Restrita`) e a redefinição de senha usa `Authorization: Bearer <resetToken>` (esquema `Redefinicao`).
 >
@@ -89,77 +89,77 @@ Os códigos HTTP de erro aparecem em cada operação; o corpo segue este modelo 
 
 | Op | Método | URL | Fase | Onde é usado (resumo) | O que deve devolver |
 |---|---|---|---|---|---|
-| V01 | GET | `URLROOT/v1/app/version` | 1 | Boot do app / `VersionGate` (`shell/VersionRules.kt`, T01–T02) antes de qualquer tela; chamada por `GET /app/version`. | Verificar se a versão instalada é compatível antes de liberar login/Shell. Deve devolver `VersionPolicy` com a versão/build exigidos, URL de atualização e política; divergência/política ausente/indisponível bloqueia a tela (T02). |
-| V02 | GET | `URLROOT/v1/app/config` | 1 | Carregada por `HomeController`, `AgendaController`, `EventDetailController`, `CheckInController`, `CoverageStatusController`, `LocationCheckController`, `ChatThreadsController`, `ConversationController`, `DeliverySettingsController`, `InboxController`, `OfferDetailController`, `OffersController`, `PaymentDetailController`, `MinutesReceiptController`, `SubmitMinutesController`, `ProfileController`, `AttendanceBoardController`, `TeamEditorController` (config global do app). | Obter parâmetros e flags do servidor (prazos, janela de oferta, GPS/chat habilitados, raio, formatos, fuso). Deve devolver `Config`; o app usa esses valores para regras de tempo, limites e funcionalidades. |
-| V03 | GET | `URLROOT/v1/sync` | 1 | `ConversationScreen` (sincronização de mensagens) e fluxo de sync global; cursor por usuário. | Buscar alterações autorizadas desde o último cursor (invalidação de caches e eventos de cobertura). Deve devolver `Sync` com cursor, áreas invalidadas e `serverTime`; 410 CURSOR_EXPIRED exige recarregar base. |
-| A01 | POST | `URLROOT/v1/auth/login` | 1 | Tela de login `LoginController` (CPF/senha, T04); usado também ao retornar de logout/DeviceUnlock. | Autenticar com CPF e senha e descobrir o estado da conta. Deve devolver `LoginResult`: AUTHORIZED com sessão; FIRST_ACCESS com token restrito; SUPPLEMENT/PENDING/REJECTED/SUSPENDED com motivo/pedido (telas T05/T08). |
-| A02 | POST | `URLROOT/v1/auth/refresh` | 1 | Renovação de sessão no cliente HTTP (interceptor de auth) — previsto no contrato; o mock atual não chama esta rota diretamente. | Rotacionar access/refresh token de uma sessão nativa sem pedir login novamente. Deve devolver `NativeSession` com novo accessToken/refreshToken; falha derruba a sessão para login. |
-| A03 | POST | `URLROOT/v1/auth/first-password` | 1 | Tela `FirstPasswordScreen` / `FirstPasswordController` (T05, Pedro). | Substituir a senha inicial no primeiro acesso e obter a sessão definitiva. Deve devolver `Session` (NativeSession no app) e liberar a Shell; senha fraca/expirada retorna erro. |
-| A04 | POST | `URLROOT/v1/auth/recovery` | 1 | Tela `RecoveryScreen` / `RecoveryController` (T06), canais E-mail ou WhatsApp (R-09). | Solicitar ou reenviar código de recuperação de acesso. Deve devolver `RecoveryAck` com challengeId, validade e próximo reenvio; não revela se o CPF existe (mensagem genérica). |
-| A05 | POST | `URLROOT/v1/auth/recovery/verify` | 1 | Tela `ResetPasswordScreen` / `ResetPasswordController` (T07), etapa Validar código. | Validar o código de 6 dígitos enviado por e-mail/WhatsApp. Deve devolver `ResetProof` (resetToken e expiração) para a etapa de nova senha; código errado/expirado retorna 422/410. |
-| A06 | POST | `URLROOT/v1/auth/recovery/reset` | 1 | Tela `ResetPasswordScreen` / `ResetPasswordController` (T07), etapa Nova senha. | Trocar a senha usando o resetToken e revogar sessões anteriores. Deve devolver 204 (sem corpo) e voltar ao login; senha fraca/token expirado retornam 422/410. |
-| A07 | DELETE | `URLROOT/v1/auth/sessions/current` | 1 | Fluxo de logout (`WorkspaceController`/Meu perfil → Sair da conta / sair da sidebar), botão Sair. | Encerrar a sessão atual do app/navegador e revogar tokens/refresh/push vinculados. Deve devolver 204 e limpar credenciais/dados privados locais; na Web remove cookie. |
-| A08 | GET | `URLROOT/v1/auth/sessions` | 1 | Tela `SessionsScreen` / `SessionsController` (Meu perfil → Sessões e dispositivos). | Listar as sessões/dispositivos do próprio CPF, marcando a atual. Deve devolver `Sessions` com itens (sessionId, plataforma, rótulo, último acesso, current) e paginação. |
-| A09 | DELETE | `URLROOT/v1/auth/sessions/{sessionId}` | 1 | Tela `SessionsScreen` / `SessionsController` → Encerrar em outra sessão. | Revogar outra sessão do mesmo CPF (não a atual). Deve devolver 204; 409 CURRENT_SESSION se tentar encerrar a atual; 404 se desconhecida. |
-| W01 | GET | `URLROOT/v1/auth/web/session` | 1 | Contrato Web (restauração de sessão em recarga/nova aba) — não chamado pelo app nativo Android/iOS. | Restaurar a sessão Web via cookie HttpOnly da mesma origem. Deve devolver `WebSession` (sessionId, accountId, expiresAt, csrfToken) ou 401 NO_WEB_SESSION. |
-| W02 | POST | `URLROOT/v1/auth/web/renew` | 1 | Contrato Web (renovação de sessão Web) — não chamado pelo app nativo. | Renovar a sessão Web ainda válida usando cookie + CSRF, coordenando abas. Deve devolver `WebSession`; falha exige novo login. |
-| P01 | GET | `URLROOT/v1/me` | 1 | Chamada transversal `api.me()` em Shell/Workspace, Home, Agenda, EventDetail, CheckIn, Coverage, Location, Chat, Contacts, PersonRecord, Finance, Minutes, Notifications, Offers, Profile, Team (identidade, status e permissões do usuário logado). | Obter o perfil do usuário autenticado e suas capacidades (finance, offers, contacts), status da conta e revisão. Deve devolver `Self`; é a base para liberar/restaurar a Shell após login/recuperação. |
-| P02 | GET | `URLROOT/v1/people/{personId}` | 1 | Chamada `api.person(personId)` em Agenda/Home/EventDetail/AttendanceBoard/TeamEditor/PersonRecord/Minutes/Notifications/Inbox quando precisam exibir ou vincular uma pessoa. | Obter a ficha resumida/acessível de uma pessoa (contato, documento, histórico, pedido pendente). Deve devolver `PersonDetail`; 404 PERSON_UNAVAILABLE se não acessível. |
-| P03 | POST | `URLROOT/v1/contacts/search` | 1 | `DirectoryController` (Meus contatos: busca/filtro) e `TeamEditorController` (seleção de participantes). | Pesquisar apenas nos próprios contatos/entre pessoas permitidas por nome ou CPF, com filtro de status e paginação. Deve devolver `Contacts` (itens + total + nextCursor). |
-| P04 | POST | `URLROOT/v1/contacts/lookup` | 1 | `ContactLookupController` e `NewPersonController` (Adicionar contato → Consultar CPF). | Consultar um CPF válido para saber se é novo, já vinculado, da própria conta ou existente. Deve devolver `LookupResult` com result e, quando existente, `person` + lookupId/expiração; não lista pessoas fora da agenda privada. |
-| P05 | POST | `URLROOT/v1/contacts/links` | 1 | `ContactLookupController` / `NewPersonController` ao confirmar "Adicionar aos contatos" para pessoa existente. | Vincular um cadastro existente (lookupId) aos contatos do usuário. Deve devolver `Contact` (201) com o vínculo criado; 409 CONTACT_CHANGED/410 LOOKUP_EXPIRED. |
-| P06 | POST | `URLROOT/v1/contacts` | 1 | `NewPersonController` (Novo cadastro para análise da EZ-Doc, T24). | Criar uma pessoa nova a partir do formulário e vinculá-la em análise. Deve devolver `PersonDetail` (201) com status pendente; 409 CPF_EXISTS em disputa, 410 LOOKUP_EXPIRED. |
-| P07 | DELETE | `URLROOT/v1/contacts/{personId}` | 1 | `PersonRecordController` → Remover dos contatos (diálogo de confirmação). | Remover apenas o vínculo privado do contato, preservando conta, histórico e compromissos. Deve devolver 204; exige If-Match com a revisão do vínculo (409 LINK_CHANGED se mudou). |
-| P08 | POST | `URLROOT/v1/people/{personId}/requests/{requestId}/responses` | 1 | `AccountStatusController` (T08 Renata → Responder exigência) e `PersonRecordController` (ficha com pedido pendente/T25). | Responder à exigência de complementação (texto e/ou uploadIds) para o pedido autorizado. Deve devolver `ReviewReceipt` (202) com requestId/status/receivedAt; 409 REQUEST_CLOSED/422 EVIDENCE_REQUIRED. |
-| P09 | GET | `URLROOT/v1/me/installations/{installationId}/appearance` | 1 | Contrato previsto (leitura da preferência de aparência desta instalação); `ProfileController` chama diretamente `api.appearancePreference(dark)` (PUT P10) e o mock atual não consulta P09. | Buscar a preferência de aparência (Light/Dark) salva para esta instalação. Deve devolver `Appearance` ou 204 quando não houver preferência; prevalece escolha local explícita mais recente. |
-| P10 | PUT | `URLROOT/v1/me/installations/{installationId}/appearance` | 1 | `ProfileController.persistTheme(dark)` (Meu perfil → Aparência → Claro/Escuro), via `api.appearancePreference(dark)`. | Gravar a escolha explícita de tema (somente o modo LIGHT/DARK, não a paleta) para a instalação. Deve devolver `Appearance`; erro não deve alterar a preferência local. |
-| E01 | GET | `URLROOT/v1/home` | 1 | `HomeController` (Tela Início): próximo compromisso, pauta de hoje, atas pendentes, ofertas, não lidas e valores a receber. | Obter o resumo pessoal da Home (next, today, pendingMinutes, offersCount, unreadCount, receivableCents, serverTime). Deve devolver `Home` com dados pessoais permitidos. |
-| E02 | GET | `URLROOT/v1/agenda/calendar` | 1 | `AgendaController` (Pauta/calendário: marcadores do mês e próximas datas). | Obter o calendário do mês solicitado (dias com totais/pendências e próximas datas). Deve devolver `Calendar` (month, days, upcoming). |
-| E03 | GET | `URLROOT/v1/events` | 1 | `AgendaController` / `AgendaScreen.eventsOfDay` (Pauta e filtro de pendências/atas). | Listar compromissos da pauta (por período/filtro/paginação). Deve devolver `Events` (itens `EventRow`, total, nextCursor); datas inclusivas, ordena por início/id. |
-| E04 | GET | `URLROOT/v1/events/{eventId}` | 1 | `EventDetailController` (Detalhes do compromisso), `CheckInController`, `CoverageStatusController`, `LocationCheckController`, `MinutesReceiptController`, `SubmitMinutesController`, `InboxController`, `OfferHistoryController`, `AttendanceBoardController`, `TeamEditorController`. | Obter o detalhe completo do compromisso e as ações autorizadas para o usuário (rights, team, attendance, minutes, coverage). Deve devolver `Event`; 404 EVENT_UNAVAILABLE se não acessível. |
-| E05 | GET | `URLROOT/v1/events/{eventId}/team` | 1 | `EventDetailController`, `AttendanceBoardController` e `TeamEditorController` (Equipe do compromisso / presenças). | Consultar a equipe do compromisso (participantes, papéis, presença e histórico permitido). Deve devolver `Team` (revision, mode, owner, participants, editable, changes); restrito ao correspondente autorizado. |
-| E06 | PUT | `URLROOT/v1/events/{eventId}/team` | 1 | `TeamEditorController` → Salvar equipe/revisão (T14/T15) no evento. | Substituir toda a composição da equipe (modo TEAM/SOLO, advogados, prepostos, líderes) aplicando regras de papéis e conflitos. Deve devolver `Team` atualizado; exige If-Match (409 TEAM_LOCKED/422 INVALID_TEAM). |
-| E07 | POST | `URLROOT/v1/events/{eventId}/check-ins` | 1 | `CheckInController` / `EventDetailController` → Confirmar presença (T16 online/sem localização; sem GPS F2). | Registrar a própria presença sem GPS (declaração/online). Deve devolver `CheckReceipt` (201 na primeira vez, 200 se já existia); 409 GPS_REQUIRED em presencial com F2. |
-| E08 | POST | `URLROOT/v1/events/{eventId}/finish` | 1 | `FinishController` / `EventDetailController` → Concluir atendimento (T17). | Encerrar efetivamente o atendimento, congelar presenças, gravar endedAt e calcular minutesDueAt. Deve devolver `Event` atualizado; 409 MISSING_PENDING quando falta confirmar ausente, 409 NOT_STARTED se antes do início. |
-| E09 | GET | `URLROOT/v1/events/{eventId}/minutes` | 1 | Contrato previsto (consulta de ata por `GET /events/{eventId}/minutes`); a UI atual obtém estado/recibo via `api.event(eventId)` em `SubmitMinutesController`/`MinutesReceiptController` e o mock responde localmente — não há chamada direta a E09 no cliente atual. | Consultar estado e protocolo da ata do evento (pendente/enviada, prazo, recibo). Deve devolver `MinutesView` (eventId, status, dueAt, canSend, receipt). |
-| E10 | POST | `URLROOT/v1/events/{eventId}/minutes` | 1 | `SubmitMinutesController` → Confirmar envio da ata (T18/T19). | Protocolar a primeira ata válida (uploadId), encerrando a pendência para todos. Deve devolver `MinutesReceipt` (201) com protocolo, autor e arquivo; 409 MINUTES_ALREADY_SENT/EVENT_NOT_FINISHED. |
-| E11 | POST | `URLROOT/v1/events/{eventId}/coverage-alerts` | 1 | Contrato previsto (T35 Cobertura/alerta de ausência coletiva); a UI atual lê `coverageAlert` do próprio `Event` em `CoverageStatusController` e não chama POST /coverage-alerts diretamente. O mock e os testes unitários cobrem a operação. | Solicitar conferência de ausência coletiva enviando a revisão do agendamento; registrar incidente/alerta quando não houver confirmações. Deve devolver `CoverageResult` (state, checkedAt, incidentId). |
-| O01 | GET | `URLROOT/v1/offers` | 1 | `OffersController` e `HomeController` (Ofertas disponíveis; contagem na Home). | Listar convites ativos do usuário em ordem de expiração, com paginação. Deve devolver `Offers` com itens `Offer` (termos, validade, status) e nextCursor. |
-| O02 | GET | `URLROOT/v1/offers/{offerId}` | 1 | `OfferDetailController`, `TeamEditorController`, `InboxController`/`DeliverySettingsController` ao abrir uma oferta (inclusive por notificação). | Obter termos, validade, equipe/status de uma oferta específica. Deve devolver `Offer`; a revision é base para O04/O05; 404 OFFER_UNAVAILABLE. |
-| O03 | GET | `URLROOT/v1/offers/history` | 1 | `OfferHistoryController` (Histórico de ofertas: abas Todas/Abertas/Aceitas/Recusadas/Expiradas). | Listar o histórico pessoal de ofertas com filtro opcional de status e paginação (ordem de recebimento decrescente). Deve devolver `Offers`; omitir status = Todas. |
-| O04 | POST | `URLROOT/v1/offers/{offerId}/accept` | 1 | `TeamEditorController` → Aceitar oferta (revisão da equipe / T28). | Aceitar a oferta com a equipe escolhida (TeamInput) dentro da validade e gerar o compromisso na pauta. Deve devolver `Accepted` (offerId, eventId, acceptedAt); 410 OFFER_EXPIRED/409 ALREADY_ASSIGNED/422 INVALID_TEAM. |
-| O05 | POST | `URLROOT/v1/offers/{offerId}/decline` | 1 | `OfferDetailController` → Recusar oferta (com confirmação). | Recusar a oferta e liberar a vez seguinte. Deve devolver `Offer` atualizado (status DECLINED); 409 OFFER_DECIDED/410 OFFER_EXPIRED. |
-| F01 | GET | `URLROOT/v1/finance/payments` | 1 | `StatementController` (Financeiro → Resumo/Lançamentos; abas Todos/Pagos; período 7/15/30/90 dias) e `HomeController`/`MailRequestsController`. | Listar o extrato pessoal do período, com totais antes da filtragem de status. Deve devolver `Statement` (items `Payment`, receivableCents, paidCents, período, paginação); 403 FINANCE_DENIED se sem acesso. |
-| F02 | GET | `URLROOT/v1/finance/payments/{paymentId}` | 1 | `PaymentDetailController` (detalhe do lançamento/comprovante), `MailRequestsController`, `InboxController`. | Obter um lançamento específico e dados para exibição/compartilhamento do comprovante. Deve devolver `Payment`; 404 PAYMENT_UNAVAILABLE. |
-| F03 | GET | `URLROOT/v1/finance/days` | 1 | `MailRequestsController` (Financeiro → resumo diário/seleção de dia). | Listar os dias que possuem movimentação do favorecido. Deve devolver `BillingDates` (days, nextCursor). |
-| F04 | POST | `URLROOT/v1/finance/mail/preview` | 1 | `MailRequestsController` → Prévia de "Solicitar por e-mail" / "Solicitar resumo do dia". | Montar a prévia do comprovante ou resumo diário sem disparar e-mail. Deve devolver `MailPreview` (selection, destination, payments, totalCents, revision); 422 NO_EMAIL/409 UNPAID/404 NO_ENTRIES. |
-| F05 | POST | `URLROOT/v1/finance/mail` | 1 | `MailRequestsController` → Confirmar "Solicitar envio" (protocolo/fila). | Enfileirar o envio do comprovante/resumo ao e-mail cadastrado usando a seleção e a revisão da prévia. Deve devolver `MailRequest` (202) com protocolo/status; 409 MAIL_EXISTS/UNPAID. |
-| F06 | GET | `URLROOT/v1/finance/mail` | 1 | `MailRequestsController` e `StatementController` (fila e histórico de solicitações de e-mail). | Listar a fila/histórico de solicitações de e-mail do próprio usuário. Deve devolver `MailRequests` (itens `MailRequest`, nextCursor). |
-| F07 | GET | `URLROOT/v1/finance/mail/{mailId}` | 1 | Detalhe/protocolo de uma solicitação de e-mail (previsto no contrato; a UI atual já recebe o objeto na fila de F06). | Consultar protocolo e estado de uma solicitação de e-mail específica. Deve devolver `MailRequest`; 404 MAIL_UNAVAILABLE. |
-| U00 | GET | `URLROOT/v1/files/policy` | 1 | Contrato de upload de arquivos (Ata/RequestForm/Chat). No cliente Android atual o seletor/câmera reais obtêm o arquivo e o mock simula o vínculo; estas rotas serão usadas quando o cliente HTTP real for ligado. | Consultar formatos/MIME/câmera, múltiplos arquivos e tamanho máximo para a finalidade/alvo. Deve devolver `FilePolicy`; 403 TARGET_DENIED. |
-| U01 | POST | `URLROOT/v1/uploads` | 1 | Contrato de upload (mesma observação de U00). | Reservar um upload para a finalidade (MINUTES/SUPPLEMENT/CHAT) informando nome/MIME/tamanho. Deve devolver `Upload` (201) com id, estado OPEN, nextOffset/chunkBytes; 413/415/403. |
-| U02 | PUT | `URLROOT/v1/uploads/{uploadId}/chunks/{offset}` | 1 | Contrato de upload em blocos (mesma observação de U00). | Enviar um bloco do arquivo a partir do offset em bytes com X-Chunk-SHA256. Deve devolver `Upload` atualizado; 409 OFFSET_MISMATCH/410 UPLOAD_EXPIRED/422 BAD_DIGEST. |
-| U03 | GET | `URLROOT/v1/uploads/{uploadId}` | 1 | Contrato de upload (consulta de progresso/retomada; mesma observação de U00). | Consultar o upload (estado OPEN/SCANNING/READY/REJECTED, nextOffset, arquivo). Deve devolver `Upload`; 410 UPLOAD_EXPIRED. |
-| U05 | DELETE | `URLROOT/v1/uploads/{uploadId}` | 1 | Contrato de upload (cancelar temporário; mesma observação de U00). | Cancelar um upload temporário ainda não vinculado. Deve devolver 204; 409 ALREADY_LINKED. |
-| U04 | POST | `URLROOT/v1/uploads/{uploadId}/complete` | 1 | Contrato de upload (finalização/análise; mesma observação de U00). | Finalizar os bytes enviados com SHA-256 total e iniciar a verificação. Deve devolver `Upload` (202) em análise; 409 INCOMPLETE/422 BAD_DIGEST/415 TYPE_DENIED. |
-| U06 | GET | `URLROOT/v1/files/{fileId}/content` | 1 | Contrato de download autenticado de arquivo (comprovantes/documentos/ata; mesma observação de U00). | Baixar o conteúdo binário do arquivo após nova verificação de vínculo. Deve devolver 200 com bytes e Content-Disposition seguro; 403 FILE_DENIED/404 FILE_UNAVAILABLE. |
-| N01 | GET | `URLROOT/v1/notifications` | 1 | `InboxController` e `WorkspaceController` (Central de notificações e contador de não lidas). | Listar notificações do usuário (mais recentes primeiro), com contador de não lidas e paginação; opcionalmente localizar uma notificação por noticeId. Deve devolver `Notices` (items, nextCursor, unread, highWatermark). |
-| N02 | PUT | `URLROOT/v1/notifications/{noticeId}/read` | 1 | `InboxController` / `DeliverySettingsController` ao tocar em uma notificação. | Marcar uma notificação própria como lida. Deve devolver `Unread` (novo contador); 404 NOTICE_UNKNOWN. |
-| N03 | PUT | `URLROOT/v1/notifications/read` | 1 | Contrato previsto; a UI "Marcar todas como lidas" (T33) hoje percorre N02 (`api.readNotice`) para cada aviso em `InboxController.markAll`, sem chamar `api.readAll()`. | Marcar como lidas todas as notificações já recebidas até o highWatermark informado. Deve devolver `Unread` (contador restante). |
-| N04 | GET | `URLROOT/v1/me/notification-preferences` | 1 | `DeliverySettingsController` (Notificações e entrega) e `ProfileController`. | Obter as preferências de notificação por assunto e o estado de habilitação da instalação. Deve devolver `Preferences` (agenda, offers, registration, messages, installationEnabled, revision). |
-| N05 | PUT | `URLROOT/v1/me/notification-preferences` | 1 | `DeliverySettingsController` → alternar um dos 4 assuntos (Notificações e entrega). | Salvar as preferências por assunto (com If-Match da revision). Deve devolver `Preferences` atualizado; conflito de revisão retorna 409; erro não altera a UI (preset prefs_save_fails). |
-| N06 | PUT | `URLROOT/v1/me/push/{installationId}` | 1 | Registro de push nativo/Web (FCM/APNs/WebPush) — contrato previsto; o mock atual simula permissão/toque sem registrar token remoto. | Registrar/atualizar o token de push autorizado para a instalação. Deve devolver 204; valida que o installationId da URL coincide com sessão e corpo (422 INVALID_SUBSCRIPTION). |
-| N07 | DELETE | `URLROOT/v1/me/push/{installationId}` | 1 | Desativação de push da instalação — contrato previsto (mesma observação de N06). | Desativar entregas de push nesta instalação; a central de notificações continua disponível. Deve devolver 204. |
-| G01 | GET | `URLROOT/v1/events/{eventId}/location` | 2 | `LocationCheckController` (T36 — tela Presença/check-in presencial, ao abrir/localizar). | Obter o destino e a política de precisão do check-in presencial (coordenadas, raio, idade máxima, precisão máxima). Deve devolver `GeoContext`; 409 ONLINE_EVENT/403 FEATURE_DISABLED. |
-| G02 | POST | `URLROOT/v1/events/{eventId}/location-check-ins` | 2 | `LocationCheckController` → Confirmar check-in com GPS ou justificativa manual (T36). | Confirmar presença presencial com leitura GPS ou check-in manual justificado, recalculando a distância no servidor. Deve devolver `CheckReceipt` (201/200 com recibo); 422 JUSTIFICATION_REQUIRED/STALE_POSITION/409 CHECK_CLOSED. |
-| C01 | GET | `URLROOT/v1/chat/threads` | 2 | `ChatThreadsController` (lista de conversas: Atendimento geral + por compromisso) e `ConversationController` (`api.chatThreads` para validar thread). | Listar conversas permitidas (geral e por compromisso) com contadores de não lidas e último horário. Deve devolver `Threads` (items `Thread`, nextCursor); 403 FEATURE_DISABLED/THREAD_REVOKED. |
-| C02 | GET | `URLROOT/v1/chat/threads/{threadId}/messages` | 2 | `ConversationController` → carregar histórico e sincronizar mensagens (T38). | Obter mensagens da conversa (página anterior via before/nextCursor ou alterações via since/syncCursor; nunca ambos). Deve devolver `Messages` (items `Message`, nextCursor, syncCursor); 403 THREAD_REVOKED/422 INVALID_CURSOR. |
-| C03 | POST | `URLROOT/v1/chat/threads/{threadId}/messages` | 2 | `ConversationController` → enviar mensagem de texto e/ou anexo (T38). | Enviar mensagem para a conversa (texto e/ou uploadId já concluído), com Idempotency-Key. Deve devolver `Message` (201) com id, ThreadId, autor, estado e anexo; 422 EMPTY_MESSAGE/403 THREAD_REVOKED. |
-| C04 | PUT | `URLROOT/v1/chat/threads/{threadId}/read` | 2 | `ConversationController` → marcar conversa como lida ao abrir/receber mensagens. | Avançar o marcador de leitura até a mensagem visível (nunca retrocede). Deve devolver 204 (sem corpo); 403 THREAD_REVOKED. |
+| V01 | GET | `URLROOT/app-api/v1/app/version` | 1 | Boot do app / `VersionGate` (`shell/VersionRules.kt`, T01–T02) antes de qualquer tela; chamada por `GET /app/version`. | Verificar se a versão instalada é compatível antes de liberar login/Shell. Deve devolver `VersionPolicy` com a versão/build exigidos, URL de atualização e política; divergência/política ausente/indisponível bloqueia a tela (T02). |
+| V02 | GET | `URLROOT/app-api/v1/app/config` | 1 | Carregada por `HomeController`, `AgendaController`, `EventDetailController`, `CheckInController`, `CoverageStatusController`, `LocationCheckController`, `ChatThreadsController`, `ConversationController`, `DeliverySettingsController`, `InboxController`, `OfferDetailController`, `OffersController`, `PaymentDetailController`, `MinutesReceiptController`, `SubmitMinutesController`, `ProfileController`, `AttendanceBoardController`, `TeamEditorController` (config global do app). | Obter parâmetros e flags do servidor (prazos, janela de oferta, GPS/chat habilitados, raio, formatos, fuso). Deve devolver `Config`; o app usa esses valores para regras de tempo, limites e funcionalidades. |
+| V03 | GET | `URLROOT/app-api/v1/sync` | 1 | `ConversationScreen` (sincronização de mensagens) e fluxo de sync global; cursor por usuário. | Buscar alterações autorizadas desde o último cursor (invalidação de caches e eventos de cobertura). Deve devolver `Sync` com cursor, áreas invalidadas e `serverTime`; 410 CURSOR_EXPIRED exige recarregar base. |
+| A01 | POST | `URLROOT/app-api/v1/auth/login` | 1 | Tela de login `LoginController` (CPF/senha, T04); usado também ao retornar de logout/DeviceUnlock. | Autenticar com CPF e senha e descobrir o estado da conta. Deve devolver `LoginResult`: AUTHORIZED com sessão; FIRST_ACCESS com token restrito; SUPPLEMENT/PENDING/REJECTED/SUSPENDED com motivo/pedido (telas T05/T08). |
+| A02 | POST | `URLROOT/app-api/v1/auth/refresh` | 1 | Renovação de sessão no cliente HTTP (interceptor de auth) — previsto no contrato; o mock atual não chama esta rota diretamente. | Rotacionar access/refresh token de uma sessão nativa sem pedir login novamente. Deve devolver `NativeSession` com novo accessToken/refreshToken; falha derruba a sessão para login. |
+| A03 | POST | `URLROOT/app-api/v1/auth/first-password` | 1 | Tela `FirstPasswordScreen` / `FirstPasswordController` (T05, Pedro). | Substituir a senha inicial no primeiro acesso e obter a sessão definitiva. Deve devolver `Session` (NativeSession no app) e liberar a Shell; senha fraca/expirada retorna erro. |
+| A04 | POST | `URLROOT/app-api/v1/auth/recovery` | 1 | Tela `RecoveryScreen` / `RecoveryController` (T06), canais E-mail ou WhatsApp (R-09). | Solicitar ou reenviar código de recuperação de acesso. Deve devolver `RecoveryAck` com challengeId, validade e próximo reenvio; não revela se o CPF existe (mensagem genérica). |
+| A05 | POST | `URLROOT/app-api/v1/auth/recovery/verify` | 1 | Tela `ResetPasswordScreen` / `ResetPasswordController` (T07), etapa Validar código. | Validar o código de 6 dígitos enviado por e-mail/WhatsApp. Deve devolver `ResetProof` (resetToken e expiração) para a etapa de nova senha; código errado/expirado retorna 422/410. |
+| A06 | POST | `URLROOT/app-api/v1/auth/recovery/reset` | 1 | Tela `ResetPasswordScreen` / `ResetPasswordController` (T07), etapa Nova senha. | Trocar a senha usando o resetToken e revogar sessões anteriores. Deve devolver 204 (sem corpo) e voltar ao login; senha fraca/token expirado retornam 422/410. |
+| A07 | DELETE | `URLROOT/app-api/v1/auth/sessions/current` | 1 | Fluxo de logout (`WorkspaceController`/Meu perfil → Sair da conta / sair da sidebar), botão Sair. | Encerrar a sessão atual do app/navegador e revogar tokens/refresh/push vinculados. Deve devolver 204 e limpar credenciais/dados privados locais; na Web remove cookie. |
+| A08 | GET | `URLROOT/app-api/v1/auth/sessions` | 1 | Tela `SessionsScreen` / `SessionsController` (Meu perfil → Sessões e dispositivos). | Listar as sessões/dispositivos do próprio CPF, marcando a atual. Deve devolver `Sessions` com itens (sessionId, plataforma, rótulo, último acesso, current) e paginação. |
+| A09 | DELETE | `URLROOT/app-api/v1/auth/sessions/{sessionId}` | 1 | Tela `SessionsScreen` / `SessionsController` → Encerrar em outra sessão. | Revogar outra sessão do mesmo CPF (não a atual). Deve devolver 204; 409 CURRENT_SESSION se tentar encerrar a atual; 404 se desconhecida. |
+| W01 | GET | `URLROOT/app-api/v1/auth/web/session` | 1 | Contrato Web (restauração de sessão em recarga/nova aba) — não chamado pelo app nativo Android/iOS. | Restaurar a sessão Web via cookie HttpOnly da mesma origem. Deve devolver `WebSession` (sessionId, accountId, expiresAt, csrfToken) ou 401 NO_WEB_SESSION. |
+| W02 | POST | `URLROOT/app-api/v1/auth/web/renew` | 1 | Contrato Web (renovação de sessão Web) — não chamado pelo app nativo. | Renovar a sessão Web ainda válida usando cookie + CSRF, coordenando abas. Deve devolver `WebSession`; falha exige novo login. |
+| P01 | GET | `URLROOT/app-api/v1/me` | 1 | Chamada transversal `api.me()` em Shell/Workspace, Home, Agenda, EventDetail, CheckIn, Coverage, Location, Chat, Contacts, PersonRecord, Finance, Minutes, Notifications, Offers, Profile, Team (identidade, status e permissões do usuário logado). | Obter o perfil do usuário autenticado e suas capacidades (finance, offers, contacts), status da conta e revisão. Deve devolver `Self`; é a base para liberar/restaurar a Shell após login/recuperação. |
+| P02 | GET | `URLROOT/app-api/v1/people/{personId}` | 1 | Chamada `api.person(personId)` em Agenda/Home/EventDetail/AttendanceBoard/TeamEditor/PersonRecord/Minutes/Notifications/Inbox quando precisam exibir ou vincular uma pessoa. | Obter a ficha resumida/acessível de uma pessoa (contato, documento, histórico, pedido pendente). Deve devolver `PersonDetail`; 404 PERSON_UNAVAILABLE se não acessível. |
+| P03 | POST | `URLROOT/app-api/v1/contacts/search` | 1 | `DirectoryController` (Meus contatos: busca/filtro) e `TeamEditorController` (seleção de participantes). | Pesquisar apenas nos próprios contatos/entre pessoas permitidas por nome ou CPF, com filtro de status e paginação. Deve devolver `Contacts` (itens + total + nextCursor). |
+| P04 | POST | `URLROOT/app-api/v1/contacts/lookup` | 1 | `ContactLookupController` e `NewPersonController` (Adicionar contato → Consultar CPF). | Consultar um CPF válido para saber se é novo, já vinculado, da própria conta ou existente. Deve devolver `LookupResult` com result e, quando existente, `person` + lookupId/expiração; não lista pessoas fora da agenda privada. |
+| P05 | POST | `URLROOT/app-api/v1/contacts/links` | 1 | `ContactLookupController` / `NewPersonController` ao confirmar "Adicionar aos contatos" para pessoa existente. | Vincular um cadastro existente (lookupId) aos contatos do usuário. Deve devolver `Contact` (201) com o vínculo criado; 409 CONTACT_CHANGED/410 LOOKUP_EXPIRED. |
+| P06 | POST | `URLROOT/app-api/v1/contacts` | 1 | `NewPersonController` (Novo cadastro para análise da EZ-Doc, T24). | Criar uma pessoa nova a partir do formulário e vinculá-la em análise. Deve devolver `PersonDetail` (201) com status pendente; 409 CPF_EXISTS em disputa, 410 LOOKUP_EXPIRED. |
+| P07 | DELETE | `URLROOT/app-api/v1/contacts/{personId}` | 1 | `PersonRecordController` → Remover dos contatos (diálogo de confirmação). | Remover apenas o vínculo privado do contato, preservando conta, histórico e compromissos. Deve devolver 204; exige If-Match com a revisão do vínculo (409 LINK_CHANGED se mudou). |
+| P08 | POST | `URLROOT/app-api/v1/people/{personId}/requests/{requestId}/responses` | 1 | `AccountStatusController` (T08 Renata → Responder exigência) e `PersonRecordController` (ficha com pedido pendente/T25). | Responder à exigência de complementação (texto e/ou uploadIds) para o pedido autorizado. Deve devolver `ReviewReceipt` (202) com requestId/status/receivedAt; 409 REQUEST_CLOSED/422 EVIDENCE_REQUIRED. |
+| P09 | GET | `URLROOT/app-api/v1/me/installations/{installationId}/appearance` | 1 | Contrato previsto (leitura da preferência de aparência desta instalação); `ProfileController` chama diretamente `api.appearancePreference(dark)` (PUT P10) e o mock atual não consulta P09. | Buscar a preferência de aparência (Light/Dark) salva para esta instalação. Deve devolver `Appearance` ou 204 quando não houver preferência; prevalece escolha local explícita mais recente. |
+| P10 | PUT | `URLROOT/app-api/v1/me/installations/{installationId}/appearance` | 1 | `ProfileController.persistTheme(dark)` (Meu perfil → Aparência → Claro/Escuro), via `api.appearancePreference(dark)`. | Gravar a escolha explícita de tema (somente o modo LIGHT/DARK, não a paleta) para a instalação. Deve devolver `Appearance`; erro não deve alterar a preferência local. |
+| E01 | GET | `URLROOT/app-api/v1/home` | 1 | `HomeController` (Tela Início): próximo compromisso, pauta de hoje, atas pendentes, ofertas, não lidas e valores a receber. | Obter o resumo pessoal da Home (next, today, pendingMinutes, offersCount, unreadCount, receivableCents, serverTime). Deve devolver `Home` com dados pessoais permitidos. |
+| E02 | GET | `URLROOT/app-api/v1/agenda/calendar` | 1 | `AgendaController` (Pauta/calendário: marcadores do mês e próximas datas). | Obter o calendário do mês solicitado (dias com totais/pendências e próximas datas). Deve devolver `Calendar` (month, days, upcoming). |
+| E03 | GET | `URLROOT/app-api/v1/events` | 1 | `AgendaController` / `AgendaScreen.eventsOfDay` (Pauta e filtro de pendências/atas). | Listar compromissos da pauta (por período/filtro/paginação). Deve devolver `Events` (itens `EventRow`, total, nextCursor); datas inclusivas, ordena por início/id. |
+| E04 | GET | `URLROOT/app-api/v1/events/{eventId}` | 1 | `EventDetailController` (Detalhes do compromisso), `CheckInController`, `CoverageStatusController`, `LocationCheckController`, `MinutesReceiptController`, `SubmitMinutesController`, `InboxController`, `OfferHistoryController`, `AttendanceBoardController`, `TeamEditorController`. | Obter o detalhe completo do compromisso e as ações autorizadas para o usuário (rights, team, attendance, minutes, coverage). Deve devolver `Event`; 404 EVENT_UNAVAILABLE se não acessível. |
+| E05 | GET | `URLROOT/app-api/v1/events/{eventId}/team` | 1 | `EventDetailController`, `AttendanceBoardController` e `TeamEditorController` (Equipe do compromisso / presenças). | Consultar a equipe do compromisso (participantes, papéis, presença e histórico permitido). Deve devolver `Team` (revision, mode, owner, participants, editable, changes); restrito ao correspondente autorizado. |
+| E06 | PUT | `URLROOT/app-api/v1/events/{eventId}/team` | 1 | `TeamEditorController` → Salvar equipe/revisão (T14/T15) no evento. | Substituir toda a composição da equipe (modo TEAM/SOLO, advogados, prepostos, líderes) aplicando regras de papéis e conflitos. Deve devolver `Team` atualizado; exige If-Match (409 TEAM_LOCKED/422 INVALID_TEAM). |
+| E07 | POST | `URLROOT/app-api/v1/events/{eventId}/check-ins` | 1 | `CheckInController` / `EventDetailController` → Confirmar presença (T16 online/sem localização; sem GPS F2). | Registrar a própria presença sem GPS (declaração/online). Deve devolver `CheckReceipt` (201 na primeira vez, 200 se já existia); 409 GPS_REQUIRED em presencial com F2. |
+| E08 | POST | `URLROOT/app-api/v1/events/{eventId}/finish` | 1 | `FinishController` / `EventDetailController` → Concluir atendimento (T17). | Encerrar efetivamente o atendimento, congelar presenças, gravar endedAt e calcular minutesDueAt. Deve devolver `Event` atualizado; 409 MISSING_PENDING quando falta confirmar ausente, 409 NOT_STARTED se antes do início. |
+| E09 | GET | `URLROOT/app-api/v1/events/{eventId}/minutes` | 1 | Contrato previsto (consulta de ata por `GET /events/{eventId}/minutes`); a UI atual obtém estado/recibo via `api.event(eventId)` em `SubmitMinutesController`/`MinutesReceiptController` e o mock responde localmente — não há chamada direta a E09 no cliente atual. | Consultar estado e protocolo da ata do evento (pendente/enviada, prazo, recibo). Deve devolver `MinutesView` (eventId, status, dueAt, canSend, receipt). |
+| E10 | POST | `URLROOT/app-api/v1/events/{eventId}/minutes` | 1 | `SubmitMinutesController` → Confirmar envio da ata (T18/T19). | Protocolar a primeira ata válida (uploadId), encerrando a pendência para todos. Deve devolver `MinutesReceipt` (201) com protocolo, autor e arquivo; 409 MINUTES_ALREADY_SENT/EVENT_NOT_FINISHED. |
+| E11 | POST | `URLROOT/app-api/v1/events/{eventId}/coverage-alerts` | 1 | Contrato previsto (T35 Cobertura/alerta de ausência coletiva); a UI atual lê `coverageAlert` do próprio `Event` em `CoverageStatusController` e não chama POST /coverage-alerts diretamente. O mock e os testes unitários cobrem a operação. | Solicitar conferência de ausência coletiva enviando a revisão do agendamento; registrar incidente/alerta quando não houver confirmações. Deve devolver `CoverageResult` (state, checkedAt, incidentId). |
+| O01 | GET | `URLROOT/app-api/v1/offers` | 1 | `OffersController` e `HomeController` (Ofertas disponíveis; contagem na Home). | Listar convites ativos do usuário em ordem de expiração, com paginação. Deve devolver `Offers` com itens `Offer` (termos, validade, status) e nextCursor. |
+| O02 | GET | `URLROOT/app-api/v1/offers/{offerId}` | 1 | `OfferDetailController`, `TeamEditorController`, `InboxController`/`DeliverySettingsController` ao abrir uma oferta (inclusive por notificação). | Obter termos, validade, equipe/status de uma oferta específica. Deve devolver `Offer`; a revision é base para O04/O05; 404 OFFER_UNAVAILABLE. |
+| O03 | GET | `URLROOT/app-api/v1/offers/history` | 1 | `OfferHistoryController` (Histórico de ofertas: abas Todas/Abertas/Aceitas/Recusadas/Expiradas). | Listar o histórico pessoal de ofertas com filtro opcional de status e paginação (ordem de recebimento decrescente). Deve devolver `Offers`; omitir status = Todas. |
+| O04 | POST | `URLROOT/app-api/v1/offers/{offerId}/accept` | 1 | `TeamEditorController` → Aceitar oferta (revisão da equipe / T28). | Aceitar a oferta com a equipe escolhida (TeamInput) dentro da validade e gerar o compromisso na pauta. Deve devolver `Accepted` (offerId, eventId, acceptedAt); 410 OFFER_EXPIRED/409 ALREADY_ASSIGNED/422 INVALID_TEAM. |
+| O05 | POST | `URLROOT/app-api/v1/offers/{offerId}/decline` | 1 | `OfferDetailController` → Recusar oferta (com confirmação). | Recusar a oferta e liberar a vez seguinte. Deve devolver `Offer` atualizado (status DECLINED); 409 OFFER_DECIDED/410 OFFER_EXPIRED. |
+| F01 | GET | `URLROOT/app-api/v1/finance/payments` | 1 | `StatementController` (Financeiro → Resumo/Lançamentos; abas Todos/Pagos; período 7/15/30/90 dias) e `HomeController`/`MailRequestsController`. | Listar o extrato pessoal do período, com totais antes da filtragem de status. Deve devolver `Statement` (items `Payment`, receivableCents, paidCents, período, paginação); 403 FINANCE_DENIED se sem acesso. |
+| F02 | GET | `URLROOT/app-api/v1/finance/payments/{paymentId}` | 1 | `PaymentDetailController` (detalhe do lançamento/comprovante), `MailRequestsController`, `InboxController`. | Obter um lançamento específico e dados para exibição/compartilhamento do comprovante. Deve devolver `Payment`; 404 PAYMENT_UNAVAILABLE. |
+| F03 | GET | `URLROOT/app-api/v1/finance/days` | 1 | `MailRequestsController` (Financeiro → resumo diário/seleção de dia). | Listar os dias que possuem movimentação do favorecido. Deve devolver `BillingDates` (days, nextCursor). |
+| F04 | POST | `URLROOT/app-api/v1/finance/mail/preview` | 1 | `MailRequestsController` → Prévia de "Solicitar por e-mail" / "Solicitar resumo do dia". | Montar a prévia do comprovante ou resumo diário sem disparar e-mail. Deve devolver `MailPreview` (selection, destination, payments, totalCents, revision); 422 NO_EMAIL/409 UNPAID/404 NO_ENTRIES. |
+| F05 | POST | `URLROOT/app-api/v1/finance/mail` | 1 | `MailRequestsController` → Confirmar "Solicitar envio" (protocolo/fila). | Enfileirar o envio do comprovante/resumo ao e-mail cadastrado usando a seleção e a revisão da prévia. Deve devolver `MailRequest` (202) com protocolo/status; 409 MAIL_EXISTS/UNPAID. |
+| F06 | GET | `URLROOT/app-api/v1/finance/mail` | 1 | `MailRequestsController` e `StatementController` (fila e histórico de solicitações de e-mail). | Listar a fila/histórico de solicitações de e-mail do próprio usuário. Deve devolver `MailRequests` (itens `MailRequest`, nextCursor). |
+| F07 | GET | `URLROOT/app-api/v1/finance/mail/{mailId}` | 1 | Detalhe/protocolo de uma solicitação de e-mail (previsto no contrato; a UI atual já recebe o objeto na fila de F06). | Consultar protocolo e estado de uma solicitação de e-mail específica. Deve devolver `MailRequest`; 404 MAIL_UNAVAILABLE. |
+| U00 | GET | `URLROOT/app-api/v1/files/policy` | 1 | Contrato de upload de arquivos (Ata/RequestForm/Chat). No cliente Android atual o seletor/câmera reais obtêm o arquivo e o mock simula o vínculo; estas rotas serão usadas quando o cliente HTTP real for ligado. | Consultar formatos/MIME/câmera, múltiplos arquivos e tamanho máximo para a finalidade/alvo. Deve devolver `FilePolicy`; 403 TARGET_DENIED. |
+| U01 | POST | `URLROOT/app-api/v1/uploads` | 1 | Contrato de upload (mesma observação de U00). | Reservar um upload para a finalidade (MINUTES/SUPPLEMENT/CHAT) informando nome/MIME/tamanho. Deve devolver `Upload` (201) com id, estado OPEN, nextOffset/chunkBytes; 413/415/403. |
+| U02 | PUT | `URLROOT/app-api/v1/uploads/{uploadId}/chunks/{offset}` | 1 | Contrato de upload em blocos (mesma observação de U00). | Enviar um bloco do arquivo a partir do offset em bytes com X-Chunk-SHA256. Deve devolver `Upload` atualizado; 409 OFFSET_MISMATCH/410 UPLOAD_EXPIRED/422 BAD_DIGEST. |
+| U03 | GET | `URLROOT/app-api/v1/uploads/{uploadId}` | 1 | Contrato de upload (consulta de progresso/retomada; mesma observação de U00). | Consultar o upload (estado OPEN/SCANNING/READY/REJECTED, nextOffset, arquivo). Deve devolver `Upload`; 410 UPLOAD_EXPIRED. |
+| U05 | DELETE | `URLROOT/app-api/v1/uploads/{uploadId}` | 1 | Contrato de upload (cancelar temporário; mesma observação de U00). | Cancelar um upload temporário ainda não vinculado. Deve devolver 204; 409 ALREADY_LINKED. |
+| U04 | POST | `URLROOT/app-api/v1/uploads/{uploadId}/complete` | 1 | Contrato de upload (finalização/análise; mesma observação de U00). | Finalizar os bytes enviados com SHA-256 total e iniciar a verificação. Deve devolver `Upload` (202) em análise; 409 INCOMPLETE/422 BAD_DIGEST/415 TYPE_DENIED. |
+| U06 | GET | `URLROOT/app-api/v1/files/{fileId}/content` | 1 | Contrato de download autenticado de arquivo (comprovantes/documentos/ata; mesma observação de U00). | Baixar o conteúdo binário do arquivo após nova verificação de vínculo. Deve devolver 200 com bytes e Content-Disposition seguro; 403 FILE_DENIED/404 FILE_UNAVAILABLE. |
+| N01 | GET | `URLROOT/app-api/v1/notifications` | 1 | `InboxController` e `WorkspaceController` (Central de notificações e contador de não lidas). | Listar notificações do usuário (mais recentes primeiro), com contador de não lidas e paginação; opcionalmente localizar uma notificação por noticeId. Deve devolver `Notices` (items, nextCursor, unread, highWatermark). |
+| N02 | PUT | `URLROOT/app-api/v1/notifications/{noticeId}/read` | 1 | `InboxController` / `DeliverySettingsController` ao tocar em uma notificação. | Marcar uma notificação própria como lida. Deve devolver `Unread` (novo contador); 404 NOTICE_UNKNOWN. |
+| N03 | PUT | `URLROOT/app-api/v1/notifications/read` | 1 | Contrato previsto; a UI "Marcar todas como lidas" (T33) hoje percorre N02 (`api.readNotice`) para cada aviso em `InboxController.markAll`, sem chamar `api.readAll()`. | Marcar como lidas todas as notificações já recebidas até o highWatermark informado. Deve devolver `Unread` (contador restante). |
+| N04 | GET | `URLROOT/app-api/v1/me/notification-preferences` | 1 | `DeliverySettingsController` (Notificações e entrega) e `ProfileController`. | Obter as preferências de notificação por assunto e o estado de habilitação da instalação. Deve devolver `Preferences` (agenda, offers, registration, messages, installationEnabled, revision). |
+| N05 | PUT | `URLROOT/app-api/v1/me/notification-preferences` | 1 | `DeliverySettingsController` → alternar um dos 4 assuntos (Notificações e entrega). | Salvar as preferências por assunto (com If-Match da revision). Deve devolver `Preferences` atualizado; conflito de revisão retorna 409; erro não altera a UI (preset prefs_save_fails). |
+| N06 | PUT | `URLROOT/app-api/v1/me/push/{installationId}` | 1 | Registro de push nativo/Web (FCM/APNs/WebPush) — contrato previsto; o mock atual simula permissão/toque sem registrar token remoto. | Registrar/atualizar o token de push autorizado para a instalação. Deve devolver 204; valida que o installationId da URL coincide com sessão e corpo (422 INVALID_SUBSCRIPTION). |
+| N07 | DELETE | `URLROOT/app-api/v1/me/push/{installationId}` | 1 | Desativação de push da instalação — contrato previsto (mesma observação de N06). | Desativar entregas de push nesta instalação; a central de notificações continua disponível. Deve devolver 204. |
+| G01 | GET | `URLROOT/app-api/v1/events/{eventId}/location` | 2 | `LocationCheckController` (T36 — tela Presença/check-in presencial, ao abrir/localizar). | Obter o destino e a política de precisão do check-in presencial (coordenadas, raio, idade máxima, precisão máxima). Deve devolver `GeoContext`; 409 ONLINE_EVENT/403 FEATURE_DISABLED. |
+| G02 | POST | `URLROOT/app-api/v1/events/{eventId}/location-check-ins` | 2 | `LocationCheckController` → Confirmar check-in com GPS ou justificativa manual (T36). | Confirmar presença presencial com leitura GPS ou check-in manual justificado, recalculando a distância no servidor. Deve devolver `CheckReceipt` (201/200 com recibo); 422 JUSTIFICATION_REQUIRED/STALE_POSITION/409 CHECK_CLOSED. |
+| C01 | GET | `URLROOT/app-api/v1/chat/threads` | 2 | `ChatThreadsController` (lista de conversas: Atendimento geral + por compromisso) e `ConversationController` (`api.chatThreads` para validar thread). | Listar conversas permitidas (geral e por compromisso) com contadores de não lidas e último horário. Deve devolver `Threads` (items `Thread`, nextCursor); 403 FEATURE_DISABLED/THREAD_REVOKED. |
+| C02 | GET | `URLROOT/app-api/v1/chat/threads/{threadId}/messages` | 2 | `ConversationController` → carregar histórico e sincronizar mensagens (T38). | Obter mensagens da conversa (página anterior via before/nextCursor ou alterações via since/syncCursor; nunca ambos). Deve devolver `Messages` (items `Message`, nextCursor, syncCursor); 403 THREAD_REVOKED/422 INVALID_CURSOR. |
+| C03 | POST | `URLROOT/app-api/v1/chat/threads/{threadId}/messages` | 2 | `ConversationController` → enviar mensagem de texto e/ou anexo (T38). | Enviar mensagem para a conversa (texto e/ou uploadId já concluído), com Idempotency-Key. Deve devolver `Message` (201) com id, ThreadId, autor, estado e anexo; 422 EMPTY_MESSAGE/403 THREAD_REVOKED. |
+| C04 | PUT | `URLROOT/app-api/v1/chat/threads/{threadId}/read` | 2 | `ConversationController` → marcar conversa como lida ao abrir/receber mensagens. | Avançar o marcador de leitura até a mensagem visível (nunca retrocede). Deve devolver 204 (sem corpo); 403 THREAD_REVOKED. |
 
 ## Shell e sessão
 
-### V01 · `GET URLROOT/v1/app/version` — Obter a versão ativa antes de qualquer ação
+### V01 · `GET URLROOT/app-api/v1/app/version` — Obter a versão ativa antes de qualquer ação
 
 - **Fase:** 1 · **Escopo:** `P` · **Tags:** Shell e sessão
 - **Segurança:** pública (`security: []` — sem sessão)
@@ -228,7 +228,7 @@ _Outros exemplos de resposta disponíveis:_ `exemplos/V01_ativa.json`, `exemplos
 
 ---
 
-### V02 · `GET URLROOT/v1/app/config` — Carregar parâmetros e canais pós-login
+### V02 · `GET URLROOT/app-api/v1/app/config` — Carregar parâmetros e canais pós-login
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Shell e sessão
 - **Segurança:** Sessao, WebCookie
@@ -304,7 +304,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### V03 · `GET URLROOT/v1/sync` — Consultar alterações autorizadas desde o cursor
+### V03 · `GET URLROOT/app-api/v1/sync` — Consultar alterações autorizadas desde o cursor
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Shell e sessão
 - **Segurança:** Sessao, WebCookie
@@ -376,7 +376,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### A01 · `POST URLROOT/v1/auth/login` — Entrar com CPF e senha
+### A01 · `POST URLROOT/app-api/v1/auth/login` — Entrar com CPF e senha
 
 - **Fase:** 1 · **Escopo:** `P` · **Tags:** Shell e sessão
 - **Segurança:** pública (`security: []` — sem sessão)
@@ -479,7 +479,7 @@ _Outros exemplos de resposta disponíveis:_ `exemplos/A01_aprovada.json`, `exemp
 
 ---
 
-### A02 · `POST URLROOT/v1/auth/refresh` — Rotacionar os tokens de uma sessão
+### A02 · `POST URLROOT/app-api/v1/auth/refresh` — Rotacionar os tokens de uma sessão
 
 - **Fase:** 1 · **Escopo:** `T` · **Tags:** Shell e sessão
 - **Segurança:** pública (`security: []` — sem sessão)
@@ -561,7 +561,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### A03 · `POST URLROOT/v1/auth/first-password` — Substituir senha inicial e obter sessão
+### A03 · `POST URLROOT/app-api/v1/auth/first-password` — Substituir senha inicial e obter sessão
 
 - **Fase:** 1 · **Escopo:** `R` · **Tags:** Shell e sessão
 - **Segurança:** Restrita
@@ -644,7 +644,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### A04 · `POST URLROOT/v1/auth/recovery` — Solicitar ou reenviar código
+### A04 · `POST URLROOT/app-api/v1/auth/recovery` — Solicitar ou reenviar código
 
 - **Fase:** 1 · **Escopo:** `P` · **Tags:** Shell e sessão
 - **Segurança:** pública (`security: []` — sem sessão)
@@ -716,7 +716,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### A05 · `POST URLROOT/v1/auth/recovery/verify` — Validar o código
+### A05 · `POST URLROOT/app-api/v1/auth/recovery/verify` — Validar o código
 
 - **Fase:** 1 · **Escopo:** `P` · **Tags:** Shell e sessão
 - **Segurança:** pública (`security: []` — sem sessão)
@@ -787,7 +787,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### A06 · `POST URLROOT/v1/auth/recovery/reset` — Trocar senha e revogar sessões anteriores
+### A06 · `POST URLROOT/app-api/v1/auth/recovery/reset` — Trocar senha e revogar sessões anteriores
 
 - **Fase:** 1 · **Escopo:** `X` · **Tags:** Shell e sessão
 - **Segurança:** Redefinicao
@@ -842,7 +842,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### A07 · `DELETE URLROOT/v1/auth/sessions/current` — Sair da instalação ou sessão atual do navegador
+### A07 · `DELETE URLROOT/app-api/v1/auth/sessions/current` — Sair da instalação ou sessão atual do navegador
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Shell e sessão
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -880,7 +880,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### A08 · `GET URLROOT/v1/auth/sessions` — Listar acessos do próprio CPF
+### A08 · `GET URLROOT/app-api/v1/auth/sessions` — Listar acessos do próprio CPF
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Shell e sessão
 - **Segurança:** Sessao, WebCookie
@@ -950,7 +950,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### A09 · `DELETE URLROOT/v1/auth/sessions/{sessionId}` — Revogar outra sessão do mesmo CPF
+### A09 · `DELETE URLROOT/app-api/v1/auth/sessions/{sessionId}` — Revogar outra sessão do mesmo CPF
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Shell e sessão
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -990,7 +990,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### W01 · `GET URLROOT/v1/auth/web/session` — Restaurar a sessão Web em recarga ou nova aba
+### W01 · `GET URLROOT/app-api/v1/auth/web/session` — Restaurar a sessão Web em recarga ou nova aba
 
 - **Fase:** 1 · **Escopo:** `W` · **Tags:** Shell e sessão
 - **Segurança:** WebCookie
@@ -1044,7 +1044,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### W02 · `POST URLROOT/v1/auth/web/renew` — Renovar sessão Web ainda válida
+### W02 · `POST URLROOT/app-api/v1/auth/web/renew` — Renovar sessão Web ainda válida
 
 - **Fase:** 1 · **Escopo:** `W` · **Tags:** Shell e sessão
 - **Segurança:** WebCookie, Csrf
@@ -1106,7 +1106,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ## Conta e contatos
 
-### P01 · `GET URLROOT/v1/me` — Perfil, identificação mascarada e acesso à navegação
+### P01 · `GET URLROOT/app-api/v1/me` — Perfil, identificação mascarada e acesso à navegação
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Conta e contatos
 - **Segurança:** Sessao, WebCookie
@@ -1170,7 +1170,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### P02 · `GET URLROOT/v1/people/{personId}` — Ficha pessoal ou contato acessível
+### P02 · `GET URLROOT/app-api/v1/people/{personId}` — Ficha pessoal ou contato acessível
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Conta e contatos
 - **Segurança:** Sessao, WebCookie
@@ -1305,7 +1305,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### P03 · `POST URLROOT/v1/contacts/search` — Pesquisar apenas nos próprios contatos
+### P03 · `POST URLROOT/app-api/v1/contacts/search` — Pesquisar apenas nos próprios contatos
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Conta e contatos
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -1405,7 +1405,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### P04 · `POST URLROOT/v1/contacts/lookup` — Consultar CPF completo e válido
+### P04 · `POST URLROOT/app-api/v1/contacts/lookup` — Consultar CPF completo e válido
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Conta e contatos
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -1488,7 +1488,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### P05 · `POST URLROOT/v1/contacts/links` — Vincular cadastro existente
+### P05 · `POST URLROOT/app-api/v1/contacts/links` — Vincular cadastro existente
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Conta e contatos
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -1572,7 +1572,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### P06 · `POST URLROOT/v1/contacts` — Criar pessoa e vínculo em análise
+### P06 · `POST URLROOT/app-api/v1/contacts` — Criar pessoa e vínculo em análise
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Conta e contatos
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -1735,7 +1735,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### P07 · `DELETE URLROOT/v1/contacts/{personId}` — Remover somente vínculo privado
+### P07 · `DELETE URLROOT/app-api/v1/contacts/{personId}` — Remover somente vínculo privado
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Conta e contatos
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -1777,7 +1777,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### P08 · `POST URLROOT/v1/people/{personId}/requests/{requestId}/responses` — Responder exigência do cadastro
+### P08 · `POST URLROOT/app-api/v1/people/{personId}/requests/{requestId}/responses` — Responder exigência do cadastro
 
 - **Fase:** 1 · **Escopo:** `AR` · **Tags:** Conta e contatos
 - **Segurança:** Sessao, Restrita, WebCookie, Csrf
@@ -1863,7 +1863,7 @@ _Outros exemplos de resposta disponíveis:_ `exemplos/P08_documento.json`, `exem
 
 ## Aparência, alertas e dispositivos
 
-### P09 · `GET URLROOT/v1/me/installations/{installationId}/appearance` — Buscar preferência desta instalação
+### P09 · `GET URLROOT/app-api/v1/me/installations/{installationId}/appearance` — Buscar preferência desta instalação
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Aparência, alertas e dispositivos
 - **Segurança:** Sessao, WebCookie
@@ -1921,7 +1921,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### P10 · `PUT URLROOT/v1/me/installations/{installationId}/appearance` — Gravar escolha explícita do tema
+### P10 · `PUT URLROOT/app-api/v1/me/installations/{installationId}/appearance` — Gravar escolha explícita do tema
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Aparência, alertas e dispositivos
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -1993,7 +1993,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### N01 · `GET URLROOT/v1/notifications` — Listar avisos e contador de não lidos
+### N01 · `GET URLROOT/app-api/v1/notifications` — Listar avisos e contador de não lidos
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Aparência, alertas e dispositivos
 - **Segurança:** Sessao, WebCookie
@@ -2074,7 +2074,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### N02 · `PUT URLROOT/v1/notifications/{noticeId}/read` — Marcar um aviso próprio como lido
+### N02 · `PUT URLROOT/app-api/v1/notifications/{noticeId}/read` — Marcar um aviso próprio como lido
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Aparência, alertas e dispositivos
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -2128,7 +2128,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### N03 · `PUT URLROOT/v1/notifications/read` — Marcar o conjunto já recebido
+### N03 · `PUT URLROOT/app-api/v1/notifications/read` — Marcar o conjunto já recebido
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Aparência, alertas e dispositivos
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -2196,7 +2196,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### N04 · `GET URLROOT/v1/me/notification-preferences` — Obter preferências por assunto
+### N04 · `GET URLROOT/app-api/v1/me/notification-preferences` — Obter preferências por assunto
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Aparência, alertas e dispositivos
 - **Segurança:** Sessao, WebCookie
@@ -2254,7 +2254,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### N05 · `PUT URLROOT/v1/me/notification-preferences` — Salvar preferências por assunto
+### N05 · `PUT URLROOT/app-api/v1/me/notification-preferences` — Salvar preferências por assunto
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Aparência, alertas e dispositivos
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -2342,7 +2342,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### N06 · `PUT URLROOT/v1/me/push/{installationId}` — Registrar ou atualizar o canal autorizado
+### N06 · `PUT URLROOT/app-api/v1/me/push/{installationId}` — Registrar ou atualizar o canal autorizado
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Aparência, alertas e dispositivos
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -2409,7 +2409,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### N07 · `DELETE URLROOT/v1/me/push/{installationId}` — Desativar entregas nesta instalação
+### N07 · `DELETE URLROOT/app-api/v1/me/push/{installationId}` — Desativar entregas nesta instalação
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Aparência, alertas e dispositivos
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -2451,7 +2451,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ## Pauta, equipe, presença e ata
 
-### E01 · `GET URLROOT/v1/home` — Resumo pessoal e atalhos
+### E01 · `GET URLROOT/app-api/v1/home` — Resumo pessoal e atalhos
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Pauta, equipe, presença e ata
 - **Segurança:** Sessao, WebCookie
@@ -2608,7 +2608,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### E02 · `GET URLROOT/v1/agenda/calendar` — Marcadores e próximas datas
+### E02 · `GET URLROOT/app-api/v1/agenda/calendar` — Marcadores e próximas datas
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Pauta, equipe, presença e ata
 - **Segurança:** Sessao, WebCookie
@@ -2685,7 +2685,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### E03 · `GET URLROOT/v1/events` — Lista da pauta e filtro de pendências
+### E03 · `GET URLROOT/app-api/v1/events` — Lista da pauta e filtro de pendências
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Pauta, equipe, presença e ata
 - **Segurança:** Sessao, WebCookie
@@ -2780,7 +2780,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### E04 · `GET URLROOT/v1/events/{eventId}` — Detalhes e ações autorizadas
+### E04 · `GET URLROOT/app-api/v1/events/{eventId}` — Detalhes e ações autorizadas
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Pauta, equipe, presença e ata
 - **Segurança:** Sessao, WebCookie
@@ -3054,7 +3054,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### E05 · `GET URLROOT/v1/events/{eventId}/team` — Equipe, presença e histórico permitido
+### E05 · `GET URLROOT/app-api/v1/events/{eventId}/team` — Equipe, presença e histórico permitido
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Pauta, equipe, presença e ata
 - **Segurança:** Sessao, WebCookie
@@ -3165,7 +3165,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### E06 · `PUT URLROOT/v1/events/{eventId}/team` — Substituir a composição inteira
+### E06 · `PUT URLROOT/app-api/v1/events/{eventId}/team` — Substituir a composição inteira
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Pauta, equipe, presença e ata
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -3321,7 +3321,7 @@ _Outros exemplos de resposta disponíveis:_ `exemplos/E06_grupo.json`, `exemplos
 
 ---
 
-### E07 · `POST URLROOT/v1/events/{eventId}/check-ins` — Registrar a própria presença sem GPS
+### E07 · `POST URLROOT/app-api/v1/events/{eventId}/check-ins` — Registrar a própria presença sem GPS
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Pauta, equipe, presença e ata
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -3413,7 +3413,7 @@ _Outros exemplos de resposta disponíveis:_ `exemplos/E07_declaracao.json`, `exe
 
 ---
 
-### E08 · `POST URLROOT/v1/events/{eventId}/finish` — Registrar término efetivo
+### E08 · `POST URLROOT/app-api/v1/events/{eventId}/finish` — Registrar término efetivo
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Pauta, equipe, presença e ata
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -3706,7 +3706,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### E09 · `GET URLROOT/v1/events/{eventId}/minutes` — Consultar estado e protocolo da ata
+### E09 · `GET URLROOT/app-api/v1/events/{eventId}/minutes` — Consultar estado e protocolo da ata
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Pauta, equipe, presença e ata
 - **Segurança:** Sessao, WebCookie
@@ -3800,7 +3800,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### E10 · `POST URLROOT/v1/events/{eventId}/minutes` — Protocolar a primeira ata válida
+### E10 · `POST URLROOT/app-api/v1/events/{eventId}/minutes` — Protocolar a primeira ata válida
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Pauta, equipe, presença e ata
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -3904,7 +3904,7 @@ _Outros exemplos de resposta disponíveis:_ `exemplos/E10_ata.json`, `exemplos/E
 
 ---
 
-### E11 · `POST URLROOT/v1/events/{eventId}/coverage-alerts` — Solicitar conferência de ausência coletiva
+### E11 · `POST URLROOT/app-api/v1/events/{eventId}/coverage-alerts` — Solicitar conferência de ausência coletiva
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Pauta, equipe, presença e ata
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -3986,7 +3986,7 @@ _Outros exemplos de resposta disponíveis:_ `exemplos/E11_alerta.json`, `exemplo
 
 ## Ofertas
 
-### O01 · `GET URLROOT/v1/offers` — Convites ativos em ordem de expiração
+### O01 · `GET URLROOT/app-api/v1/offers` — Convites ativos em ordem de expiração
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Ofertas
 - **Segurança:** Sessao, WebCookie
@@ -4080,7 +4080,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### O02 · `GET URLROOT/v1/offers/{offerId}` — Termos, validade e situação da oferta
+### O02 · `GET URLROOT/app-api/v1/offers/{offerId}` — Termos, validade e situação da oferta
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Ofertas
 - **Segurança:** Sessao, WebCookie
@@ -4167,7 +4167,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### O03 · `GET URLROOT/v1/offers/history` — Histórico pessoal de ofertas
+### O03 · `GET URLROOT/app-api/v1/offers/history` — Histórico pessoal de ofertas
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Ofertas
 - **Segurança:** Sessao, WebCookie
@@ -4262,7 +4262,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### O04 · `POST URLROOT/v1/offers/{offerId}/accept` — Aceitar e vincular a equipe
+### O04 · `POST URLROOT/app-api/v1/offers/{offerId}/accept` — Aceitar e vincular a equipe
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Ofertas
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -4354,7 +4354,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### O05 · `POST URLROOT/v1/offers/{offerId}/decline` — Recusar e liberar a vez seguinte
+### O05 · `POST URLROOT/app-api/v1/offers/{offerId}/decline` — Recusar e liberar a vez seguinte
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Ofertas
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -4447,7 +4447,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ## Financeiro
 
-### F01 · `GET URLROOT/v1/finance/payments` — Extrato pessoal
+### F01 · `GET URLROOT/app-api/v1/finance/payments` — Extrato pessoal
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Financeiro
 - **Segurança:** Sessao, WebCookie
@@ -4546,7 +4546,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### F02 · `GET URLROOT/v1/finance/payments/{paymentId}` — Lançamento e dados para compartilhamento
+### F02 · `GET URLROOT/app-api/v1/finance/payments/{paymentId}` — Lançamento e dados para compartilhamento
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Financeiro
 - **Segurança:** Sessao, WebCookie
@@ -4628,7 +4628,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### F03 · `GET URLROOT/v1/finance/days` — Dias com movimentação do favorecido
+### F03 · `GET URLROOT/app-api/v1/finance/days` — Dias com movimentação do favorecido
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Financeiro
 - **Segurança:** Sessao, WebCookie
@@ -4685,7 +4685,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### F04 · `POST URLROOT/v1/finance/mail/preview` — Prévia do resumo ou do comprovante
+### F04 · `POST URLROOT/app-api/v1/finance/mail/preview` — Prévia do resumo ou do comprovante
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Financeiro
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -4808,7 +4808,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### F05 · `POST URLROOT/v1/finance/mail` — Enfileirar envio ao endereço cadastrado
+### F05 · `POST URLROOT/app-api/v1/finance/mail` — Enfileirar envio ao endereço cadastrado
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Financeiro
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -4941,7 +4941,7 @@ _Outros exemplos de resposta disponíveis:_ `exemplos/F05_comprovante.json`, `ex
 
 ---
 
-### F06 · `GET URLROOT/v1/finance/mail` — Fila e histórico de solicitações próprias
+### F06 · `GET URLROOT/app-api/v1/finance/mail` — Fila e histórico de solicitações próprias
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Financeiro
 - **Segurança:** Sessao, WebCookie
@@ -5063,7 +5063,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### F07 · `GET URLROOT/v1/finance/mail/{mailId}` — Protocolo e estado do envio
+### F07 · `GET URLROOT/app-api/v1/finance/mail/{mailId}` — Protocolo e estado do envio
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Financeiro
 - **Segurança:** Sessao, WebCookie
@@ -5178,7 +5178,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ## Arquivos
 
-### U00 · `GET URLROOT/v1/files/policy` — Consultar os formatos e a seleção permitidos para este envio
+### U00 · `GET URLROOT/app-api/v1/files/policy` — Consultar os formatos e a seleção permitidos para este envio
 
 - **Fase:** 1 · **Escopo:** `AR` · **Tags:** Arquivos
 - **Segurança:** Sessao, Restrita, WebCookie
@@ -5308,7 +5308,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### U01 · `POST URLROOT/v1/uploads` — Reservar upload por finalidade
+### U01 · `POST URLROOT/app-api/v1/uploads` — Reservar upload por finalidade
 
 - **Fase:** 1 · **Escopo:** `AR` · **Tags:** Arquivos
 - **Segurança:** Sessao, Restrita, WebCookie, Csrf
@@ -5410,7 +5410,7 @@ _Outros exemplos de resposta disponíveis:_ `exemplos/U01_ata.json`, `exemplos/U
 
 ---
 
-### U02 · `PUT URLROOT/v1/uploads/{uploadId}/chunks/{offset}` — Enviar um bloco a partir do byte indicado
+### U02 · `PUT URLROOT/app-api/v1/uploads/{uploadId}/chunks/{offset}` — Enviar um bloco a partir do byte indicado
 
 - **Fase:** 1 · **Escopo:** `AR` · **Tags:** Arquivos
 - **Segurança:** Sessao, Restrita, WebCookie, Csrf
@@ -5496,7 +5496,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### U03 · `GET URLROOT/v1/uploads/{uploadId}` — Consultar progresso ou análise
+### U03 · `GET URLROOT/app-api/v1/uploads/{uploadId}` — Consultar progresso ou análise
 
 - **Fase:** 1 · **Escopo:** `AR` · **Tags:** Arquivos
 - **Segurança:** Sessao, Restrita, WebCookie
@@ -5578,7 +5578,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### U05 · `DELETE URLROOT/v1/uploads/{uploadId}` — Cancelar temporário do solicitante
+### U05 · `DELETE URLROOT/app-api/v1/uploads/{uploadId}` — Cancelar temporário do solicitante
 
 - **Fase:** 1 · **Escopo:** `AR` · **Tags:** Arquivos
 - **Segurança:** Sessao, Restrita, WebCookie, Csrf
@@ -5618,7 +5618,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### U04 · `POST URLROOT/v1/uploads/{uploadId}/complete` — Finalizar bytes e iniciar verificação
+### U04 · `POST URLROOT/app-api/v1/uploads/{uploadId}/complete` — Finalizar bytes e iniciar verificação
 
 - **Fase:** 1 · **Escopo:** `AR` · **Tags:** Arquivos
 - **Segurança:** Sessao, Restrita, WebCookie, Csrf
@@ -5709,7 +5709,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### U06 · `GET URLROOT/v1/files/{fileId}/content` — Baixar arquivo após nova verificação de acesso
+### U06 · `GET URLROOT/app-api/v1/files/{fileId}/content` — Baixar arquivo após nova verificação de acesso
 
 - **Fase:** 1 · **Escopo:** `A` · **Tags:** Arquivos
 - **Segurança:** Sessao, WebCookie
@@ -5750,7 +5750,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ## Fase 2 · localização e atendimento
 
-### G01 · `GET URLROOT/v1/events/{eventId}/location` — Obter o destino e a política de precisão
+### G01 · `GET URLROOT/app-api/v1/events/{eventId}/location` — Obter o destino e a política de precisão
 
 - **Fase:** 2 · **Escopo:** `A` · **Tags:** Fase 2 · localização e atendimento
 - **Segurança:** Sessao, WebCookie
@@ -5813,7 +5813,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### G02 · `POST URLROOT/v1/events/{eventId}/location-check-ins` — Confirmar presencial com posição ou justificativa
+### G02 · `POST URLROOT/app-api/v1/events/{eventId}/location-check-ins` — Confirmar presencial com posição ou justificativa
 
 - **Fase:** 2 · **Escopo:** `A` · **Tags:** Fase 2 · localização e atendimento
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -5926,7 +5926,7 @@ _Outros exemplos de resposta disponíveis:_ `exemplos/G02_fora.json`, `exemplos/
 
 ---
 
-### C01 · `GET URLROOT/v1/chat/threads` — Conversas permitidas e contadores
+### C01 · `GET URLROOT/app-api/v1/chat/threads` — Conversas permitidas e contadores
 
 - **Fase:** 2 · **Escopo:** `A` · **Tags:** Fase 2 · localização e atendimento
 - **Segurança:** Sessao, WebCookie
@@ -5999,7 +5999,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### C02 · `GET URLROOT/v1/chat/threads/{threadId}/messages` — Histórico ou mensagens alteradas desde cursor
+### C02 · `GET URLROOT/app-api/v1/chat/threads/{threadId}/messages` — Histórico ou mensagens alteradas desde cursor
 
 - **Fase:** 2 · **Escopo:** `A` · **Tags:** Fase 2 · localização e atendimento
 - **Segurança:** Sessao, WebCookie
@@ -6091,7 +6091,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### C03 · `POST URLROOT/v1/chat/threads/{threadId}/messages` — Enviar texto ou anexo
+### C03 · `POST URLROOT/app-api/v1/chat/threads/{threadId}/messages` — Enviar texto ou anexo
 
 - **Fase:** 2 · **Escopo:** `A` · **Tags:** Fase 2 · localização e atendimento
 - **Segurança:** Sessao, WebCookie, Csrf
@@ -6181,7 +6181,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 
 ---
 
-### C04 · `PUT URLROOT/v1/chat/threads/{threadId}/read` — Avançar leitura até mensagem visível
+### C04 · `PUT URLROOT/app-api/v1/chat/threads/{threadId}/read` — Avançar leitura até mensagem visível
 
 - **Fase:** 2 · **Escopo:** `A` · **Tags:** Fase 2 · localização e atendimento
 - **Segurança:** Sessao, WebCookie, Csrf

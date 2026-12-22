@@ -1004,7 +1004,7 @@ Se uma revisão exigir ajuste, reabrir as tarefas atingidas, corrigir a experiê
 
 1. Percorrer os roteiros com a revisão aprovada. Para cada gesto, abertura, atualização de fundo e retomada, registrar quem executa, o que precisa consultar ou alterar e qual resultado aparece.
 2. Separar interação puramente visual, função do sistema operacional, leitura de negócio e alteração de negócio. Reunir intenções iguais, mesmo quando partirem de telas diferentes.
-3. Atribuir a cada operação remota um identificador, método, caminho relativo a `{URLROOT}/v1`, escopo e telas consumidoras. Revisar permissões por participação, sessão ou instalação.
+3. Atribuir a cada operação remota um identificador, método, caminho relativo a `{URLROOT}/app-api/v1`, escopo e telas consumidoras. Revisar permissões por participação, sessão ou instalação.
 4. Incluir as operações sem botão visível, como a verificação de versão na abertura e a reconciliação de presenças. Remover da lista ativa as hipóteses que não correspondam ao produto e manter o histórico dos IDs.
 
 | Origem aprovada | Intenção | Tratamento proposto |
@@ -1022,7 +1022,7 @@ As tabelas listam 61 operações para a F1 e seis adicionais para a F2. Uma tela
 
 #### Shell e sessão
 
-| Operação | Intenção | Método e caminho após `/v1` | Telas |
+| Operação | Intenção | Método e caminho após `/app-api/v1` | Telas |
 | --- | --- | --- | --- |
 | [V01](#V01) | Obter a versão ativa antes de qualquer ação | `GET /app/version` | [T01](#T01) · [T02](#T02) · [T09](#T09) |
 | [V02](#V02) | Carregar parâmetros e canais pós-login | `GET /app/config` | [T04](#T04) · [T09](#T09) |
@@ -1041,7 +1041,7 @@ As tabelas listam 61 operações para a F1 e seis adicionais para a F2. Uma tela
 
 #### Conta e contatos
 
-| Operação | Intenção | Método e caminho após `/v1` | Telas |
+| Operação | Intenção | Método e caminho após `/app-api/v1` | Telas |
 | --- | --- | --- | --- |
 | [P01](#P01) | Perfil, identificação mascarada e acesso à navegação | `GET /me` | [T04](#T04) · [T09](#T09) · [T20](#T20) |
 | [P02](#P02) | Ficha pessoal ou contato acessível | `GET /people/{personId}` | [T20](#T20) · [T23](#T23) · [T25](#T25) |
@@ -1054,7 +1054,7 @@ As tabelas listam 61 operações para a F1 e seis adicionais para a F2. Uma tela
 
 #### Aparência, alertas e dispositivos
 
-| Operação | Intenção | Método e caminho após `/v1` | Telas |
+| Operação | Intenção | Método e caminho após `/app-api/v1` | Telas |
 | --- | --- | --- | --- |
 | [P09](#P09) | Buscar preferência desta instalação | `GET /me/installations/{installationId}/appearance` | [T04](#T04) · [T20](#T20) |
 | [P10](#P10) | Gravar escolha explícita do tema | `PUT /me/installations/{installationId}/appearance` | [T04](#T04) · [T20](#T20) |
@@ -1068,7 +1068,7 @@ As tabelas listam 61 operações para a F1 e seis adicionais para a F2. Uma tela
 
 #### Pauta, equipe, presença e ata
 
-| Operação | Intenção | Método e caminho após `/v1` | Telas |
+| Operação | Intenção | Método e caminho após `/app-api/v1` | Telas |
 | --- | --- | --- | --- |
 | [E01](#E01) | Resumo pessoal e atalhos | `GET /home` | [T10](#T10) |
 | [E02](#E02) | Marcadores e próximas datas | `GET /agenda/calendar` | [T10](#T10) · [T11](#T11) |
@@ -1084,7 +1084,7 @@ As tabelas listam 61 operações para a F1 e seis adicionais para a F2. Uma tela
 
 #### Ofertas
 
-| Operação | Intenção | Método e caminho após `/v1` | Telas |
+| Operação | Intenção | Método e caminho após `/app-api/v1` | Telas |
 | --- | --- | --- | --- |
 | [O01](#O01) | Convites ativos em ordem de expiração | `GET /offers` | [T27](#T27) |
 | [O02](#O02) | Termos, validade e situação da oferta | `GET /offers/{offerId}` | [T14](#T14) · [T28](#T28) · [T29](#T29) |
@@ -1094,7 +1094,7 @@ As tabelas listam 61 operações para a F1 e seis adicionais para a F2. Uma tela
 
 #### Financeiro
 
-| Operação | Intenção | Método e caminho após `/v1` | Telas |
+| Operação | Intenção | Método e caminho após `/app-api/v1` | Telas |
 | --- | --- | --- | --- |
 | [F01](#F01) | Extrato pessoal | `GET /finance/payments` | [T30](#T30) |
 | [F02](#F02) | Lançamento e dados para impressão | `GET /finance/payments/{paymentId}` | [T31](#T31) |
@@ -1106,7 +1106,7 @@ As tabelas listam 61 operações para a F1 e seis adicionais para a F2. Uma tela
 
 #### Arquivos
 
-| Operação | Intenção | Método e caminho após `/v1` | Telas |
+| Operação | Intenção | Método e caminho após `/app-api/v1` | Telas |
 | --- | --- | --- | --- |
 | [U00](#U00) | Consultar os formatos e a seleção permitidos para este envio | `GET /files/policy` | [T18](#T18) · [T25](#T25) · [T26](#T26) · [T38](#T38) |
 | [U01](#U01) | Reservar upload por finalidade | `POST /uploads` | [T18](#T18) · [T25](#T25) · [T26](#T26) · [T38](#T38) |
@@ -1118,7 +1118,7 @@ As tabelas listam 61 operações para a F1 e seis adicionais para a F2. Uma tela
 
 #### Fase 2 · localização e atendimento
 
-| Operação | Intenção | Método e caminho após `/v1` | Telas |
+| Operação | Intenção | Método e caminho após `/app-api/v1` | Telas |
 | --- | --- | --- | --- |
 | [G01](#G01) | Obter o destino e a política de precisão | `GET /events/{eventId}/location` | [T36](#T36) |
 | [G02](#G02) | Confirmar presencial com posição ou justificativa | `POST /events/{eventId}/location-check-ins` | [T36](#T36) |
@@ -1144,7 +1144,7 @@ Para cada operação, especificar parâmetros de caminho e consulta, cabeçalhos
 
 ### 5.1 Regras de transporte
 
-- Definir `URLROOT` por ambiente na composição da aplicação, sem barra final. Toda rota relativa deste catálogo começa em **`{URLROOT}/v1`**. A chamada V01 em produção fica em `GET {URLROOT}/v1/app/version?platform=ANDROID&channel=PRODUCTION`. O host é fornecido pela EZ-Doc. Não gravar credenciais na configuração.
+- Definir `URLROOT` por ambiente na composição da aplicação, sem barra final. Toda rota relativa deste catálogo começa em **`{URLROOT}/app-api/v1`**. A chamada V01 em produção fica em `GET {URLROOT}/app-api/v1/app/version?platform=ANDROID&channel=PRODUCTION`. O host é fornecido pela EZ-Doc. Não gravar credenciais na configuração.
 - Publicar apenas por HTTPS. Usar JSON UTF-8 e nomes de campo em inglês com mensagens apresentadas em pt-BR. O aplicativo usa REST para todos os dados e comandos de negócio, inclusive sincronização, preferências, notificações, recibos e transferências. Não conectar o cliente ao banco, a filas internas ou a um SDK que funcione como banco paralelo.
 - Desenhar um SVG local, abrir um seletor, mudar foco, pedir biometria, expandir um cartão, imprimir dados já autorizados, girar a tela ou cancelar um diálogo sem efeito persistente são ações locais. A loja e a sala online usam URLs validadas. O WhatsApp de operação é acionado exclusivamente pelo servidor. Push é transporte de aviso. Todo conteúdo e autorização são obtidos pela API.
 - Na primeira carga não há requisição funcional antes de V01. Na Web o navegador precisa antes carregar o documento e os arquivos estáticos. V01 é a primeira chamada da aplicação. Enviar `X-Request-Id` UUID em todas as operações. Nas demais, enviar também `X-App-Platform`, `X-App-Channel`, `X-App-Version` e `X-App-Build`. Não confiar nos cabeçalhos como prova de identidade.
@@ -1175,7 +1175,7 @@ Cada ID corresponde a um `operationId` no arquivo `openapi.yaml`. Nas tabelas, o
 
 #### Shell e sessão
 
-| ID | Método e rota após /v1 | Acesso | Consulta | Corpo | Sucesso | Telas |
+| ID | Método e rota após /app-api/v1 | Acesso | Consulta | Corpo | Sucesso | Telas |
 | --- | --- | --- | --- | --- | --- | --- |
 | <a id="V01"></a>**V01** | `GET /app/version` | P | `platform:Platform channel:Channel` | — | `200 VersionPolicy` | [T01](#T01) · [T02](#T02) · [T09](#T09) |
 | <a id="V02"></a>**V02** | `GET /app/config` | A | — | — | `200 Config` | [T04](#T04) · [T09](#T09) |
@@ -1194,7 +1194,7 @@ Cada ID corresponde a um `operationId` no arquivo `openapi.yaml`. Nas tabelas, o
 
 #### Conta e contatos
 
-| ID | Método e rota após /v1 | Acesso | Consulta | Corpo | Sucesso | Telas |
+| ID | Método e rota após /app-api/v1 | Acesso | Consulta | Corpo | Sucesso | Telas |
 | --- | --- | --- | --- | --- | --- | --- |
 | <a id="P01"></a>**P01** | `GET /me` | A | — | — | `200 Self` | [T04](#T04) · [T09](#T09) · [T20](#T20) |
 | <a id="P02"></a>**P02** | `GET /people/{personId}` | A | — | — | `200 PersonDetail` | [T20](#T20) · [T23](#T23) · [T25](#T25) |
@@ -1207,7 +1207,7 @@ Cada ID corresponde a um `operationId` no arquivo `openapi.yaml`. Nas tabelas, o
 
 #### Aparência, alertas e dispositivos
 
-| ID | Método e rota após /v1 | Acesso | Consulta | Corpo | Sucesso | Telas |
+| ID | Método e rota após /app-api/v1 | Acesso | Consulta | Corpo | Sucesso | Telas |
 | --- | --- | --- | --- | --- | --- | --- |
 | <a id="P09"></a>**P09** | `GET /me/installations/{installationId}/appearance` | A | — | — | `200 Appearance ou 204` | [T04](#T04) · [T20](#T20) |
 | <a id="P10"></a>**P10** | `PUT /me/installations/{installationId}/appearance` | A | — | `Appearance` | `200 Appearance` | [T04](#T04) · [T20](#T20) |
@@ -1221,7 +1221,7 @@ Cada ID corresponde a um `operationId` no arquivo `openapi.yaml`. Nas tabelas, o
 
 #### Pauta, equipe, presença e ata
 
-| ID | Método e rota após /v1 | Acesso | Consulta | Corpo | Sucesso | Telas |
+| ID | Método e rota após /app-api/v1 | Acesso | Consulta | Corpo | Sucesso | Telas |
 | --- | --- | --- | --- | --- | --- | --- |
 | <a id="E01"></a>**E01** | `GET /home` | A | — | — | `200 Home` | [T10](#T10) |
 | <a id="E02"></a>**E02** | `GET /agenda/calendar` | A | `month:dia after:date` | — | `200 Calendar` | [T10](#T10) · [T11](#T11) |
@@ -1237,7 +1237,7 @@ Cada ID corresponde a um `operationId` no arquivo `openapi.yaml`. Nas tabelas, o
 
 #### Ofertas
 
-| ID | Método e rota após /v1 | Acesso | Consulta | Corpo | Sucesso | Telas |
+| ID | Método e rota após /app-api/v1 | Acesso | Consulta | Corpo | Sucesso | Telas |
 | --- | --- | --- | --- | --- | --- | --- |
 | <a id="O01"></a>**O01** | `GET /offers` | A | `cursor?:str limit?:count` | — | `200 Offers` | [T27](#T27) |
 | <a id="O02"></a>**O02** | `GET /offers/{offerId}` | A | — | — | `200 Offer` | [T14](#T14) · [T28](#T28) · [T29](#T29) |
@@ -1247,7 +1247,7 @@ Cada ID corresponde a um `operationId` no arquivo `openapi.yaml`. Nas tabelas, o
 
 #### Financeiro
 
-| ID | Método e rota após /v1 | Acesso | Consulta | Corpo | Sucesso | Telas |
+| ID | Método e rota após /app-api/v1 | Acesso | Consulta | Corpo | Sucesso | Telas |
 | --- | --- | --- | --- | --- | --- | --- |
 | <a id="F01"></a>**F01** | `GET /finance/payments` | A | `days:period status?:PENDING / PAID cursor?:str limit?:count` | — | `200 Statement` | [T30](#T30) |
 | <a id="F02"></a>**F02** | `GET /finance/payments/{paymentId}` | A | — | — | `200 Payment` | [T31](#T31) |
@@ -1259,7 +1259,7 @@ Cada ID corresponde a um `operationId` no arquivo `openapi.yaml`. Nas tabelas, o
 
 #### Arquivos
 
-| ID | Método e rota após /v1 | Acesso | Consulta | Corpo | Sucesso | Telas |
+| ID | Método e rota após /app-api/v1 | Acesso | Consulta | Corpo | Sucesso | Telas |
 | --- | --- | --- | --- | --- | --- | --- |
 | <a id="U00"></a>**U00** | `GET /files/policy` | AR | `purpose:MINUTES / SUPPLEMENT / CHAT targetId:id` | — | `200 FilePolicy` | [T18](#T18) · [T25](#T25) · [T26](#T26) · [T38](#T38) |
 | <a id="U01"></a>**U01** | `POST /uploads` | AR | — | `UploadStart` | `201 Upload` | [T18](#T18) · [T25](#T25) · [T26](#T26) · [T38](#T38) |
@@ -1271,7 +1271,7 @@ Cada ID corresponde a um `operationId` no arquivo `openapi.yaml`. Nas tabelas, o
 
 #### Fase 2 · localização e atendimento
 
-| ID | Método e rota após /v1 | Acesso | Consulta | Corpo | Sucesso | Telas |
+| ID | Método e rota após /app-api/v1 | Acesso | Consulta | Corpo | Sucesso | Telas |
 | --- | --- | --- | --- | --- | --- | --- |
 | <a id="G01"></a>**G01** | `GET /events/{eventId}/location` | A | — | — | `200 GeoContext` | [T36](#T36) |
 | <a id="G02"></a>**G02** | `POST /events/{eventId}/location-check-ins` | A | — | `GeoCheck` | `201 CheckReceipt ou 200` | [T36](#T36) |
@@ -1429,7 +1429,7 @@ Os cabeçalhos comuns, a autenticação e os nomes de parâmetros constam na se�
 
 **V01 · Versão e build coincidem**
 
-`GET URLROOT/v1/app/version?platform=ANDROID&channel=TEST`
+`GET URLROOT/app-api/v1/app/version?platform=ANDROID&channel=TEST`
 
 Retorno HTTP 200
 
@@ -1449,7 +1449,7 @@ Retorno HTTP 200
 
 **W01 · Recarga com cookie de sessão**
 
-`GET URLROOT/v1/auth/web/session`
+`GET URLROOT/app-api/v1/auth/web/session`
 
 Retorno HTTP 200
 
@@ -1464,7 +1464,7 @@ Retorno HTTP 200
 
 **E06 · Composição de audiência · grupo**
 
-`PUT URLROOT/v1/events/4bdb0752-6af2-5155-9fe5-ef564dd4a5f9/team`
+`PUT URLROOT/app-api/v1/events/4bdb0752-6af2-5155-9fe5-ef564dd4a5f9/team`
 
 ```json
 {
@@ -1532,7 +1532,7 @@ Retorno HTTP 200
 
 **E07 · Presença presencial declarada sem localização**
 
-`POST URLROOT/v1/events/4bdb0752-6af2-5155-9fe5-ef564dd4a5f9/check-ins`
+`POST URLROOT/app-api/v1/events/4bdb0752-6af2-5155-9fe5-ef564dd4a5f9/check-ins`
 
 ```json
 {
@@ -1556,7 +1556,7 @@ Retorno HTTP 201
 
 **E11 · Conferência sem presença no prazo**
 
-`POST URLROOT/v1/events/4bdb0752-6af2-5155-9fe5-ef564dd4a5f9/coverage-alerts`
+`POST URLROOT/app-api/v1/events/4bdb0752-6af2-5155-9fe5-ef564dd4a5f9/coverage-alerts`
 
 ```json
 {
@@ -1576,7 +1576,7 @@ Retorno HTTP 200
 
 **U01 · Reserva de documento DOCX autorizada pelo backend**
 
-`POST URLROOT/v1/uploads`
+`POST URLROOT/app-api/v1/uploads`
 
 ```json
 {
@@ -1603,7 +1603,7 @@ Retorno HTTP 201
 
 **E10 · Primeira ata aceita para toda a equipe**
 
-`POST URLROOT/v1/events/4bdb0752-6af2-5155-9fe5-ef564dd4a5f9/minutes`
+`POST URLROOT/app-api/v1/events/4bdb0752-6af2-5155-9fe5-ef564dd4a5f9/minutes`
 
 ```json
 {
@@ -1635,7 +1635,7 @@ Retorno HTTP 201
 
 **E10 · Outro envio venceu a disputa. Consultar E09**
 
-`POST URLROOT/v1/events/4bdb0752-6af2-5155-9fe5-ef564dd4a5f9/minutes`
+`POST URLROOT/app-api/v1/events/4bdb0752-6af2-5155-9fe5-ef564dd4a5f9/minutes`
 
 ```json
 {
@@ -1815,7 +1815,7 @@ A saída esperada, segundo a convenção Gradle para esse diretório de módulo,
 | --- | --- |
 | Servidor e CDN | HTTPS, Content-Type `application/wasm` nos módulos Wasm, MIME adequado nos scripts e resposta real de arquivo, sem redirecionar módulos ausentes para o HTML da aplicação [W3]. |
 | Pacote e cache | Publicar todos os arquivos de uma revisão antes de trocar o ponto de entrada. Usar caminhos com hash ou diretórios de versão, sem misturar carregador antigo com Wasm novo. Revalidar a entrada e o service worker. |
-| Rotas e atualização | Reescrever rotas de navegação interna para o hospedeiro, excluindo `/v1` e arquivos estáticos. Em F5 sobre uma audiência, executar V01, restaurar sessão por W01 e validar o vínculo antes de abrir. |
+| Rotas e atualização | Reescrever rotas de navegação interna para o hospedeiro, excluindo `/app-api/v1` e arquivos estáticos. Em F5 sobre uma audiência, executar V01, restaurar sessão por W01 e validar o vínculo antes de abrir. |
 | Versão obrigatória | Ler versão e build embutidos no próprio módulo, sem usar a versão exigida pela API como se fosse a versão instalada. Ao atualizar, carregar os artefatos novos, validar o novo par e manter o cookie. |
 | Compatibilidade | Validar WasmGC e demais capacidades exigidas pelos navegadores suportados. Quando incompatível, informar como atualizar o navegador antes de tentar abrir a UI. Não desviar para a V4 ou para uma segunda aplicação HTML. |
 | Falha de rede | Exibir recuperação mínima se o módulo nem chegou a carregar. Com o módulo disponível, a Shell bloqueia pela falha de V01. Nunca armazenar respostas privadas de `/v1` no cache de distribuição. |
@@ -2823,7 +2823,7 @@ python verificar_contratos.py
 | D02 | Presença da F1 independente de GPS, abre duas horas antes, vence uma hora antes e aceita atraso até o encerramento. |
 | D03 | Cada pessoa confirma, inclusive não executores. Lembretes individuais a cada 15 minutos. Uma presença em tempo evita a escalada coletiva. |
 | D04 | Nenhuma integração de atendimento ao usuário na F1. Chat e GPS ficam para F2. WhatsApp operacional é fluxo de servidor. |
-| D05 | REST JSON em URLROOT/v1. A equipe da EZ-Doc implementa o backend. Os payloads deste plano passam por validação após a aprovação das telas e o levantamento das rotas. |
+| D05 | REST JSON em URLROOT/app-api/v1. A equipe da EZ-Doc implementa o backend. Os payloads deste plano passam por validação após a aprovação das telas e o levantamento das rotas. |
 | D06 | Igualdade de versão e build por plataforma, bloqueio sem logout, nova tentativa se indisponível e atualização pela loja ou Web. |
 | D07 | Após o primeiro login, prova nativa em toda abertura e renovação. Retorno do segundo plano exige prova a partir de 60 segundos. Sem recurso, senha do app. |
 | D08 | Preservar login no F5 e em outras abas. Solicitar credenciais após fechamento normal do navegador. Documentada a exceção de restauração de sessão pelo navegador. |
