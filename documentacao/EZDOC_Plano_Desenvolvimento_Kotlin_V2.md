@@ -1391,7 +1391,7 @@ As respostas de sucesso usam o status indicado na rota e devolvem `X-Request-Id`
 | `Payment` | `id:id` `status:PENDING / PAID` `title:str` `caseNumber:str` `beneficiary:PersonRef` `amountCents:num` `serviceDate:date` `paidAt?:at` `referenceDate:date` `receiptAvailable:bool` | BRL. referenceDate é a data de pagamento para pago ou do serviço para pendente. |
 | `PersonDetail` | `person:Contact` `phone?:fone` `email?:email` `reason?:str` `request?:Supplement` `documents?:[Attachment]` `timeline?:[Stamp]` `canRemove:bool` `canReply:bool` `activeLinks:num` `ownCpf?:cpf` `maskedPhone?:str` `maskedEmail?:str` `specialty?:str` | Para a própria pessoa, ownCpf, phone e email podem ser completos. Para terceiros só maskedPhone e maskedEmail. Motivo, pedido, anexos e respostas exigem titularidade ou criação com vínculo ainda ativo. |
 | `PersonRef` | `id:id` `name:str` `cpfMasked?:str` `oab?:oab` | Projeção contextual. Ocultar documentos e dados de contato sem autorização. |
-| `Platform` | `ANDROID / IOS / WEB` | — |
+| `Platform` | `ANDROID / IOS / WEB / WINDOWS / MACOS / LINUX` | — |
 | `PostMessage` | `text?:msg` `uploadId?:id` | Texto não vazio após trim ou anexo READY do mesmo assunto. Ambos aceitos. |
 | `PrefUpdate` | `agenda:bool` `offers:bool` `registration:bool` `messages?:bool` | Substituir preferências ativas sem apagar as ainda não disponíveis. |
 | `Preferences` | `agenda:bool` `offers:bool` `registration:bool` `messages?:bool` `revision:pos` `installationEnabled:bool` | messages ativo só na F2. installationEnabled reflete a inscrição consultada. FINANCE vai à central sem push por padrão. Ocultar uma notificação externa não altera o registro da central. |
@@ -1941,7 +1941,7 @@ A equipe da EZ-Doc implementará o serviço a partir dos payloads, regras e test
 
 | Campo | Regra |
 | --- | --- |
-| platform e channel | Chave composta. ANDROID, IOS ou WEB. Isolar teste de produção. |
+| platform e channel | Chave composta. ANDROID, IOS, WEB, WINDOWS, MACOS ou LINUX. Isolar teste de produção. |
 | version_name e build_number | Texto de versão e número de build positivo. A equipe deve manter uma sequência numérica de builds nos três pipelines. Comparação exata apenas com a respectiva linha. |
 | revision | Crescente a cada publicação. Alteração condicional com a revisão lida pelo serviço interno. |
 | update_url e message | Endereço HTTPS previamente permitido para a loja ou a origem Web da plataforma. Mensagem localizada e ação de atualização. |
@@ -1960,7 +1960,7 @@ A API pública V01 lê a tabela corrente e inclui o relógio do servidor. A publ
 BEGIN;
 
 CREATE TABLE app_version_current (
-    platform       varchar(7)  NOT NULL CHECK (platform IN ('ANDROID','IOS','WEB')),
+    platform       varchar(7)  NOT NULL CHECK (platform IN ('ANDROID','IOS','WEB','WINDOWS','MACOS','LINUX')),
     channel        varchar(10) NOT NULL CHECK (channel IN ('PRODUCTION','TEST')),
     version_name   text NOT NULL CHECK (length(btrim(version_name)) > 0 AND version_name = btrim(version_name)),
     build_number   bigint NOT NULL CHECK (build_number > 0),

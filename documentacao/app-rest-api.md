@@ -26,7 +26,7 @@ Documento gerado a partir de `documentacao/EZDOC_Implementacao/openapi.yaml` (Op
 
 | Header | Onde | Obrigatório | Descrição |
 |---|---|---|---|
-| `X-App-Platform` | header | sim (exceto onde indicado) | Plataforma do app: `ANDROID`, `IOS` ou `WEB`. |
+| `X-App-Platform` | header | sim (exceto onde indicado) | Plataforma do app: `ANDROID`, `IOS`, `WEB`, `WINDOWS`, `MACOS` ou `LINUX`. |
 | `X-App-Channel` | header | sim | Canal do app: `PRODUCTION` ou `TEST`. |
 | `X-App-Version` | header | sim | Versão instalada (`versionName`), ex.: `0.5.0`. |
 | `X-App-Build` | header | sim | Número de build/versionCode inteiro (>= 1). |
@@ -171,7 +171,7 @@ Os códigos HTTP de erro aparecem em cada operação; o corpo segue este modelo 
 
 | Nome | Onde | Obrigatório | Tipo/valores | Descrição |
 |---|---|---|---|---|
-| `platform` | query | sim | `Platform (enum[ANDROID, IOS, WEB])` | Plataforma que está chamando (ANDROID, IOS ou WEB). |
+| `platform` | query | sim | `Platform (enum[ANDROID, IOS, WEB, WINDOWS, MACOS, LINUX])` | Plataforma que está chamando (ANDROID, IOS, WEB, WINDOWS, MACOS ou LINUX). |
 | `channel` | query | sim | `Channel (enum[PRODUCTION, TEST])` | Canal do app (PRODUCTION ou TEST). |
 
 _Headers comuns desta operação (ver §0.1): `X-Request-Id`._
@@ -212,7 +212,7 @@ _Headers comuns desta operação (ver §0.1): `X-Request-Id`._
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `platform` | `Platform (enum[ANDROID, IOS, WEB])` | sim | Plataforma do aplicativo (ANDROID, IOS, WEB). |
+| `platform` | `Platform (enum[ANDROID, IOS, WEB, WINDOWS, MACOS, LINUX])` | sim | Plataforma do aplicativo (ANDROID, IOS, WEB, WINDOWS, MACOS, LINUX). |
 | `channel` | `Channel (enum[PRODUCTION, TEST])` | sim | Canal do aplicativo (PRODUCTION ou TEST). |
 | `version` | `string` | sim | Versão mínima/ativa do aplicativo (versionName). |
 | `build` | `integer(int64)` | sim | Número de build/versionCode do aplicativo. |
@@ -937,7 +937,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 |---|---|---|---|
 | `items` | `array<DeviceSession>` | sim | Lista de itens da resposta. |
 | `items[].sessionId` | `integer(int64)` | sim | Identificador da sessão/dispositivo. |
-| `items[].platform` | `Platform (enum[ANDROID, IOS, WEB])` | sim | Plataforma do aplicativo (ANDROID, IOS, WEB). |
+| `items[].platform` | `Platform (enum[ANDROID, IOS, WEB, WINDOWS, MACOS, LINUX])` | sim | Plataforma do aplicativo (ANDROID, IOS, WEB, WINDOWS, MACOS, LINUX). |
 | `items[].deviceLabel` | `string` | sim | Rótulo legível do dispositivo/sessão (modelo e sistema, por exemplo). |
 | `items[].lastSeenAt` | `string(date-time)` | sim | Data/hora do último acesso/uso da sessão. |
 | `items[].current` | `boolean` | sim | Indica se é a sessão/dispositivo atual. |
