@@ -146,3 +146,7 @@ chamam o helper antes do build. Os workflows `ios-release.yml`, `linux-release.y
 `macos-release.yml` têm input `environment` com as mesmas três opções (default `PRODUCTION`).
 `ApiBuildConfig` é exposto em `AppDependencies.apiUrlRoot`/`buildEnvironment`/`channel` e
 `EzRoutes.url(path)`; teste `ApiBuildConfigTest` e `base_visual_check.py` conferem o mapeamento.
+
+## R-13 · Estrutura do módulo `app-api` (backend) — Rocco, 19/12/2026
+
+As rotas REST do aplicativo ficam em `audience-management-api/src/modules/app-api/v1` — uma pasta por recurso do contrato (`auth`, `me`, `contacts`, ...) — seguindo exatamente a estrutura dos demais módulos do `audience-management-api` (ex.: `src/modules/advogado/`): `dto/`, `entities/`, `mappers/`, `<recurso>.controller.ts`, `<recurso>.module.ts` e `<recurso>.service.ts`. O prefixo `v1/` fica no `@Controller('v1/<recurso>')` (sem `setGlobalPrefix`, que quebraria as 145 rotas atuais); o módulo raiz do app-api é registrado em `src/app.module.ts`. Ver `audience-management-api/src/modules/app-api/v1/README.md`.
