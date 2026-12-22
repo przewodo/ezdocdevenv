@@ -78,6 +78,12 @@ services:
       DO_SPACES_BUCKET: ezdoc-dev-bucket
       DO_SPACES_KEY: ezdoc-dev-key
       DO_SPACES_SECRET: ezdoc-dev-secret
+      # Local dev only: disable WabaService (crons + endpoints) without touching the API source.
+      # Remove WABA_DISABLED, command and volumes below to run the real WABA service again.
+      WABA_DISABLED: "1"
+    command: ["node", "--require", "/usr/src/app/no-waba.cjs", "dist/src/main.js"]
+    volumes:
+      - ./no-waba.cjs:/usr/src/app/no-waba.cjs:ro
     ports:
       - "5000:5000"
     networks:

@@ -10,6 +10,7 @@
 !/dev/audience-management-api/restore_database.ps1
 !/dev/audience-management-api/verify_restore.ps1
 !/dev/audience-management-api/verify_restore.sql
+!/dev/audience-management-api/no-waba.cjs
 
 # dev/audience-management-web: versionar somente docker-compose.yaml e update.ps1
 /dev/audience-management-web/*
