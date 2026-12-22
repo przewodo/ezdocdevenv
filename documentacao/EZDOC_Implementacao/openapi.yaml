@@ -240,8 +240,7 @@ paths:
       x-phase: 1
       x-scope: P
       security: []
-      description: Resposta genérica para credenciais inválidas. Sucesso de transporte não implica liberação da Shell. Na
-        Web, apenas AUTHORIZED instala cookie HttpOnly e devolve WebSession. 401 INVALID_CREDENTIALS · 429 TRY_LATER
+      description: Resposta genérica para credenciais inválidas. Sucesso de transporte não implica liberação da Shell. Na Web, apenas AUTHORIZED instala cookie HttpOnly e devolve WebSession. 401 INVALID_CREDENTIALS sempre genérico (CPF inexistente, senha errada ou bloqueio por tentativas; o login nunca responde 429)
       parameters:
       - name: X-App-Platform
         in: header
@@ -320,8 +319,6 @@ paths:
           $ref: '#/components/responses/erro409'
         '422':
           $ref: '#/components/responses/erro422'
-        '429':
-          $ref: '#/components/responses/erro429'
         '500':
           $ref: '#/components/responses/erro500'
         '503':
@@ -527,7 +524,7 @@ paths:
       x-phase: 1
       x-scope: P
       security: []
-      description: Reenvio explícito cria outro desafio e invalida o anterior. 429 TRY_LATER
+      description: Reenvio explícito cria outro desafio e invalida o anterior. A04 responde sempre 202 com o mesmo RecoveryAck (CPF inexistente, conta não aprovada, falha de envio, reenvio em espera ou bloqueio temporário — nunca revela se o CPF existe)
       parameters:
       - name: X-App-Platform
         in: header
@@ -599,8 +596,6 @@ paths:
           $ref: '#/components/responses/erro409'
         '422':
           $ref: '#/components/responses/erro422'
-        '429':
-          $ref: '#/components/responses/erro429'
         '500':
           $ref: '#/components/responses/erro500'
         '503':
@@ -614,7 +609,7 @@ paths:
       x-phase: 1
       x-scope: P
       security: []
-      description: 422 WRONG_CODE · 410 EXPIRED_CODE · 429 TRY_LATER
+      description: 422 WRONG_CODE · 410 EXPIRED_CODE. Bloqueio temporário (tentativas ou IP) responde o mesmo 422 WRONG_CODE de código incorreto (nunca 429)
       parameters:
       - name: X-App-Platform
         in: header
@@ -688,8 +683,6 @@ paths:
           $ref: '#/components/responses/erro410'
         '422':
           $ref: '#/components/responses/erro422'
-        '429':
-          $ref: '#/components/responses/erro429'
         '500':
           $ref: '#/components/responses/erro500'
         '503':

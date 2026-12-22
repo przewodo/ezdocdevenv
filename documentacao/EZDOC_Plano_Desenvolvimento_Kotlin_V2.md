@@ -2263,7 +2263,7 @@ Para cada operação implementar DTO, adaptador, mapeamento e teste de consumo n
 
 <a id="API-A01"></a>
 
-- [ ] **API-A01** · [A01](#A01) · Entrar com CPF e senha. Resposta genérica para credenciais inválidas. Sucesso de transporte não implica liberação da Shell. Na Web, apenas AUTHORIZED instala cookie HttpOnly e devolve WebSession. Falhas a cobrir · 401 INVALID_CREDENTIALS · 429 TRY_LATER. **Depende de** · B05, B15.
+- [ ] **API-A01** · [A01](#A01) · Entrar com CPF e senha. Resposta genérica para credenciais inválidas. Sucesso de transporte não implica liberação da Shell. Na Web, apenas AUTHORIZED instala cookie HttpOnly e devolve WebSession. Falhas a cobrir · 401 INVALID_CREDENTIALS (sempre genérico — CPF inexistente, senha errada ou bloqueio por tentativas; o login nunca responde 429). **Depende de** · B05, B15.
 
 <a id="API-A02"></a>
 
@@ -2275,11 +2275,11 @@ Para cada operação implementar DTO, adaptador, mapeamento e teste de consumo n
 
 <a id="API-A04"></a>
 
-- [ ] **API-A04** · [A04](#A04) · Solicitar ou reenviar código. Reenvio explícito cria outro desafio e invalida o anterior. Falhas a cobrir · 429 TRY_LATER. **Depende de** · B05, B15.
+- [ ] **API-A04** · [A04](#A04) · Solicitar ou reenviar código. Reenvio explícito cria outro desafio e invalida o anterior. Falhas a cobrir · — resposta 202 neutra sempre (CPF inexistente, conta não aprovada, falha de envio, reenvio em espera ou bloqueio temporário); nunca 429. **Depende de** · B05, B15.
 
 <a id="API-A05"></a>
 
-- [ ] **API-A05** · [A05](#A05) · Validar o código.  Falhas a cobrir · 422 WRONG_CODE · 410 EXPIRED_CODE · 429 TRY_LATER. **Depende de** · B05, B15.
+- [ ] **API-A05** · [A05](#A05) · Validar o código.  Falhas a cobrir · 422 WRONG_CODE · 410 EXPIRED_CODE (bloqueio temporário responde 422 WRONG_CODE, nunca 429). **Depende de** · B05, B15.
 
 <a id="API-A06"></a>
 

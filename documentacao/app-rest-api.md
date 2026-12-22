@@ -382,7 +382,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 - **Segurança:** pública (`security: []` — sem sessão)
 - **Onde é usado no app:** Tela de login `LoginController` (CPF/senha, T04); usado também ao retornar de logout/DeviceUnlock.
 - **Para que serve / o que deve devolver:** Autenticar com CPF e senha e descobrir o estado da conta. Deve devolver `LoginResult`: AUTHORIZED com sessão; FIRST_ACCESS com token restrito; SUPPLEMENT/PENDING/REJECTED/SUSPENDED com motivo/pedido (telas T05/T08).
-- **Regra/contrato (OpenAPI):** Resposta genérica para credenciais inválidas. Sucesso de transporte não implica liberação da Shell. Na Web, apenas AUTHORIZED instala cookie HttpOnly e devolve WebSession. 401 INVALID_CREDENTIALS · 429 TRY_LATER
+- **Regra/contrato (OpenAPI):** Resposta genérica para credenciais inválidas. Sucesso de transporte não implica liberação da Shell. Na Web, apenas AUTHORIZED instala cookie HttpOnly e devolve WebSession. 401 INVALID_CREDENTIALS sempre genérico (CPF inexistente, senha errada ou bloqueio por tentativas; o login nunca responde 429)
 
 **Parâmetros (path/query/header específicos):**
 
@@ -425,7 +425,6 @@ _Outros exemplos disponíveis no contrato:_ `exemplos/A01_aprovada.json`, `exemp
 | 401 | Credencial ausente, inválida ou expirada | `Problem` (`application/problem+json`) |
 | 409 | Conflito de estado ou versão do aplicativo | `Problem` (`application/problem+json`) |
 | 422 | Regra de negócio ou campo inválido | `Problem` (`application/problem+json`) |
-| 429 | Aguarde antes de repetir | `Problem` (`application/problem+json`) |
 | 500 | Erro interno | `Problem` (`application/problem+json`) |
 | 503 | Serviço temporariamente indisponível | `Problem` (`application/problem+json`) |
 
@@ -475,7 +474,7 @@ _Outros exemplos disponíveis no contrato:_ `exemplos/A01_aprovada.json`, `exemp
 
 _Outros exemplos de resposta disponíveis:_ `exemplos/A01_aprovada.json`, `exemplos/A01_complemento.json`, `exemplos/A01_pendente.json`, `exemplos/A01_primeiro.json`, `exemplos/A01_reprovada.json`, `exemplos/A01_suspensa.json`
 
-**Erros previstos:** 400 Parâmetros ou sintaxe inválidos; 401 Credencial ausente, inválida ou expirada; 409 Conflito de estado ou versão do aplicativo; 422 Regra de negócio ou campo inválido; 429 Aguarde antes de repetir; 500 Erro interno; 503 Serviço temporariamente indisponível. O corpo de erro segue `Problem` (§0.3).
+**Erros previstos:** 400 Parâmetros ou sintaxe inválidos; 401 Credencial ausente, inválida ou expirada; 409 Conflito de estado ou versão do aplicativo; 422 Regra de negócio ou campo inválido; 500 Erro interno; 503 Serviço temporariamente indisponível. O corpo de erro segue `Problem` (§0.3).
 
 ---
 
@@ -650,7 +649,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 - **Segurança:** pública (`security: []` — sem sessão)
 - **Onde é usado no app:** Tela `RecoveryScreen` / `RecoveryController` (T06), canais E-mail ou WhatsApp (R-09).
 - **Para que serve / o que deve devolver:** Solicitar ou reenviar código de recuperação de acesso. Deve devolver `RecoveryAck` com challengeId, validade e próximo reenvio; não revela se o CPF existe (mensagem genérica).
-- **Regra/contrato (OpenAPI):** Reenvio explícito cria outro desafio e invalida o anterior. 429 TRY_LATER
+- **Regra/contrato (OpenAPI):** Reenvio explícito cria outro desafio e invalida o anterior. A04 responde sempre 202 com o mesmo RecoveryAck (CPF inexistente, conta não aprovada, falha de envio, reenvio em espera ou bloqueio temporário — nunca revela se o CPF existe)
 
 **Parâmetros (path/query/header específicos):**
 
@@ -686,7 +685,6 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 | 400 | Parâmetros ou sintaxe inválidos | `Problem` (`application/problem+json`) |
 | 409 | Conflito de estado ou versão do aplicativo | `Problem` (`application/problem+json`) |
 | 422 | Regra de negócio ou campo inválido | `Problem` (`application/problem+json`) |
-| 429 | Aguarde antes de repetir | `Problem` (`application/problem+json`) |
 | 500 | Erro interno | `Problem` (`application/problem+json`) |
 | 503 | Serviço temporariamente indisponível | `Problem` (`application/problem+json`) |
 
@@ -712,7 +710,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 | `expiresAt` | `string(date-time)` | sim | Data/hora de expiração do token, código, oferta ou autorização. |
 | `resendAt` | `string(date-time)` | sim | Data/hora a partir da qual é possível reenviar o código. |
 
-**Erros previstos:** 400 Parâmetros ou sintaxe inválidos; 409 Conflito de estado ou versão do aplicativo; 422 Regra de negócio ou campo inválido; 429 Aguarde antes de repetir; 500 Erro interno; 503 Serviço temporariamente indisponível. O corpo de erro segue `Problem` (§0.3).
+**Erros previstos:** 400 Parâmetros ou sintaxe inválidos; 409 Conflito de estado ou versão do aplicativo; 422 Regra de negócio ou campo inválido; 500 Erro interno; 503 Serviço temporariamente indisponível. O corpo de erro segue `Problem` (§0.3).
 
 ---
 
@@ -722,7 +720,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 - **Segurança:** pública (`security: []` — sem sessão)
 - **Onde é usado no app:** Tela `ResetPasswordScreen` / `ResetPasswordController` (T07), etapa Validar código.
 - **Para que serve / o que deve devolver:** Validar o código de 6 dígitos enviado por e-mail/WhatsApp. Deve devolver `ResetProof` (resetToken e expiração) para a etapa de nova senha; código errado/expirado retorna 422/410.
-- **Regra/contrato (OpenAPI):** 422 WRONG_CODE · 410 EXPIRED_CODE · 429 TRY_LATER
+- **Regra/contrato (OpenAPI):** 422 WRONG_CODE · 410 EXPIRED_CODE. Bloqueio temporário (tentativas ou IP) responde o mesmo 422 WRONG_CODE de código incorreto (nunca 429)
 
 **Parâmetros (path/query/header específicos):**
 
@@ -759,7 +757,6 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 | 409 | Conflito de estado ou versão do aplicativo | `Problem` (`application/problem+json`) |
 | 410 | Prazo ou cursor expirado | `Problem` (`application/problem+json`) |
 | 422 | Regra de negócio ou campo inválido | `Problem` (`application/problem+json`) |
-| 429 | Aguarde antes de repetir | `Problem` (`application/problem+json`) |
 | 500 | Erro interno | `Problem` (`application/problem+json`) |
 | 503 | Serviço temporariamente indisponível | `Problem` (`application/problem+json`) |
 
@@ -783,7 +780,7 @@ _Headers comuns desta operação (ver §0.1): `X-App-Platform`, `X-App-Channel`,
 | `resetToken` | `string` | sim | Token temporário que autoriza a redefinição de senha. |
 | `expiresAt` | `string(date-time)` | sim | Data/hora de expiração do token, código, oferta ou autorização. |
 
-**Erros previstos:** 400 Parâmetros ou sintaxe inválidos; 409 Conflito de estado ou versão do aplicativo; 410 Prazo ou cursor expirado; 422 Regra de negócio ou campo inválido; 429 Aguarde antes de repetir; 500 Erro interno; 503 Serviço temporariamente indisponível. O corpo de erro segue `Problem` (§0.3).
+**Erros previstos:** 400 Parâmetros ou sintaxe inválidos; 409 Conflito de estado ou versão do aplicativo; 410 Prazo ou cursor expirado; 422 Regra de negócio ou campo inválido; 500 Erro interno; 503 Serviço temporariamente indisponível. O corpo de erro segue `Problem` (§0.3).
 
 ---
 
