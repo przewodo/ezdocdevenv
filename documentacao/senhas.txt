@@ -28,3 +28,14 @@ Senha: kH7G973k
 
 No seu banco local, edite o campo *usuario.password* do usuário com email _usuario@exemplo.com_ e insira esses dados:
 $2b$10$nLDOGtBMiUIXFboPWFm7.eI2c88d0v.zr46qpbFkOg/fMmL3DY.T6
+
+---
+
+#### Banco de teste staging2 (DigitalOcean) - Rocco, 23/12/2026
+Host: audience-management-staging-2-db-postgresql-do-user-20066477-0.a.db.ondigitalocean.com
+Port: 25060
+DB_DATABASE: audience-management-db
+DB_USERNAME: audience-management-staging-srv
+DB_PASSWORD: (secret not committed - GitHub Push Protection blocks it; value stored in agent memory/Qdrant)
+SSL: sslmode=require
+URL_ROOT (API teste): https://audience-management-staging2-api-flrtv.ondigitalocean.app

@@ -164,3 +164,17 @@ O01–O05):
 > se alguem recustar mas a oferta for para mais de uma pessoa, para quem recusou, ela nao fica mais disponivel
 >
 > se foi so para uma pessoa, o sistema tem que mandar a oferta para outras pessoas quando esta pessoa recusar ou o tempo de aceitar expirou
+
+## R-15 · Banco de teste (staging2 DigitalOcean) — Rocco, 23/12/2026
+
+O banco de **teste** do app fica no DigitalOcean App Platform (staging2), não no banco local:
+
+- **URL_ROOT da API (ambiente de teste):** `https://audience-management-staging2-api-flrtv.ondigitalocean.app` (rotas do app: `https://audience-management-staging2-api-flrtv.ondigitalocean.app/app-api/v1/*`; WebSocket `wss://audience-management-staging2-api-flrtv.ondigitalocean.app/app-api/v1/auth/session-events`).
+- **Host:** `audience-management-staging-2-db-postgresql-do-user-20066477-0.a.db.ondigitalocean.com`
+- **Porta:** `25060`
+- **Database:** `audience-management-db`
+- **Usuário:** `audience-management-staging-srv`
+- **Conexão:** exige SSL (`sslmode=require`); a senha **não** é versionada (o GitHub Push Protection bloqueia segredo no commit) — valor guardado na memória do agente (Qdrant/Hindsight) e pedido ao Rocco quando necessário. Host/porta/database/usuário em `documentacao/senhas.txt` (seção "Banco de teste staging2 (DigitalOcean)").
+- **Estado conferido em 23/12/2026 (somente leitura):** PostgreSQL 17.12; 41 tabelas em `public`; **nenhuma tabela `app_*`** ainda (migrations 000–004 do app-api ainda não aplicadas lá).
+
+Este é o DB de teste (staging2); o banco local (`192.168.0.3:5432/audience`, container `audience-postgres`) continua sendo o dev/local e o `restore_database.ps1` é LOCAL ONLY.
