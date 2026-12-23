@@ -2147,7 +2147,7 @@ Exemplo de evento de integração interna. Não é uma rota de administração a
 | Atuação individual | Mesmo CPF correspondente e advogado, sem qualquer outro participante, com OAB e um único check-in. Correspondente nunca é preposto na mesma audiência. |
 | Exceções herdadas | Para diligência em equipe, ao menos um acompanhante, sem ata. A EZ-Doc pode ser responsável institucional sem presença física da entidade. Confirmar essas exceções em homologação. |
 | Presença | Unicidade por compromisso e pessoa, independente de função ou aparelho. Guardar vínculo e revisão históricos. Em eventual reconfirmação por reprogramação, manter somente uma confirmação válida por pessoa para a revisão vigente. |
-| Oferta | Um destinatário elegível por vez. Fila externa, região e janela inicial de 30 min. Aviso final quando restar o menor entre 5 min e 20% da janela. Aceite somente com agora anterior a expiresAt. Alterar equipe, convite, compromisso e notificações atomicamente. Recusa ou expiração avança a fila. |
+| Oferta | Pode ser disparada para um ou mais correspondentes elegíveis ao mesmo tempo (regra R-14 em `EZDOC_REGRAS_PROJETO.md`). Janela de aceite em aberto com aviso final quando restar o menor entre 5 min e 20% da janela; aceite somente com agora anterior a `expiresAt`. Se ninguém da lista aceitar dentro do tempo hábil (lista de um ou mais correspondentes), a oferta é encaminhada para outros correspondentes (próximas pessoas, uma ou mais). Oferta para **mais de um** ao mesmo tempo: quem recusar não recebe mais aquela oferta; oferta para **um**: recusa ou expiração do tempo manda para os próximos correspondentes. Alterar equipe, convite, compromisso e notificações atomicamente. |
 | Ata | Restrição única no ID da audiência. Confirmar titularidade do arquivo, situação READY e vínculo. Vencedor cria protocolo e cancela avisos. Em conflito, retornar 409 com MINUTES_ALREADY_SENT e permitir E09 à pessoa autorizada. |
 | Arquivos | Reserva separada do documento definitivo. Escopo pelo autor, finalidade e alvo. Não armazenar extensão como única prova de conteúdo. Não entregar URL pública permanente. |
 | Financeiro | Autorizar por favorecido. Valores sempre originados no servidor. Uma solicitação por usuário, finalidade, data e pagamento quando aplicável. Falha de entrega permite retentativa controlada do protocolo existente. |
@@ -2444,6 +2444,8 @@ Para cada operação implementar DTO, adaptador, mapeamento e teste de consumo n
 <a id="API-O05"></a>
 
 - [ ] **API-O05** · [O05](#O05) · Recusar e liberar a vez seguinte.  Falhas a cobrir · 410 OFFER_EXPIRED · 409 OFFER_DECIDED. **Depende de** · B05, B15.
+
+> **Regras de distribuição/aceite/recusa/expiração das ofertas:** ver **R-14** em `documentacao/EZDOC_REGRAS_PROJETO.md` (oferta para um ou mais correspondentes ao mesmo tempo; rotação para os próximos; quem recusa numa oferta multi-destinatário não recebe mais aquela oferta).
 
 #### Financeiro
 

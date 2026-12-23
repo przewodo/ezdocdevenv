@@ -150,3 +150,17 @@ chamam o helper antes do build. Os workflows `ios-release.yml`, `linux-release.y
 ## R-13 · Estrutura do módulo `app-api` (backend) — Rocco, 19/12/2026
 
 As rotas REST do aplicativo ficam em `audience-management-api/src/modules/app-api/v1` — uma pasta por recurso do contrato (`auth`, `me`, `contacts`, ...) — seguindo exatamente a estrutura dos demais módulos do `audience-management-api` (ex.: `src/modules/advogado/`): `dto/`, `entities/`, `mappers/`, `<recurso>.controller.ts`, `<recurso>.module.ts` e `<recurso>.service.ts`. O prefixo de rota é **`app-api/v1/`** — fica no `@Controller('app-api/v1/<recurso>')` (ex.: `@Controller('app-api/v1/auth')` → `URL_ROOT/app-api/v1/auth/login`; sem `setGlobalPrefix`, que quebraria as 145 rotas atuais). Decisão do Rocco em 22/12/2026: a rota da API do app é sempre `<URL_ROOT>/app-api/v1/*`. O módulo raiz do app-api é registrado em `src/app.module.ts`. Ver `audience-management-api/src/modules/app-api/v1/README.md`.
+
+
+## R-14 · Ofertas — distribuição, aceite, recusa e expiração (Rocco, 23/12/2026)
+
+Regras escritas pelo Rocco para o responsável pela API (fonte para a implementação das ofertas —
+O01–O05):
+
+> A API que vai mostrar as ofertas e o tempo de aceite, se nao aceitar no tempo em aberto, tem que fazer a oferta para as proximas pessoas (que pode ser uma ou mais) (se ninguem da lista aceitou no tempo habil, a oferta deve ser encaminhada para outros correspondentes)
+>
+> se a oferta for disparada para mais de uma pessoa ao mesmo tempo e nenhuma aceitar, o sistema deve fazer o o ferta para os proximos correspondentes.
+>
+> se alguem recustar mas a oferta for para mais de uma pessoa, para quem recusou, ela nao fica mais disponivel
+>
+> se foi so para uma pessoa, o sistema tem que mandar a oferta para outras pessoas quando esta pessoa recusar ou o tempo de aceitar expirou
