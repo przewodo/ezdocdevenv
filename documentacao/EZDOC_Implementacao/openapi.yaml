@@ -1147,6 +1147,78 @@ paths:
           $ref: '#/components/responses/erro500'
         '503':
           $ref: '#/components/responses/erro503'
+  /auth/session-events:
+    get:
+      operationId: A11
+      summary: Canal WebSocket de eventos da sessão (revogação, expiração, suspensão)
+      tags:
+      - Shell e sessão
+      x-phase: 1
+      x-scope: A
+      security:
+      - Sessao: []
+      - WebCookie: []
+      description: >-
+        Upgrade WebSocket para GET /app-api/v1/auth/session-events. Autenticação no handshake:
+        nativo com Authorization: Bearer <accessToken>; Web com cookie de sessão __Host-ezdoc
+        (same-origin, sem headers X-App-*). Não exige X-App-* nem X-Request-Id neste handshake.
+        Eventos servidor->cliente (JSON texto): {"type":"session_ready","sessionId":"<id>","at":"<ISO8601>"}
+        ao conectar; {"type":"ping","at":"<ISO8601>"} a cada 60 s (com ping frame WebSocket) e a cada
+        heartbeat o servidor atualiza app_session.last_seen_at da sessão conectada;
+        {"type":"pong","at":"<ISO8601>"} resposta a {"type":"ping"} do cliente;
+        {"type":"session_revoked","reason":"REVOKED|LOGOUT|PASSWORD_RESET|REPLAY|EXPIRED|SUSPENDED"}
+        seguido de close WebSocket 4401. Cliente pode responder {"type":"pong"} ou enviar
+        {"type":"ping"} (opcional); JSON inválido é ignorado; payload máximo 16 KiB. Close 4401 após
+        session_revoked; 1000/1001 fechamento normal/desligamento do servidor. Handshake inválido
+        responde HTTP application/problem+json: 401 SESSION_INVALID, 403 SUSPENDED,
+        403 INVALID_ORIGIN (Web com Origin não permitido), 404 NOT_FOUND, 405 METHOD_NOT_ALLOWED.
+      parameters: []
+      responses:
+        '101':
+          description: WebSocket aberto (Switching Protocols); eventos e regras em x-websocket-events.
+          headers:
+            Upgrade:
+              schema:
+                type: string
+                minLength: 1
+              description: websocket
+            Connection:
+              schema:
+                type: string
+                minLength: 1
+              description: Upgrade
+            Sec-WebSocket-Accept:
+              schema:
+                type: string
+                minLength: 1
+        '401':
+          $ref: '#/components/responses/erro401'
+        '403':
+          $ref: '#/components/responses/erro403'
+        '404':
+          $ref: '#/components/responses/erro404'
+        '405':
+          description: Método não permitido (handshake precisa ser GET)
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '500':
+          $ref: '#/components/responses/erro500'
+      x-websocket-events:
+        path: /app-api/v1/auth/session-events
+        heartbeatSeconds: 60
+        closeCodes:
+          '4401': session_revoked
+        lastSeenUpdate: app_session.last_seen_at every 60 seconds while connected
+        serverEvents:
+        - '{"type":"session_ready","sessionId":"<id>","at":"<ISO8601>"}'
+        - '{"type":"ping","at":"<ISO8601>"}'
+        - '{"type":"pong","at":"<ISO8601>"}'
+        - '{"type":"session_revoked","reason":"REVOKED|LOGOUT|PASSWORD_RESET|REPLAY|EXPIRED|SUSPENDED"}'
+        clientEvents:
+        - '{"type":"pong"}'
+        - '{"type":"ping"}'
   /auth/web/session:
     get:
       operationId: W01
